@@ -73,6 +73,8 @@ Omron UDP
 DDE、
 Mitsubishi 
 
+> 📄 **[Industrial Protocol Analysis (PROTOCOLS.md)](PROTOCOLS.md)** — detailed technical analysis of every supported protocol, including function codes, address notation, connection parameters and known limitations.
+
 文件目录
 -------------
 * Database目录[存放数据文件]：
