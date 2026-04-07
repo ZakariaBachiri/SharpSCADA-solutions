@@ -1,122 +1,122 @@
-SharpSCADA - 工控网关, 轻量级组态软件.
+SharpSCADA - Industrial Control Gateway, Lightweight SCADA Software
 ===================
-简介
+Introduction
 -------------
-采用技术：
-开发语言：C#
-运行环境：.NET Framework
-数据库：SQL Server
+Technology used:
+- Development language: C#
+- Runtime environment: .NET Framework
+- Database: SQL Server
 
-功能：
+Features
 -------------
 
-* 1.轻量级工控网关：
-支持当前几种主要的工业协议如西门子的Profinet、AB的EtherNetIPs、施耐德的Modbus和OPC。采用类OPC接口网关。
+* 1. Lightweight Industrial Control Gateway:
+Supports several major industrial protocols including Siemens Profinet, AB EtherNetIP, Schneider Modbus, and OPC. Uses an OPC-like interface gateway.
 
-* 2.数据采集、归档、预警及配置工具
-支持实时数据采集、历史数据归档、变量触发预警，并使用TagConfig工具简单的配置实现。
+* 2. Data Acquisition, Archiving, Alerting, and Configuration Tool
+Supports real-time data acquisition, historical data archiving, variable-triggered alerts, and simple configuration using the TagConfig tool.
 
-* 3.人机界面（设计时和运行时）
+* 3. Human-Machine Interface (Design-time and Runtime)
 
-*设计时：
-采用Microsoft Visual Studio + 设计器插件（在VS2010-VS2015社区版测试通过）。
-通过继承HMIControlBase接口并书写极少量的代码即可实现复杂的图元组件。
-支持图元拖放、组合、连线、变量绑定及编辑功能。
+*Design-time:
+Uses Microsoft Visual Studio + designer plugin (tested with VS2010-VS2015 Community Edition).
+Complex graphical components can be implemented by inheriting the HMIControlBase interface with minimal code.
+Supports drag-and-drop, grouping, linking, variable binding, and editing of graphical elements.
 
-*运行时：Microsoft Visual Studio编译运行为可执行文件。
+*Runtime: Compiled and run as an executable via Microsoft Visual Studio.
 
 
-环境准备
+Prerequisites
 -------------
-Windows：支持的操作系统：Windows 7/8/10/Server 2008
+Windows: Supported operating systems: Windows 7/8/10/Server 2008
 .NET Framework 4.0/4.5/4.6
-SQLServer Express 2014/2008
+SQL Server Express 2014/2008
 
-项目安装
+Installation
 -------------
 
-下载最新版本，解压后:
+Download the latest version and extract it:
 
-* 1.可直接打开项目工程文件测试源代码：
-..\SCADA\Program下运行DataExchange.sln（支持VS2010-2015各版本）
+* 1. Open the project file directly to test the source code:
+Run DataExchange.sln under ..\SCADA\Program (supports VS2010-2015)
 
-* 2.可运行可执行文件测试：
-Server端测试：在目录 ..\SCADA\Program\BatchCoreTest\bin\Debug下运行BatchCoreTest.exe
-Client端测试：在目录 ..\SCADA\Program\CoreTest\bin\Debug下运行CoreTest.exe
-请参考Document文件夹中的教程：《部署流程》和《设计流程》，如有问题可参考《FAQ》文档。
+* 2. Run the executable files for testing:
+Server-side test: Run BatchCoreTest.exe under ..\SCADA\Program\BatchCoreTest\bin\Debug
+Client-side test: Run CoreTest.exe under ..\SCADA\Program\CoreTest\bin\Debug
+Please refer to the tutorials in the Document folder: "Deployment Process" and "Design Process". For issues, refer to the FAQ document.
 
 Quick Start
 -------------
-* 1.还原数据库
-* 2.修改配置文件并复制到C盘根目录下
-* 3.修改数据库内驱动程序的路径
-* 4.运行DEMO
-具体流程可参看《部署流程》。
+* 1. Restore the database
+* 2. Modify the configuration file and copy it to the root of the C: drive
+* 3. Update the driver path in the database
+* 4. Run the DEMO
+Refer to the "Deployment Process" document for detailed steps.
 
-开发工具推荐
+Recommended Development Tools
 -------------
-Visual Studio/Blend：做为组态设计器，推荐VS2010，VS2015版本。
+Visual Studio/Blend: Used as the configuration designer. VS2010 and VS2015 are recommended.
 
-项目结构
+Project Structure
 -------------
-驱动程序目前支持：
+Currently supported drivers:
 
-* 已发布：
-内存数据库
-Modbus TCP/RTU、
-OPC DA、
-Siemens S300/200/1200/1500、
-Panasonic 、
-AB EtherNetIP、
+* Released:
+In-memory database
+Modbus TCP/RTU
+OPC DA
+Siemens S300/200/1200/1500
+Panasonic
+AB EtherNetIP
 Omron UDP
-* 后续发布：
-DDE、
-Mitsubishi 
+* Upcoming releases:
+DDE
+Mitsubishi
 
-文件目录
+Directory Structure
 -------------
-* Database目录[存放数据文件]：
-db2014.bak文件为SQL Server2014数据备份文件。
-db2008.bak文件为SQL Server2008数据备份文件。
-test.opf为Kepserver 4.5数据文件（可通过该软件还原为变量表）。
-两个csv文件为两组变量。
+* Database directory [stores data files]:
+db2014.bak is the SQL Server 2014 database backup file.
+db2008.bak is the SQL Server 2008 database backup file.
+test.opf is a Kepserver 4.5 data file (can be restored to a variable table using that software).
+Two CSV files contain two sets of variables.
 
-* DataConfig目录[存放配置文件]：
-host.cfg为主配置文件，第一行为网关服务器名/IP地址。如在本地测试，按默认lochost即可。
-client.xml为客户端配置文件。
-server.xml为网关服务配置文件。
+* DataConfig directory [stores configuration files]:
+host.cfg is the main configuration file; the first line contains the gateway server name/IP address. For local testing, use the default value "localhost".
+client.xml is the client configuration file.
+server.xml is the gateway service configuration file.
 
-* dll目录[存放驱动程序及第三方组件]：
-如OPCDriver即为OPC 通讯组件。
-Dynamicdatadisplay：开源归档数据显示组件，http://dynamicdatadisplay.codeplex.com/
-WPFToolkit：WPF开源扩展工具包，http://wpftoolkit.codeplex.com
-libnodave：西门子驱动开源库(https://github.com/netdata/libnodave)
+* dll directory [stores drivers and third-party components]:
+OPCDriver is the OPC communication component.
+Dynamicdatadisplay: open-source archived data display component, http://dynamicdatadisplay.codeplex.com/
+WPFToolkit: open-source WPF extension toolkit, http://wpftoolkit.codeplex.com
+libnodave: open-source Siemens driver library (https://github.com/netdata/libnodave)
 
-* TagConfig目录[存放配置工具]：
-可方便配置驱动、组、变量、报警、量程等信息。支持导入导出。
+* TagConfig directory [stores configuration tool]:
+Easily configure drivers, groups, variables, alarms, ranges, and more. Supports import and export.
 
-* Program目录[存放源代码]：
-BatchCoreTest工程为网关服务器测试代码（控制台显示）。
-BatchCoreService工程同BatchCoreTest，但可编译为Windows服务。
-DataService工程为框架及主要接口组件。
-CoreTest工程为样例文件。包含一系列界面元素。
-HMIControl工程为图元组件。可支持工具栏拖放。
-LinkableControlDesignTime工程为Visual Studio设计器支持插件。
-DataHelper工程为SQL数据库帮助组件，同时为变量数据归档提供支持。
-ClientDriver、ModbusDriver、OPCDriver、FileDriver为各类通讯组件。
+* Program directory [stores source code]:
+BatchCoreTest project: gateway server test code (console output).
+BatchCoreService project: same as BatchCoreTest but can be compiled as a Windows service.
+DataService project: framework and main interface components.
+CoreTest project: sample files including a series of UI elements.
+HMIControl project: graphical components with toolbar drag-and-drop support.
+LinkableControlDesignTime project: Visual Studio designer plugin.
+DataHelper project: SQL database helper component; also provides support for variable data archiving.
+ClientDriver, ModbusDriver, OPCDriver, FileDriver: various communication components.
 
-* Example目录[存放样例]：
-参照Document/部署流程，还原数据库，修改配置文件。
-启动BatchCoreTest.exe(服务端)。
-再启动CoreTest.exe(客户端)。
+* Example directory [stores samples]:
+Refer to Document/Deployment Process to restore the database and modify the configuration file.
+Start BatchCoreTest.exe (server-side).
+Then start CoreTest.exe (client-side).
 
-计划：
+Roadmap
 -------------
-* 支持.NET Core。(目前已有测试版在CoreApp文件夹）
-* 实现更多的通讯接口：如欧姆龙、OPC UA等。
-* 更丰富的图元组件：如楼宇自控、化工等各行业。
-* 功能扩展：如进一步处理数据、过程控制等。
-* 安全性：安全性是重中之重，目前做的很不够。
+* Support .NET Core. (A test version is already available in the CoreApp folder.)
+* Implement more communication interfaces: such as Omron, OPC UA, etc.
+* Richer graphical components: for industries such as building automation, chemical engineering, etc.
+* Feature extensions: such as further data processing, process control, etc.
+* Security: Security is the top priority and currently needs significant improvement.
 
 Showcase
 -------------
@@ -124,23 +124,23 @@ Showcase
 ![](https://github.com/GavinYellow/SharpSCADA/raw/master/Showcase/Receiving1.png)
 ![](https://github.com/GavinYellow/SharpSCADA/raw/master/Showcase/scada1.png)
 
-个人主页
+Personal Homepage
 -------------
 http://www.cnblogs.com/evilcat/
 
-教程
+Tutorial
 -------------
 https://edu.csdn.net/course/detail/30835
 
-联系方式
+Contact
 -------------
 hijkl1999@yeah.net
-QQ群：102486275
+QQ Group: 102486275
 
-贡献代码
+Contributors
 -------------
 [topmail](https://github.com/topmail),  [qwe7922142](https://github.com/qwe7922142),  [tonyshen277](https://github.com/tonyshen277),  [yangjingzhao123](https://github.com/yangjingzhao123), [xiebinghai](https://github.com/xiebinghai)
 
 License
 -------------
-LGPL 
+LGPL
