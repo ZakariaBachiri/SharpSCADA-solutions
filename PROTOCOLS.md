@@ -132,7 +132,7 @@ Supported PLC families:
 
 ### SharpSCADA implementation
 - **Driver class:** `SiemensTCPReader` (`SiemensPLCDriver/SiemensPLCDriver.cs`)  
-- **Underlying library:** `libnodave` (open-source Siemens communication library, [GitHub](https://github.com/netdata/libnodave))  
+- **Underlying library:** `libnodave` (open-source Siemens communication library originally by Thomas Hergenhahn; see `dll/` folder in this repository)  
 - **Transport:** TCP port 102 (ISO-on-TCP / RFC 1006)  
 - **PDU size:** 220 bytes (adjustable; maximum 240 bytes for S7-300/400)
 
@@ -147,14 +147,14 @@ Supported PLC families:
 
 ### Address notation
 
-| Example          | Meaning                                     |
-|------------------|---------------------------------------------|
-| `DB10,D20`       | Data block 10, double word at byte 20       |
-| `DB10,W10`       | Data block 10, word at byte 10              |
-| `DB10,D4.2`      | Data block 10, bit 2 of byte 4             |
-| `M10.3`          | Bit memory byte 10, bit 3                  |
-| `I0.0`           | Input byte 0, bit 0                        |
-| `Q4.5`           | Output byte 4, bit 5                       |
+| Example          | Meaning                                                          |
+|------------------|------------------------------------------------------------------|
+| `DB10,D20`       | Data block 10, double word (32-bit) at byte offset 20           |
+| `DB10,W10`       | Data block 10, word (16-bit) at byte offset 10                  |
+| `DB10,D4.2`      | Data block 10, byte offset 4, bit 2 (the `,D` prefix is the libnodave DB address format; when combined with a `.bit` suffix it denotes bit access within that byte) |
+| `M10.3`          | Bit memory byte 10, bit 3                                        |
+| `I0.0`           | Input byte 0, bit 0                                              |
+| `Q4.5`           | Output byte 4, bit 5                                             |
 
 ### Supported data types
 BOOL, BYTE, WORD, SHORT, DWORD, INT (32-bit), FLOAT.
