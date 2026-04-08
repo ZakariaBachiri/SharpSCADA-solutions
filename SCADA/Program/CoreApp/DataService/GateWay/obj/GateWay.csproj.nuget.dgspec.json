@@ -1,0 +1,379 @@
+{
+  "format": 1,
+  "restore": {
+    "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/GateWay/GateWay.csproj": {}
+  },
+  "projects": {
+    "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/ClientDriver/ClientDriver.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/ClientDriver/ClientDriver.csproj",
+        "projectName": "ClientDriver",
+        "projectPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/ClientDriver/ClientDriver.csproj",
+        "packagesPath": "/tmp/codeql-scratch-3e8d39665bd45d5b/dbs/csharp/working/packages",
+        "outputPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/ClientDriver/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/runner/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "netcoreapp2.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "netcoreapp2.0": {
+            "targetAlias": "netcoreapp2.0",
+            "projectReferences": {
+              "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/DataService.csproj": {
+                "projectPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/DataService.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.200"
+      },
+      "frameworks": {
+        "netcoreapp2.0": {
+          "targetAlias": "netcoreapp2.0",
+          "dependencies": {
+            "Microsoft.NETCore.App": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[2.0.0, )",
+              "autoReferenced": true
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.201/RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataHelper/DataHelper.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataHelper/DataHelper.csproj",
+        "projectName": "DataHelper",
+        "projectPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataHelper/DataHelper.csproj",
+        "packagesPath": "/tmp/codeql-scratch-3e8d39665bd45d5b/dbs/csharp/working/packages",
+        "outputPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataHelper/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/runner/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "netcoreapp2.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "netcoreapp2.0": {
+            "targetAlias": "netcoreapp2.0",
+            "projectReferences": {
+              "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/DataService.csproj": {
+                "projectPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/DataService.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.200"
+      },
+      "frameworks": {
+        "netcoreapp2.0": {
+          "targetAlias": "netcoreapp2.0",
+          "dependencies": {
+            "Microsoft.Extensions.Configuration.Ini": {
+              "target": "Package",
+              "version": "[2.0.0, )"
+            },
+            "Microsoft.Extensions.Logging": {
+              "target": "Package",
+              "version": "[2.0.0, )"
+            },
+            "Microsoft.Extensions.Logging.Debug": {
+              "target": "Package",
+              "version": "[2.0.0, )"
+            },
+            "Microsoft.NETCore.App": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[2.0.0, )",
+              "autoReferenced": true
+            },
+            "MySqlConnector": {
+              "target": "Package",
+              "version": "[0.31.1, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.201/RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/DataService.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/DataService.csproj",
+        "projectName": "DataService",
+        "projectPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/DataService.csproj",
+        "packagesPath": "/tmp/codeql-scratch-3e8d39665bd45d5b/dbs/csharp/working/packages",
+        "outputPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/runner/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "netcoreapp2.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "netcoreapp2.0": {
+            "targetAlias": "netcoreapp2.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.200"
+      },
+      "frameworks": {
+        "netcoreapp2.0": {
+          "targetAlias": "netcoreapp2.0",
+          "dependencies": {
+            "Microsoft.NETCore.App": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[2.0.0, )",
+              "autoReferenced": true
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.201/RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/GateWay/GateWay.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/GateWay/GateWay.csproj",
+        "projectName": "GateWay",
+        "projectPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/GateWay/GateWay.csproj",
+        "packagesPath": "/tmp/codeql-scratch-3e8d39665bd45d5b/dbs/csharp/working/packages",
+        "outputPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/GateWay/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/runner/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "netcoreapp2.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "netcoreapp2.0": {
+            "targetAlias": "netcoreapp2.0",
+            "projectReferences": {
+              "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/ClientDriver/ClientDriver.csproj": {
+                "projectPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/ClientDriver/ClientDriver.csproj"
+              },
+              "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataHelper/DataHelper.csproj": {
+                "projectPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataHelper/DataHelper.csproj"
+              },
+              "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/DataService.csproj": {
+                "projectPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/DataService.csproj"
+              },
+              "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/ModbusDriver/ModbusDriver.csproj": {
+                "projectPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/ModbusDriver/ModbusDriver.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.200"
+      },
+      "frameworks": {
+        "netcoreapp2.0": {
+          "targetAlias": "netcoreapp2.0",
+          "dependencies": {
+            "Microsoft.Extensions.Logging": {
+              "target": "Package",
+              "version": "[2.0.0, )"
+            },
+            "Microsoft.Extensions.Logging.Console": {
+              "target": "Package",
+              "version": "[2.0.0, )"
+            },
+            "Microsoft.Extensions.Logging.Debug": {
+              "target": "Package",
+              "version": "[2.0.0, )"
+            },
+            "Microsoft.NETCore.App": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[2.0.0, )",
+              "autoReferenced": true
+            },
+            "System.Text.Encoding.CodePages": {
+              "target": "Package",
+              "version": "[4.4.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.201/RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/ModbusDriver/ModbusDriver.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/ModbusDriver/ModbusDriver.csproj",
+        "projectName": "ModbusDriver",
+        "projectPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/ModbusDriver/ModbusDriver.csproj",
+        "packagesPath": "/tmp/codeql-scratch-3e8d39665bd45d5b/dbs/csharp/working/packages",
+        "outputPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/ModbusDriver/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/runner/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "netcoreapp2.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "netcoreapp2.0": {
+            "targetAlias": "netcoreapp2.0",
+            "projectReferences": {
+              "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/DataService.csproj": {
+                "projectPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/DataService.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.200"
+      },
+      "frameworks": {
+        "netcoreapp2.0": {
+          "targetAlias": "netcoreapp2.0",
+          "dependencies": {
+            "Microsoft.NETCore.App": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[2.0.0, )",
+              "autoReferenced": true
+            },
+            "SerialPortStream": {
+              "target": "Package",
+              "version": "[2.1.2, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.201/RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

@@ -7,7 +7,7 @@ using DataService;
 
 namespace ModbusDriver
 {
-    [Description("Modbus RTU_TCPProtocol")]
+    [Description("Modbus RTU_TCP Protocol")]
     public sealed class ModbusRTU_TCPReader : IPLCDriver, IMultiReadWrite
     {
         private int _timeout;

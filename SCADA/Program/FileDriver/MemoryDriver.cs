@@ -36,7 +36,7 @@ namespace FileDriver
             }
         }
 
-        short _id;//Address in memory and fileID adjacent
+        short _id;//Address in memory and file are ID-related
         public short ID
         {
             get

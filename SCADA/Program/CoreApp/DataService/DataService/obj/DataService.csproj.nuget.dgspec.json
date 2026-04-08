@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "restore": {
+    "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/DataService.csproj": {}
+  },
+  "projects": {
+    "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/DataService.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/DataService.csproj",
+        "projectName": "DataService",
+        "projectPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/DataService.csproj",
+        "packagesPath": "/tmp/codeql-scratch-3e8d39665bd45d5b/dbs/csharp/working/packages",
+        "outputPath": "/home/runner/work/SharpSCADA-solutions/SharpSCADA-solutions/SCADA/Program/CoreApp/DataService/DataService/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/runner/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "netcoreapp2.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "netcoreapp2.0": {
+            "targetAlias": "netcoreapp2.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.200"
+      },
+      "frameworks": {
+        "netcoreapp2.0": {
+          "targetAlias": "netcoreapp2.0",
+          "dependencies": {
+            "Microsoft.NETCore.App": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[2.0.0, )",
+              "autoReferenced": true
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.201/RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

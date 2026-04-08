@@ -227,14 +227,14 @@ namespace HMIControl.VisualStudio.Design
                         case TagActions.STATE3:
                         case TagActions.STATE4:
                         case TagActions.STATE5:
-                            return "Return onecountWord signal";
+                            return "Return a numeric signal";
                         case TagActions.DEVICENAME:
                         case TagActions.START:
                         case TagActions.STOP:
                         case TagActions.CAPTION:
                         case TagActions.TEXT:
                         case TagActions.RAWNAME:
-                            return "Return aString";
+                            return "Return a string";
                         case TagActions.STATE:
                             return "Return an integer";
                         case TagActions.PV:

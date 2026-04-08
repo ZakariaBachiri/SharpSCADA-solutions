@@ -75,7 +75,7 @@ namespace DataService
         /// Operator precedence level
         /// </summary>
         /// <param name="strOperator">Operator</param>
-        /// <returns>Operator,Space returns0,Error return-1</returns>
+        /// <returns>Operator, space returns 0, error returns -1</returns>
         private static byte GetOperatorLevel(char strOperator)
         {
             switch (strOperator)

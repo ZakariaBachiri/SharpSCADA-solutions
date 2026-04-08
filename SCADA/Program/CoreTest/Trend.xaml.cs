@@ -162,7 +162,7 @@ namespace CoreTest
         void CmdCanExecute(object target, CanExecuteRoutedEventArgs e)
         {
             e.CanExecute = dtstart.Value.HasValue && dtend.Value.HasValue;
-            //e.CanExecute = App.Principal.IsInRole(" in Controller");
+            //e.CanExecute = App.Principal.IsInRole("Central Controller");
         }
 
         private void Window_Closed(object sender, EventArgs e)

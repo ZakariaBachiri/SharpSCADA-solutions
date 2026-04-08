@@ -243,7 +243,7 @@ namespace CoreTest
 
         private void hMIButton7_Click(object sender, RoutedEventArgs e)
         {
-            var result = MessageBox.Show("ConfirmExitSystemSystem?", "Warning", MessageBoxButton.OKCancel);
+            var result = MessageBox.Show("Confirm exit system?", "Warning", MessageBoxButton.OKCancel);
             if (result == MessageBoxResult.Cancel) return;
             //SystemLog.AddLog(new SystemLog(EventType.Simple, DateTime.Now, App.LogSource, "Exit"));
             App.Current.Shutdown();

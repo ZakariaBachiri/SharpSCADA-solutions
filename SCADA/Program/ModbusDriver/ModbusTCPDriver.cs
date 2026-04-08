@@ -8,7 +8,7 @@ using System.Text;
 
 namespace ModbusDriver
 {
-    [Description("Modbus TCPProtocol")]
+    [Description("Modbus TCP Protocol")]
     public sealed class ModbusTCPReader : IPLCDriver, IMultiReadWrite                    //IPLCDriver : IDriver, IReaderWriter       IDriver : IDisposable
     {
         #region

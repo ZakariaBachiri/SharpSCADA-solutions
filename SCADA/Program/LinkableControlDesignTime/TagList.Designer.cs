@@ -158,7 +158,7 @@ namespace HMIControl.VisualStudio.Design
             this.chkAchive.Name = "chkAchive";
             this.chkAchive.Size = new System.Drawing.Size(72, 16);
             this.chkAchive.TabIndex = 16;
-            this.chkAchive.Text = "WhetherArchive";
+            this.chkAchive.Text = "Whether Archive";
             this.chkAchive.UseVisualStyleBackColor = true;
             // 
             // chkActive

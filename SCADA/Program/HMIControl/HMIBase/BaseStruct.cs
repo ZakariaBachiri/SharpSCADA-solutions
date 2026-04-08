@@ -110,9 +110,9 @@ namespace HMIControl
         public const string LOWLEVEL = "Low level";
         public const string SPEED = "Speed";
         public const string AMPS = "Current";
-        public const string LEFT = "";
-        public const string RIGHT = "";
-        public const string MID = " in ";
+        public const string LEFT = "Left";
+        public const string RIGHT = "Right";
+        public const string MID = "Mid";
         public const string STATE = "StatusChange";
         public const string STATE1 = "Status1";
         public const string STATE2 = "Status2";

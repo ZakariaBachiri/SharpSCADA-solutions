@@ -56,7 +56,7 @@
                 </ListView.View>
             </ListView>
         </TabItem>
-        <TabItem Header="Alarm RecordsQuery">
+        <TabItem Header="Alarm Records Query">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="32"/>

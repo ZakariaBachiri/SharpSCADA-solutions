@@ -355,7 +355,7 @@ namespace TagConfig
             dataGridViewCellStyle4.NullValue = false;
             this.Column12.DefaultCellStyle = dataGridViewCellStyle4;
             this.Column12.FalseValue = "False";
-            this.Column12.HeaderText = "WhetherArchive";
+            this.Column12.HeaderText = "Whether Archive";
             this.Column12.Name = "Column12";
             this.Column12.TrueValue = "True";
             this.Column12.Width = 70;
