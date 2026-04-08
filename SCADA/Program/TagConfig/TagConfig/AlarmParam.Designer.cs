@@ -1,4 +1,4 @@
-﻿namespace TagConfig
+namespace TagConfig
 {
     partial class AlarmParam
     {
@@ -131,7 +131,7 @@
             this.grpLimit.Size = new System.Drawing.Size(613, 154);
             this.grpLimit.TabIndex = 0;
             this.grpLimit.TabStop = false;
-            this.grpLimit.Text = "差限报警";
+            this.grpLimit.Text = "Differential limit alarm";
             // 
             // cboLOLO
             // 
@@ -179,7 +179,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(43, 13);
             this.label2.TabIndex = 18;
-            this.label2.Text = "延时：";
+            this.label2.Text = "Delay:";
             // 
             // txtDebLim
             // 
@@ -195,7 +195,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(43, 13);
             this.label1.TabIndex = 16;
-            this.label1.Text = "死区：";
+            this.label1.Text = "Dead band:";
             // 
             // txtMsgLOLO
             // 
@@ -260,7 +260,7 @@
             this.chkLOLO.Name = "chkLOLO";
             this.chkLOLO.Size = new System.Drawing.Size(50, 17);
             this.chkLOLO.TabIndex = 3;
-            this.chkLOLO.Text = "低低";
+            this.chkLOLO.Text = "Low-low";
             this.chkLOLO.UseVisualStyleBackColor = true;
             // 
             // chkLO
@@ -270,7 +270,7 @@
             this.chkLO.Name = "chkLO";
             this.chkLO.Size = new System.Drawing.Size(38, 17);
             this.chkLO.TabIndex = 2;
-            this.chkLO.Text = "低";
+            this.chkLO.Text = "Low";
             this.chkLO.UseVisualStyleBackColor = true;
             // 
             // chkHI
@@ -280,7 +280,7 @@
             this.chkHI.Name = "chkHI";
             this.chkHI.Size = new System.Drawing.Size(38, 17);
             this.chkHI.TabIndex = 1;
-            this.chkHI.Text = "高";
+            this.chkHI.Text = "High";
             this.chkHI.UseVisualStyleBackColor = true;
             // 
             // chkHIHI
@@ -290,7 +290,7 @@
             this.chkHIHI.Name = "chkHIHI";
             this.chkHIHI.Size = new System.Drawing.Size(50, 17);
             this.chkHIHI.TabIndex = 0;
-            this.chkHIHI.Text = "高高";
+            this.chkHIHI.Text = "HighHigh";
             this.chkHIHI.UseVisualStyleBackColor = true;
             // 
             // grpDev
@@ -316,7 +316,7 @@
             this.grpDev.Size = new System.Drawing.Size(613, 99);
             this.grpDev.TabIndex = 1;
             this.grpDev.TabStop = false;
-            this.grpDev.Text = "偏差报警";
+            this.grpDev.Text = "Deviation alarm";
             // 
             // rdValue
             // 
@@ -327,7 +327,7 @@
             this.rdValue.Size = new System.Drawing.Size(61, 17);
             this.rdValue.TabIndex = 30;
             this.rdValue.TabStop = true;
-            this.rdValue.Text = "绝对值";
+            this.rdValue.Text = "Absolute value";
             this.rdValue.UseVisualStyleBackColor = false;
             // 
             // rdPercent
@@ -337,7 +337,7 @@
             this.rdPercent.Name = "rdPercent";
             this.rdPercent.Size = new System.Drawing.Size(61, 17);
             this.rdPercent.TabIndex = 29;
-            this.rdPercent.Text = "百分比";
+            this.rdPercent.Text = "Percentage";
             this.rdPercent.UseVisualStyleBackColor = true;
             // 
             // cboMinDev
@@ -370,7 +370,7 @@
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(43, 13);
             this.label8.TabIndex = 24;
-            this.label8.Text = "参数：";
+            this.label8.Text = "Parameter:";
             // 
             // txtDelayDev
             // 
@@ -386,7 +386,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(43, 13);
             this.label3.TabIndex = 22;
-            this.label3.Text = "延时：";
+            this.label3.Text = "Delay:";
             // 
             // txtDebDev
             // 
@@ -402,7 +402,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(43, 13);
             this.label4.TabIndex = 20;
-            this.label4.Text = "死区：";
+            this.label4.Text = "Dead band:";
             // 
             // txtMsgMin
             // 
@@ -425,7 +425,7 @@
             this.chkMinDev.Name = "chkMinDev";
             this.chkMinDev.Size = new System.Drawing.Size(62, 17);
             this.chkMinDev.TabIndex = 11;
-            this.chkMinDev.Text = "下偏差";
+            this.chkMinDev.Text = "Lower deviation";
             this.chkMinDev.UseVisualStyleBackColor = true;
             // 
             // txtMsgMaj
@@ -449,7 +449,7 @@
             this.chkMajDev.Name = "chkMajDev";
             this.chkMajDev.Size = new System.Drawing.Size(62, 17);
             this.chkMajDev.TabIndex = 7;
-            this.chkMajDev.Text = "上偏差";
+            this.chkMajDev.Text = "Upper deviation";
             this.chkMajDev.UseVisualStyleBackColor = true;
             // 
             // grpRate
@@ -471,7 +471,7 @@
             this.grpRate.Size = new System.Drawing.Size(613, 97);
             this.grpRate.TabIndex = 2;
             this.grpRate.TabStop = false;
-            this.grpRate.Text = "变化率报警";
+            this.grpRate.Text = "Rate of change alarm";
             // 
             // cboLORt
             // 
@@ -503,7 +503,7 @@
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(43, 13);
             this.label5.TabIndex = 22;
-            this.label5.Text = "延时：";
+            this.label5.Text = "Delay:";
             // 
             // txtDebRt
             // 
@@ -519,7 +519,7 @@
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(43, 13);
             this.label6.TabIndex = 20;
-            this.label6.Text = "死区：";
+            this.label6.Text = "Dead band:";
             // 
             // txtMsgLORt
             // 
@@ -542,7 +542,7 @@
             this.chkLORt.Name = "chkLORt";
             this.chkLORt.Size = new System.Drawing.Size(38, 17);
             this.chkLORt.TabIndex = 11;
-            this.chkLORt.Text = "低";
+            this.chkLORt.Text = "Low";
             this.chkLORt.UseVisualStyleBackColor = true;
             // 
             // txtMsgHIRt
@@ -566,7 +566,7 @@
             this.chkHIRt.Name = "chkHIRt";
             this.chkHIRt.Size = new System.Drawing.Size(38, 17);
             this.chkHIRt.TabIndex = 7;
-            this.chkHIRt.Text = "高";
+            this.chkHIRt.Text = "High";
             this.chkHIRt.UseVisualStyleBackColor = true;
             // 
             // grpDig
@@ -583,7 +583,7 @@
             this.grpDig.Size = new System.Drawing.Size(613, 68);
             this.grpDig.TabIndex = 3;
             this.grpDig.TabStop = false;
-            this.grpDig.Text = "开关量报警";
+            this.grpDig.Text = "OpenCloseAmountAlarm";
             // 
             // cboDig
             // 
@@ -600,7 +600,7 @@
             this.radioButton2.Name = "radioButton2";
             this.radioButton2.Size = new System.Drawing.Size(61, 17);
             this.radioButton2.TabIndex = 28;
-            this.radioButton2.Text = "负触发";
+            this.radioButton2.Text = "Negative trigger";
             this.radioButton2.UseVisualStyleBackColor = false;
             // 
             // rdDig
@@ -612,7 +612,7 @@
             this.rdDig.Size = new System.Drawing.Size(61, 17);
             this.rdDig.TabIndex = 27;
             this.rdDig.TabStop = true;
-            this.rdDig.Text = "正触发";
+            this.rdDig.Text = "Positive trigger";
             this.rdDig.UseVisualStyleBackColor = true;
             // 
             // chkDig
@@ -622,7 +622,7 @@
             this.chkDig.Name = "chkDig";
             this.chkDig.Size = new System.Drawing.Size(62, 17);
             this.chkDig.TabIndex = 26;
-            this.chkDig.Text = "开关量";
+            this.chkDig.Text = "OpenCloseAmount";
             this.chkDig.UseVisualStyleBackColor = true;
             // 
             // txtDelayDig
@@ -639,7 +639,7 @@
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(43, 13);
             this.label7.TabIndex = 22;
-            this.label7.Text = "延时：";
+            this.label7.Text = "Delay:";
             // 
             // txtMsgDig
             // 
@@ -660,7 +660,7 @@
             this.grpQua.Size = new System.Drawing.Size(613, 74);
             this.grpQua.TabIndex = 4;
             this.grpQua.TabStop = false;
-            this.grpQua.Text = "质量戳报警";
+            this.grpQua.Text = "Quality stamp alarm";
             // 
             // cboQua
             // 
@@ -677,7 +677,7 @@
             this.chkQua.Name = "chkQua";
             this.chkQua.Size = new System.Drawing.Size(50, 17);
             this.chkQua.TabIndex = 25;
-            this.chkQua.Text = "质量";
+            this.chkQua.Text = "Quality";
             this.chkQua.UseVisualStyleBackColor = true;
             // 
             // txtDelayQua
@@ -694,7 +694,7 @@
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(43, 13);
             this.label10.TabIndex = 20;
-            this.label10.Text = "延时：";
+            this.label10.Text = "Delay:";
             // 
             // txtMsgQua
             // 
@@ -710,7 +710,7 @@
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(100, 13);
             this.label11.TabIndex = 19;
-            this.label11.Text = "阈值";
+            this.label11.Text = "Threshold";
             this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label12
@@ -721,7 +721,7 @@
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(55, 13);
             this.label12.TabIndex = 20;
-            this.label12.Text = "报警类型";
+            this.label12.Text = "AlarmType";
             // 
             // label13
             // 
@@ -730,7 +730,7 @@
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(337, 13);
             this.label13.TabIndex = 21;
-            this.label13.Text = "消息文本";
+            this.label13.Text = "MessageText";
             this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label14
@@ -740,7 +740,7 @@
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(95, 13);
             this.label14.TabIndex = 22;
-            this.label14.Text = "优先级";
+            this.label14.Text = "Priority";
             // 
             // AlarmParam
             // 
@@ -760,7 +760,7 @@
             this.MinimizeBox = false;
             this.Name = "AlarmParam";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "报警设置";
+            this.Text = "AlarmSettings";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.AlarmParam_FormClosing);
             this.Load += new System.EventHandler(this.AlarmParam_Load);
             this.grpLimit.ResumeLayout(false);

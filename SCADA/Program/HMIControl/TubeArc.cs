@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Windows;
 
 namespace HMIControl
@@ -15,7 +15,7 @@ namespace HMIControl
             DefaultStyleKeyProperty.OverrideMetadata(typeof(TubeArc), new FrameworkPropertyMetadata(typeof(TubeArc)));
         }
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public ConnectOrientation Orientation
         {

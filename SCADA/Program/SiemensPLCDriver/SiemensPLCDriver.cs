@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text;
@@ -7,7 +7,7 @@ using DataService;
 
 namespace SiemensPLCDriver
 {
-    [Description("S7 以太网协议")]
+    [Description("S7 Ethernet protocol")]
     public sealed class SiemensTCPReader : IPLCDriver, IMultiReadWrite
     {
         libnodave.daveOSserialType fds;
@@ -358,7 +358,7 @@ namespace SiemensPLCDriver
             }
         }
 
-        public byte[] ReadBytes(DeviceAddress address, ushort len)//从PLC中读取自己数组
+        public byte[] ReadBytes(DeviceAddress address, ushort len)//FromPLCRead own array from
         {
             if (dc != null)
             {
@@ -503,7 +503,7 @@ namespace SiemensPLCDriver
             {
                 lock (_async)
                 {
-                    res = dc.readBits(address.Area, address.DBNumber, address.Start * 8 + address.Bit, 1, null);//修改了原地址上的Bug
+                    res = dc.readBits(address.Area, address.DBNumber, address.Start * 8 + address.Bit, 1, null);//Modified the original addressBug
                     if (res == 0) return new ItemData<bool>(dc.getS8() != 0, 0, QUALITIES.QUALITY_GOOD);
                 }
                 _closed = true; dc = null; _closeTime = DateTime.Now;
@@ -610,7 +610,7 @@ namespace SiemensPLCDriver
                 buffer[1] = (byte)textArr.Length;
                 textArr.CopyTo(buffer, 2);
                 return dc == null ? -1 : dc.writeManyBytes(address.Area, address.DBNumber, address.Start,
-                    buffer.Length, buffer); //1200前置空格
+                    buffer.Length, buffer); //1200Leading space
             }
         }
 
@@ -676,7 +676,7 @@ namespace SiemensPLCDriver
                             switch (addrsArr[i].VarType)
                             {
                                 case DataType.BOOL:
-                                    itemArr[i].Value.Boolean = dc.getU8() > 0;//需测试
+                                    itemArr[i].Value.Boolean = dc.getU8() > 0;//Needs testing
                                     break;
                                 case DataType.BYTE:
                                     itemArr[i].Value.Byte = (byte)dc.getU8();
@@ -789,7 +789,7 @@ namespace SiemensPLCDriver
                     }
                     catch (Exception err)
                     {
-                        if (OnError != null) OnError(this, new IOErrorEventArgs(err.Message));//可考虑把相应地址和数值加入
+                        if (OnError != null) OnError(this, new IOErrorEventArgs(err.Message));//Consider adding corresponding address and value
                     }
                 }
                 libnodave.resultSet rs = new libnodave.resultSet();

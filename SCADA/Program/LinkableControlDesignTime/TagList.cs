@@ -1,4 +1,4 @@
-﻿using DatabaseLib;
+using DatabaseLib;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -14,10 +14,10 @@ namespace HMIControl.VisualStudio.Design
 
         public static readonly List<DataTypeSource> DataDict = new List<DataTypeSource>
         {
-           new DataTypeSource (1,"开关型"),new DataTypeSource (3,"字节"), new DataTypeSource (4,"短整型"),
-           new DataTypeSource (5,"单字型"),new DataTypeSource (6,"双字型"),new DataTypeSource (7,"长整型"),
-           new DataTypeSource (8,"浮点型"),new DataTypeSource (9,"系统型"),new DataTypeSource (10,"ASCII字符串"),
-           new DataTypeSource (11,"UNICODE字符串"),new DataTypeSource(0,"")
+           new DataTypeSource (1,"OpenCloseType"),new DataTypeSource (3,"Byte"), new DataTypeSource (4,"Short integer type"),
+           new DataTypeSource (5,"Single word type"),new DataTypeSource (6,"Double word type"),new DataTypeSource (7,"Long integer type"),
+           new DataTypeSource (8,"Float type"),new DataTypeSource (9,"System type"),new DataTypeSource (10,"ASCIIString"),
+           new DataTypeSource (11,"UNICODEString"),new DataTypeSource(0,"")
         };
 
         public TagList(string txt = null)
@@ -90,8 +90,8 @@ namespace HMIControl.VisualStudio.Design
             dataGridView1.CurrentCell = null;
             bindingSource1.EndEdit();
             if (DataHelper.Instance.BulkCopy(new TagDataReader(metaList), "Meta_Tag", "DELETE FROM Meta_Tag;", SqlBulkCopyOptions.KeepIdentity))
-                MessageBox.Show("保存成功");
-            else MessageBox.Show("保存失败");
+                MessageBox.Show("Save successful");
+            else MessageBox.Show("Save failed");
         }
 
         private void toolStripButton2_Click(object sender, EventArgs e)

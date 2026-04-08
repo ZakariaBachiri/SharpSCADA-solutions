@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Windows;
 
@@ -20,7 +20,7 @@ namespace HMIControl
             VisualStateManager.GoToState(obj as MagnetValve, (bool)args.NewValue ? "ON" : "OFF", true);
         }
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public bool Open
         {

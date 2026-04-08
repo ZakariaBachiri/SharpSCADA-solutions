@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Windows;
 
@@ -34,7 +34,7 @@ namespace HMIControl
         {
             VisualStateManager.GoToState(obj as LiquidBuf1, (bool)args.NewValue ? "highLevelon" : "HighLevelOFF", true);
         }
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public bool InOil
         {
@@ -94,21 +94,21 @@ namespace HMIControl
 
         public override string[] GetActions()
         {
-            return new string[] { TagActions.DEVICENAME, TagActions.VISIBLE, TagActions.CAPTION, TagActions.HIGHLEVEL, "进油", "喷油" };
+            return new string[] { TagActions.DEVICENAME, TagActions.VISIBLE, TagActions.CAPTION, TagActions.HIGHLEVEL, "Oil inlet", "Oil spray" };
         }
 
         public override Action SetTagReader(string key, Delegate tagChanged)
         {
             switch (key)
             {
-                case "进油":
+                case "Oil inlet":
                     var _funcOn = tagChanged as Func<bool>;
                     if (_funcOn != null)
                     {
                         return delegate { InOil = _funcOn(); };
                     }
                     else return null;
-                case "喷油":
+                case "Oil spray":
                     var _funcOff = tagChanged as Func<bool>;
                     if (_funcOff != null)
                     {

@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System;
 using System.ComponentModel;
 
@@ -6,7 +6,7 @@ namespace HMIControl
 {
     /// <summary>
     ///     <MyNamespace:FeedBin/>
-    ///   喂料仓
+    ///   Feed bin
     /// </summary>
     [Startable]
     public class FeedBin : HMIControlBase
@@ -53,7 +53,7 @@ namespace HMIControl
             VisualStateManager.GoToState(this, Alarm ? "Alarming" : "Normal", true);
         }
 
-        #region HMI属性
+        #region HMI Properties
 
         [Category("HMI")]
         public bool BelowSQL

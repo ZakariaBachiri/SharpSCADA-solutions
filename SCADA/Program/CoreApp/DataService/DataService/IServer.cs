@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace DataService
 {
-    //历史数据、报警数据的提交和数据均从服务器
+    //Historical data, alarm data submission and data all from server
     public interface IHDAServer : IDisposable
     {
         IEnumerable<HistoryData> ReadAtTime(params DateTime[] timeStamps);
@@ -31,7 +31,7 @@ namespace DataService
         ITag this[short id] { get; }
         ITag this[string name] { get; }
         ExpressionEval Eval { get; }
-        Object SyncRoot { get; }//对所有涉及集合更改项目使用；包括IGROUP的ADDITEMS
+        Object SyncRoot { get; }//Use for all collection modification operations; includes IGROUP ADDITEMS
         IList<TagMetaData> MetaDataList { get; }
         IList<Scaling> ScalingList { get; }
         IEnumerable<IDriver> Drivers { get; }
@@ -40,7 +40,7 @@ namespace DataService
             string assembly, string className, string spare1, string spare2);
         IGroup GetGroupByName(string name);
         int GetScaleByID(short id);
-        int GetItemProperties(short id);//返回的是元数据在元数据列表的索引
+        int GetItemProperties(short id);//Returns index of Metadata in the Metadata list
         bool RemoveDriver(IDriver device);
         bool AddItemIndex(string key, ITag value);
         bool RemoveItemIndex(string key);
@@ -51,13 +51,13 @@ namespace DataService
 
     public class FCTCOMMAND
     {
-        public const byte fctHead = 0xAB;//报头可加密，如报头不符，则不进行任何操作；客户端Socket发送报警请求，封装于Server
+        public const byte fctHead = 0xAB;//Header can be encrypted; if header doesn't match, no action taken; client Socket sends alarm request, encapsulated in Server
         public const byte fctHdaIdRequest = 30;
         public const byte fctHdaRequest = 31;
         public const byte fctAlarmRequest = 32;
         public const byte fctOrderChange = 33;
         public const byte fctReset = 34;
-        public const byte fctXMLHead = 0xEE;//xml协议
+        public const byte fctXMLHead = 0xEE;//xml protocol
         public const byte fctReadSingle = 1;
         public const byte fctReadMultiple = 2;
         public const byte fctWriteSingle = 5;

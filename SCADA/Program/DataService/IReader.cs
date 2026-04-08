@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace DataService
@@ -48,7 +48,7 @@ namespace DataService
     {
         short ID { get; }
         string Name { get; }
-        string ServerName { get; set; }//可以考虑增加一个附加参数，Sever只定义本机名
+        string ServerName { get; set; }//Consider adding an additional parameter, Server only defines local hostname
         bool IsClosed { get; }
         int TimeOut { get; set; }
         IEnumerable<IGroup> Groups { get; }

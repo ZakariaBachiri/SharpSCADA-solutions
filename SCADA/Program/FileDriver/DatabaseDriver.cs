@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,7 +7,7 @@ using DataService;
 
 namespace FileDriver
 {
-    [Description("SQL 数据库")]
+    [Description("SQL Database")]
     public class DataBaseReader : IFileDriver, IMultiReadWrite
     {
         public bool IsClosed
@@ -113,11 +113,11 @@ namespace FileDriver
             builder.ConnectTimeout = _timeOut;
             builder.IntegratedSecurity = true;
             m_Conn = new SqlConnection(builder.ConnectionString);
-            //mySqlConnection.ConnectionTimeout = 1;//设置连接超时的时间,写在连接字符串内
+            //mySqlConnection.ConnectionTimeout = 1;//Set connection timeout,Written in connection string
             try
             {
                 //Open DataBase
-                //打开数据库
+                //Open database
                 m_Conn.Open();
                 return m_Conn.State == ConnectionState.Open;
             }
@@ -452,7 +452,7 @@ namespace FileDriver
                 str += addrsArr[i].CacheIndex + '|' + (int)addrsArr[i].VarType + ',';
             }
             param.Value = str;
-            var dataReader = ExecuteProcedureReader("BatchReadByID", param);//可以采用IN 操作符+,
+            var dataReader = ExecuteProcedureReader("BatchReadByID", param);//Can useIN Operator+,
             if (dataReader == null)
                 return null;
             else
@@ -547,7 +547,7 @@ namespace FileDriver
                                     break;
                                 case DataType.STR:
                                     list[i].Text = Convert.ToString(reader.GetValue(2));
-                                    //如何传送字符串？
+                                    //How to transfer string?
                                     break;
                             }
                             i++;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Windows;
 
@@ -15,7 +15,7 @@ namespace HMIControl
             DependencyProperty.Register("Running", typeof(bool), typeof(MagnetCleaner),
             new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender,
                 new PropertyChangedCallback(OnValueChanged)));
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public bool Running
         {

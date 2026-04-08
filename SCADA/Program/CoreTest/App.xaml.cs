@@ -54,7 +54,7 @@ namespace CoreTest
             {
                 if (process.Id != curr.Id)
                 {
-                    System.Windows.MessageBox.Show("程序已启动!");
+                    System.Windows.MessageBox.Show("Program started!");
                     Environment.Exit(0);
                 }
             }

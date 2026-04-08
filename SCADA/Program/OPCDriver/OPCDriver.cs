@@ -24,7 +24,7 @@ namespace OPCDriver
             {
                 //SetActive(value);
                 //_isActive = GetState().Active;
-                _isActive = value;//OPC 该接口因COM组件的问题导致不能用！
+                _isActive = value;//OPC This interface becauseCOMComponent issue prevents use!
             }
         }
 

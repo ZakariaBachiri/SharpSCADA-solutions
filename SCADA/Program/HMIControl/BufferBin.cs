@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Windows;
 
@@ -28,7 +28,7 @@ namespace HMIControl
 
         public static readonly DependencyProperty VolumnProperty = DependencyProperty.Register("Volumn", typeof(double), typeof(BufferBin));
 
-        #region HMI属性
+        #region HMI Properties
 
         [Category("HMI")]
         public bool LowLevel

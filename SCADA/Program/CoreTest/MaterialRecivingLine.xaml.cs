@@ -5,7 +5,7 @@ using System.Windows.Controls;
 namespace CoreTest
 {
     /// <summary>
-    /// Batching_SBT.xaml 的交互逻辑
+    /// Batching_SBT.xaml interaction logic
     /// </summary>
     public partial class MaterialRecivingLine : UserControl
     {

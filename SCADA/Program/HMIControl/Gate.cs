@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Windows;
 
@@ -20,7 +20,7 @@ namespace HMIControl
             DependencyProperty.Register("GateClose", typeof(bool), typeof(Gate),
             new PropertyMetadata(new PropertyChangedCallback(OnValueChanged)));
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public bool GateOpen
         {

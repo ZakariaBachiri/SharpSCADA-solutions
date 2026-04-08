@@ -692,7 +692,7 @@ namespace DataService
         public unsafe ItemData<float> ReadFloat(DeviceAddress address)
         {
             int result = _cache[address.CacheIndex];
-            return new ItemData<float>(*(((float*)&result)), 0, QUALITIES.QUALITY_GOOD);//强制将4字节转换为浮点格式
+            return new ItemData<float>(*(((float*)&result)), 0, QUALITIES.QUALITY_GOOD);//Force convert 4 bytes to float format
         }
 
         public ItemData<object> ReadValue(DeviceAddress address)

@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System;
 using System.ComponentModel;
 
@@ -15,7 +15,7 @@ namespace HMIControl
         public static DependencyProperty RunningProperty = DependencyProperty.Register("Running", typeof(bool), typeof(Sifter),
            new PropertyMetadata(false, new PropertyChangedCallback(ValueChangedCallback)));
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public bool Running
         {

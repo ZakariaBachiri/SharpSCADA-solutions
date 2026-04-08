@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
@@ -9,7 +9,7 @@ using Tuxeip;
 
 namespace ABPLCDriver
 {
-    [Description("EtherNet IP协议")]
+    [Description("EtherNet IPProtocol")]
     public unsafe class ABEtherNetReader : IPLCDriver
     {
         Eip_Connection* connection;
@@ -176,12 +176,12 @@ namespace ABPLCDriver
         public string GetAddress(DeviceAddress address)
         {
             return string.Concat(address.Area == ABAREA.N ? "N" : "F", address.DBNumber.ToString(), "[", address.Start.ToString(), "]",
-                address.VarType == DataType.BOOL ? "." + address.Bit.ToString() : "");//考虑对localData I/O信号的解析
+                address.VarType == DataType.BOOL ? "." + address.Bit.ToString() : "");//Consider localData I/O signal parsing
         }
 
         public DeviceAddress GetDeviceAddress(string address)
         {
-            DeviceAddress addr = DeviceAddress.Empty;//考虑对localData I/O信号的解析
+            DeviceAddress addr = DeviceAddress.Empty;//Consider localData I/O signal parsing
             if (!string.IsNullOrEmpty(address))
             {
                 addr.Area = address[0] == 'N' ? ABAREA.N : ABAREA.F;
@@ -439,7 +439,7 @@ namespace ABPLCDriver
             int offset = 0;
             foreach (PDUArea area in _rangeList)
             {
-                float[] prcv = ((ABEtherNetReader)_plcReader).ReadFloatArray(area.Start, (ushort)area.Len);//从PLC读取数据  
+                float[] prcv = ((ABEtherNetReader)_plcReader).ReadFloatArray(area.Start, (ushort)area.Len);//FromPLCRead data  
                 if (prcv == null)
                 {
                     return;
@@ -447,7 +447,7 @@ namespace ABPLCDriver
                 else
                 {
                     int len = prcv.Length;
-                    int index = area.StartIndex;//index指向_items中的Tag元数据
+                    int index = area.StartIndex;//index points to _items in TagMetadata
                     int count = index + area.Count;
                     while (index < count)
                     {
@@ -501,7 +501,7 @@ namespace ABPLCDriver
                     for (int j = 0; j < len; j++)
                     {
                         cache[j + offset] = prcv[j];
-                    }//将PLC读取的数据写入到CacheReader中
+                    }//Write PLC read data to CacheReader 
                     offset += len;
                 }
             }

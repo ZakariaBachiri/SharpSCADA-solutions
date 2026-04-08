@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -15,7 +15,7 @@ using System.Windows.Shapes;
 namespace HMIControl
 {
     /// <summary>
-    /// UserControl2.xaml 的交互逻辑
+    /// UserControl2.xaml interaction logic
     /// </summary>
     public class AlarmControl : HMIControlBase
     {
@@ -28,7 +28,7 @@ namespace HMIControl
             new PropertyMetadata(new PropertyChangedCallback(ValueChangedCallback)));
 
 
-        #region HMI属性
+        #region HMI Properties
 
         [Category("HMI")]
         public bool Alarm1

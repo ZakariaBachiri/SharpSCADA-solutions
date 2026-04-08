@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -68,14 +68,14 @@ namespace DataService
 
         public static bool ValidationExpression(string expression)
         {
-            return true;//可加入正则表达式验证
+            return true;//Can add regex validation
         }
 
         /// <summary>
-        /// 操作符运算级别
+        /// Operator precedence level
         /// </summary>
-        /// <param name="strOperator">操作符</param>
-        /// <returns>操作运算符，空格返回0，出错返回-1</returns>
+        /// <param name="strOperator">Operator</param>
+        /// <returns>Operator, space returns 0, error returns -1</returns>
         private static byte GetOperatorLevel(char strOperator)
         {
             switch (strOperator)
@@ -114,41 +114,41 @@ namespace DataService
         }
 
         /// <summary>
-        /// 将中缀表达式转换为逆波兰表达式
+        /// Convert infix expression to reverse Polish notation
         /// </summary>
-        /// <param name="expression">标准中缀表达式</param>
-        /// <returns>标准逆波兰表达式</returns>
+        /// <param name="expression">Standard infix expression</param>
+        /// <returns>Standard Reverse Polish notation expression</returns>
         public static List<string> RpnExpression(string expression)
         {
-            //加入结束标记
-            //定义出栈和入栈堆栈
+            //Add end marker
+            //Define pop and push stack
             string[] strNum = expression.Split('~', '%', '>', '<', '=', '!', '&', '|', '?', '#', '^', '+', '-', '*', '/', '(', ')');
             if (strNum.Length < 2) return new List<string>() { expression };
-            //操作运算符堆栈
+            //Operator stack
             Stack<Operator> oper = new Stack<Operator>();
-            //定义输出堆栈
+            //Define output stack
             List<string> output = new List<string>();
 
-            //定义前缀表达式字符读取指针
+            //Define prefix expression character read pointer
             int i = 0;
 
-            //定义当前读取数字数组指针
+            //Define current read number array pointer
             int n = -1;
-            //定义操作运算符级别函数
+            //Define operator precedence function
             Operator op = new Operator();
-            //输出堆栈的大小
+            //Output stack size
             int intStackCount = 0;
 
-            //从左到右读取前缀表达式
+            //Read prefix expression left to right
             while (i < expression.Length)
             {
-                //读取一个字符
+                //Read oneCharacter
                 char strChar = expression[i];
-                //取字符的运算级别
+                //Get character operator precedence
                 if (strChar == '#') { i++; continue; }
                 byte intLevel = GetOperatorLevel(strChar);
                 if (intLevel == 0)
-                //数字直接推入输出堆栈
+                //Push number directly to output stack
                 {
                     while (n++ < strNum.Length)
                     {
@@ -156,18 +156,18 @@ namespace DataService
                         {
                             output.Add(strNum[n]);
                             i += strNum[n].Length;
-                            //移动数组指针
+                            //Move array pointer
                             break;
                         }
                     }
                 }
-                else //操作字符根据运算字符级别推入运算符堆栈
+                else //Push operator char onto operator stack based on precedence
                 {
                     if (oper.Count == 0)
                     {
-                        //运算符堆栈为空，直接推入堆栈
+                        //Operator stack is empty, push directly
                         oper.Push(new Operator(strChar, intLevel));
-                        //移动字符读取指针
+                        //Move character read pointer
                         i++;
                     }
                     else
@@ -175,21 +175,21 @@ namespace DataService
                         op = oper.Peek();
                         if (intLevel > op.Level || intLevel == 2)
                         {
-                            //运算字符比运算符堆栈最后的级别高或者运算符为'('直接推入运算符堆栈
+                            //Character level is higher than previous or operator is '(', push directly to operator stack
                             oper.Push(new Operator(strChar, intLevel));
-                            //移动字符读取指针
+                            //Move character read pointer
                             i++;
                         }
                         else
                         {
-                            //运算字符不高于运算符堆栈最后的级别，则将运算符堆栈出栈，直到比其高为止
+                            //If operator char precedence not higher than last in stack, pop stack until higher
                             intStackCount = oper.Count;
                             for (int m = 0; m < intStackCount; m++)
                             {
                                 op = oper.Peek();
                                 if (op.Level >= intLevel)
                                 {
-                                    //将操作符出栈并压入输入堆栈
+                                    //Pop operator and push to input stack
                                     char o = op.OperatorStack;
                                     if (!(o == ')' || o == '('))
                                     {
@@ -198,14 +198,14 @@ namespace DataService
                                     oper.Pop();
                                     if (op.Level == 2)
                                     {
-                                        //如果操作符堆栈中最后的操作符为'('则停止出栈
+                                        //If previous operator is '(' then stop popping stack
                                         i++;
                                         break;
                                     }
                                 }
                                 else
                                 {
-                                    //直到运算符已经高出运算符栈中最后的级别，则入栈
+                                    //Until operator has higher precedence than last in stack, then push
                                     oper.Push(new Operator(strChar, intLevel));
                                     i++;
                                     break;
@@ -228,17 +228,17 @@ namespace DataService
         }
 
         /// <summary>
-        /// 解逆波兰表达式
+        /// Solve reverse Polish notation expression
         /// </summary>
-        /// <param name="expression">标准逆波兰表达式</param>
-        /// <returns>逆波兰表达式的解</returns>
+        /// <param name="expression">Standard Reverse Polish notation expression</param>
+        /// <returns>RPN expression solution</returns>
         public LambdaExpression ComplieRpnExp(List<string> strNum)
         {
             _tagList.Clear();
-            //拆分逆波兰表达式
+            //SplitReverse Polish notation expression
             int intLenth = strNum.Count;
             if (intLenth == 0) return null;
-            //定义数字堆栈
+            //Define number stack
             try
             {
                 Stack<Expression> number = new Stack<Expression>();
@@ -701,7 +701,7 @@ namespace DataService
 
     [StructLayout(LayoutKind.Sequential)]
     /// <summary>
-    /// 操作符结构
+    /// Operator structure
     /// </summary>
     public struct Operator
     {

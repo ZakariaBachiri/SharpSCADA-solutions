@@ -37,80 +37,80 @@
     </LinearGradientBrush>
     
     <ContextMenu x:Key="BinContextMenu" >
-        <MenuItem Header="换至当前仓" Command="{x:Static local:DeviceCommand.ManualChangeStore}"/>
+        <MenuItem Header="Switch to current bin" Command="{x:Static local:DeviceCommand.ManualChangeStore}"/>
     </ContextMenu>
 
     <ContextMenu x:Key="CheckContextMenu" >
-        <MenuItem Header="启动" Command="{x:Static local:DeviceCommand.Start}"/>
-        <MenuItem Header="暂停" Command="{x:Static local:DeviceCommand.Stop}"/>
-        <MenuItem Header="保持" Command="{x:Static local:DeviceCommand.Hold}"/>
-        <MenuItem Header="忽略误差" Command="{x:Static local:DeviceCommand.IgnoreError}"/>
+        <MenuItem Header="Start" Command="{x:Static local:DeviceCommand.Start}"/>
+        <MenuItem Header="Pause" Command="{x:Static local:DeviceCommand.Stop}"/>
+        <MenuItem Header="Hold" Command="{x:Static local:DeviceCommand.Hold}"/>
+        <MenuItem Header="Ignore error" Command="{x:Static local:DeviceCommand.IgnoreError}"/>
     </ContextMenu>
 
 
     <ContextMenu x:Key="ScaleContextMenu" >
-        <MenuItem Header="启动" Command="{x:Static local:DeviceCommand.Start}"/>
-        <MenuItem Header="暂停" Command="{x:Static local:DeviceCommand.Stop}"/>
-        <MenuItem Header="保持" Command="{x:Static local:DeviceCommand.Hold}"/>
-        <MenuItem Header="更换源仓" Command="{x:Static local:DeviceCommand.ChangeOrigin}"/>
-        <MenuItem Header="忽略皮重" Command="{x:Static local:DeviceCommand.PermitTare}"/>
+        <MenuItem Header="Start" Command="{x:Static local:DeviceCommand.Start}"/>
+        <MenuItem Header="Pause" Command="{x:Static local:DeviceCommand.Stop}"/>
+        <MenuItem Header="Hold" Command="{x:Static local:DeviceCommand.Hold}"/>
+        <MenuItem Header="Change source bin" Command="{x:Static local:DeviceCommand.ChangeOrigin}"/>
+        <MenuItem Header="Ignore tare weight" Command="{x:Static local:DeviceCommand.PermitTare}"/>
     </ContextMenu>
 
     <ContextMenu x:Key="LiquidContextMenu" >
-        <MenuItem Header="启动" Command="{x:Static local:DeviceCommand.Start}"/>
-        <MenuItem Header="暂停" Command="{x:Static local:DeviceCommand.Stop}"/>
-        <MenuItem Header="保持" Command="{x:Static local:DeviceCommand.Hold}"/>
-        <MenuItem Header="忽略皮重" Command="{x:Static local:DeviceCommand.PermitTare}"/>
+        <MenuItem Header="Start" Command="{x:Static local:DeviceCommand.Start}"/>
+        <MenuItem Header="Pause" Command="{x:Static local:DeviceCommand.Stop}"/>
+        <MenuItem Header="Hold" Command="{x:Static local:DeviceCommand.Hold}"/>
+        <MenuItem Header="Ignore tare weight" Command="{x:Static local:DeviceCommand.PermitTare}"/>
     </ContextMenu>
 
     <ContextMenu x:Key="deviceContextMenu" >
-        <MenuItem Header="启动" Command="{x:Static local:DeviceCommand.Start}"/>
-        <MenuItem Header="暂停" Command="{x:Static local:DeviceCommand.Stop}"/>
-        <MenuItem Header="保持" Command="{x:Static local:DeviceCommand.Hold}"/>
+        <MenuItem Header="Start" Command="{x:Static local:DeviceCommand.Start}"/>
+        <MenuItem Header="Pause" Command="{x:Static local:DeviceCommand.Stop}"/>
+        <MenuItem Header="Hold" Command="{x:Static local:DeviceCommand.Hold}"/>
     </ContextMenu>
 
     <ContextMenu x:Key="mixerContextMenu" >
-        <MenuItem Header="启动" Command="{x:Static local:DeviceCommand.Start}"/>
-        <MenuItem Header="暂停" Command="{x:Static local:DeviceCommand.Stop}"/>
-        <MenuItem Header="保持" Command="{x:Static local:DeviceCommand.Hold}"/>
+        <MenuItem Header="Start" Command="{x:Static local:DeviceCommand.Start}"/>
+        <MenuItem Header="Pause" Command="{x:Static local:DeviceCommand.Stop}"/>
+        <MenuItem Header="Hold" Command="{x:Static local:DeviceCommand.Hold}"/>
     </ContextMenu>
     
     <ContextMenu x:Key="CMBufferBin">
-        <MenuItem Header="换至当前仓" Command="{x:Static local:DeviceCommand.ManualChangeStore}"/>
+        <MenuItem Header="Switch to current bin" Command="{x:Static local:DeviceCommand.ManualChangeStore}"/>
     </ContextMenu>
 
     <ContextMenu x:Key="MainDevice">
-        <MenuItem Header="启动" Command="{x:Static local:DeviceCommand.StartProduct}"/>
-        <MenuItem Header="停止" Command="{x:Static local:DeviceCommand.StartProduct}"/>
-        <MenuItem Header="取消" Command="{x:Static local:DeviceCommand.StartProduct}"/>
+        <MenuItem Header="Start" Command="{x:Static local:DeviceCommand.StartProduct}"/>
+        <MenuItem Header="Stop" Command="{x:Static local:DeviceCommand.StartProduct}"/>
+        <MenuItem Header="Cancel" Command="{x:Static local:DeviceCommand.StartProduct}"/>
 
     </ContextMenu>
 
     <ContextMenu x:Key="CoolDevice">
-        <MenuItem Header="启动" Command="{x:Static local:DeviceCommand.StartProduct}"/>
-        <MenuItem Header="停止" Command="{x:Static local:DeviceCommand.StartProduct}"/>
-        <MenuItem Header="取消" Command="{x:Static local:DeviceCommand.StartProduct}"/>
-        <MenuItem Header="保持" Command="{x:Static local:DeviceCommand.StartProduct}"/>
-        <MenuItem Header="排料" Command="{x:Static local:DeviceCommand.StartProduct}"/>
+        <MenuItem Header="Start" Command="{x:Static local:DeviceCommand.StartProduct}"/>
+        <MenuItem Header="Stop" Command="{x:Static local:DeviceCommand.StartProduct}"/>
+        <MenuItem Header="Cancel" Command="{x:Static local:DeviceCommand.StartProduct}"/>
+        <MenuItem Header="Hold" Command="{x:Static local:DeviceCommand.StartProduct}"/>
+        <MenuItem Header="Discharge material" Command="{x:Static local:DeviceCommand.StartProduct}"/>
     </ContextMenu>
 
-    <!--粉碎机上的弹出式菜单-->
+    <!--Popup menu for crusher-->
     <ContextMenu x:Key="GrindContextMenu" >
-        <MenuItem Header="复位" Command="{x:Static local:DeviceCommand.Abort}"/>
+        <MenuItem Header="Reset Bit" Command="{x:Static local:DeviceCommand.Abort}"/>
         <Separator/>
-        <MenuItem Header="启动生产" Command="{x:Static local:DeviceCommand.StartProduct}"/>
-        <MenuItem Header="停止生产" Command="{x:Static local:DeviceCommand.StopProduct}"/>
+        <MenuItem Header="Start production" Command="{x:Static local:DeviceCommand.StartProduct}"/>
+        <MenuItem Header="Stop production" Command="{x:Static local:DeviceCommand.StopProduct}"/>
         <Separator/>
-        <MenuItem Header="暂停生产" Command="{x:Static local:DeviceCommand.Pause}"/>
-        <MenuItem Header="恢复生产" Command="{x:Static local:DeviceCommand.Resume}"/>
+        <MenuItem Header="Pause production" Command="{x:Static local:DeviceCommand.Pause}"/>
+        <MenuItem Header="Resume production" Command="{x:Static local:DeviceCommand.Resume}"/>
         
-        <!--<MenuItem Header="保持" Command="{x:Static local:DeviceCommand.Hold}"/>
-        <MenuItem Header="更换源仓" Command="{x:Static local:DeviceCommand.ChangeOrigin}"/>
-        <MenuItem Header="忽略皮重" Command="{x:Static local:DeviceCommand.PermitTare}"/>-->
+        <!--<MenuItem Header="Hold" Command="{x:Static local:DeviceCommand.Hold}"/>
+        <MenuItem Header="Change source bin" Command="{x:Static local:DeviceCommand.ChangeOrigin}"/>
+        <MenuItem Header="Ignore tare weight" Command="{x:Static local:DeviceCommand.PermitTare}"/>-->
     </ContextMenu>
 
 
-    <!--轴端气缸Style-->
+    <!--Shaft-end cylinder Style-->
     <Style TargetType="{x:Type local:CylinderTopView}">
         <Setter Property="Template">
             <Setter.Value>
@@ -211,14 +211,14 @@
         <Setter Property="Alarm" Value="False"/>
     </Style>
 
-    <!--缓冲斗上的弹出式菜单，这种缓冲斗一般至于刮板机上方，与刮板机之间没有门设备-->
+    <!--Popup menu for buffer bin, this type of buffer bin is generally above the scraper conveyor, with no gate device between scraper conveyors-->
     <ContextMenu x:Key="ContextMenuBufferControl" >
-        <MenuItem Header="启动" Command="{x:Static local:DeviceCommand.Start}"/>
-        <MenuItem Header="暂停" Command="{x:Static local:DeviceCommand.Stop}"/>
+        <MenuItem Header="Start" Command="{x:Static local:DeviceCommand.Start}"/>
+        <MenuItem Header="Pause" Command="{x:Static local:DeviceCommand.Stop}"/>
     </ContextMenu>
 
 
-    <!--永磁筒Style-->
+    <!--Permanent magnet drumStyle-->
     <Style TargetType="{x:Type local:MagnetCleaner}">
         <Setter Property="Template">
             <Setter.Value>
@@ -579,7 +579,7 @@
         </Setter>
     </Style>
 
-    <!--气缸Style-->
+    <!--CylinderStyle-->
     <Style TargetType="{x:Type local:Cylinder}">
         <Setter Property="Template">
             <Setter.Value>
@@ -716,7 +716,7 @@
         <Setter Property="Alarm" Value="False"/>
     </Style>
 
-    <!--气缸Style-->
+    <!--CylinderStyle-->
     <Style TargetType="{x:Type local:CylinderStick}">
         <Setter Property="Template">
             <Setter.Value>
@@ -863,7 +863,7 @@
 
    
     
-    <!--电机Style-->
+    <!--MotorStyle-->
     <Style TargetType="{x:Type local:Motor}">
         <Setter Property="Template">
             <Setter.Value>
@@ -1022,7 +1022,7 @@
         </Setter>
     </Style>
 
-    <!--门Style-->
+    <!--GateStyle-->
     <Style TargetType="{x:Type local:Gate}">
         <Setter Property="Template">
             <Setter.Value>
@@ -1108,7 +1108,7 @@
         <Setter Property="GateOpen" Value="False"/>
     </Style>
 
-    <!--提升机Style-->
+    <!--Elevator/bucket conveyorStyle-->
     <Style TargetType="{x:Type local:Elevator}">
         <Setter Property="Template">
             <Setter.Value>
@@ -1530,9 +1530,9 @@
                                 </Path.Fill>
                             </Path>
                             <TextBlock x:Name="Amps" Panel.ZIndex="3" Foreground="#FF666666"
-                            	FontFamily="Microsoft YaHei" Margin="2.961,316.152,2.958,0"  VerticalAlignment="Top" TextAlignment="Center"  HorizontalAlignment="Stretch" Grid.Row="0" Height="21.75" Width="Auto" FontSize="16" Background="#FFD8D8D8" Grid.Column="0" RenderTransformOrigin="0.5,0.5" Text="电流"/>
+                            	FontFamily="Microsoft YaHei" Margin="2.961,316.152,2.958,0"  VerticalAlignment="Top" TextAlignment="Center"  HorizontalAlignment="Stretch" Grid.Row="0" Height="21.75" Width="Auto" FontSize="16" Background="#FFD8D8D8" Grid.Column="0" RenderTransformOrigin="0.5,0.5" Text="Current"/>
                             <TextBlock x:Name="Rpm" Panel.ZIndex="3" Foreground="#FF666666"
-                            	FontFamily="Microsoft YaHei" Margin="2.961,0,2.958,337.75"  VerticalAlignment="Bottom" TextAlignment="Center"  HorizontalAlignment="Stretch" Grid.Row="0" Height="22" Width="Auto" FontSize="16" Background="#FFD8D8D8" Grid.Column="0" RenderTransformOrigin="0.5,0.5" Text="转速"/>
+                            	FontFamily="Microsoft YaHei" Margin="2.961,0,2.958,337.75"  VerticalAlignment="Bottom" TextAlignment="Center"  HorizontalAlignment="Stretch" Grid.Row="0" Height="22" Width="Auto" FontSize="16" Background="#FFD8D8D8" Grid.Column="0" RenderTransformOrigin="0.5,0.5" Text="RPM/Speed"/>
                         </Grid>
                     </Viewbox>
                 </ControlTemplate>
@@ -1540,7 +1540,7 @@
         </Setter>
     </Style>
 
-    <!--分配器Style-->
+    <!--DistributorStyle-->
     <Style TargetType="{x:Type local:Distributor}">
         <Setter Property="Template">
             <Setter.Value>
@@ -1606,7 +1606,7 @@
         </Setter>
     </Style>
 
-    <!--刮板机Style-->
+    <!--Scraper conveyorStyle-->
     <Style TargetType="{x:Type local:ChainConveyor}">
         <Setter Property="Template">
             <Setter.Value>
@@ -1772,7 +1772,7 @@
         </Setter>
     </Style>
 
-    <!--配料仓Style-->
+    <!--Batching binStyle-->
     <Style TargetType="{x:Type local:FeedBin}">
         <Setter Property="Template">
             <Setter.Value>
@@ -2269,7 +2269,7 @@
         </Setter>
     </Style>
 
-    <!--配料秤Style-->
+    <!--Batching scaleStyle-->
     <Style TargetType="{x:Type local:Scale}">
         <Setter Property="Template">
             <Setter.Value>
@@ -2428,7 +2428,7 @@
 
     
 
-    <!--检验秤Style-->
+    <!--Inspection scaleStyle-->
     <Style TargetType="{x:Type local:Check}">
         <Setter Property="Template">
             <Setter.Value>
@@ -2580,7 +2580,7 @@
         </Setter>
     </Style>
 
-    <!--傻瓜分级筛Style-->
+    <!--Fool-proof grading screenStyle-->
     <Style TargetType="{x:Type local:Sifter}">
         <Setter Property="Template">
             <Setter.Value>
@@ -2785,7 +2785,7 @@
         </Setter>
     </Style>
     
-    <!--风扇Style-->
+    <!--FanStyle-->
     <Style TargetType="{x:Type local:Fan}">
         <Setter Property="Template">
             <Setter.Value>
@@ -4599,7 +4599,7 @@
         </Setter>
     </Style>
 
-    <!--粉碎机">-->
+    <!--Crusher">-->
 
     <Style TargetType="{x:Type local:Grind}">
         <Setter Property="Template">

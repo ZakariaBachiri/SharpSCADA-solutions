@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows.Forms;
 
 namespace TagConfig
@@ -36,7 +36,7 @@ namespace TagConfig
 
         private void button1_Click(object sender, EventArgs e)
         {
-            //加入变量地址设置 帮助
+            //Add variable address settings help
         }
 
         private void comboBox1_SelectedValueChanged(object sender, EventArgs e)
@@ -45,21 +45,21 @@ namespace TagConfig
             {
                 switch (comboBox1.Text)
                 {
-                    case "开关型":
-                    case "字节":
+                    case "OpenCloseType":
+                    case "Byte":
                         ((TagData)_source.Current).Size = 1;
                         break;
-                    case "短整型":
-                    case "单字型":
+                    case "Short integer type":
+                    case "Single word type":
                         ((TagData)_source.Current).Size = 2;
                         break;
-                    case "时间型":
-                    case "双字型":
-                    case "浮点型":
+                    case "TimeType":
+                    case "Double word type":
+                    case "Float type":
                         ((TagData)_source.Current).Size = 4;
                         break;
-                    case "ASCII字符串":
-                    case "UNICODE字符串":
+                    case "ASCIIString":
+                    case "UNICODEString":
 
                         break;
                 }

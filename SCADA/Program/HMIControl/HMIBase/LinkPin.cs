@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 
@@ -24,7 +24,7 @@ namespace HMIControl
 
         ControlAdorner parent;        
 
-        public Point RelativePosition { get; set; }//PIN在控件上的相对位置
+        public Point RelativePosition { get; set; }//PIN relative position on control
 
         public ConnectOrientation Orientation { get; set; }
         

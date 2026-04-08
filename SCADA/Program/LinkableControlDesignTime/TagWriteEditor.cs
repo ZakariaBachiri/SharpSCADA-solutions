@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 
@@ -52,7 +52,7 @@ namespace HMIControl.VisualStudio.Design
         {
             switch (e.ClickedItem.Text)
             {
-                case "保存":
+                case "Save":
                     {
                         string tagName = combo1.Text.Replace(" ", string.Empty).Replace("\n", string.Empty).Replace("\r", string.Empty);
                         string tagValue = coolTextBox1.Text.Replace(" ", string.Empty).Replace("\n", string.Empty).Replace("\r", string.Empty);
@@ -70,7 +70,7 @@ namespace HMIControl.VisualStudio.Design
                         this.Close();
                     }
                     break;
-                case "添加":
+                case "Add":
                     {
                         string tagName = combo1.Text.Replace(" ", string.Empty).Replace("\n", string.Empty).Replace("\r", string.Empty);
                         string tagValue = coolTextBox1.Text.Replace(" ", string.Empty).Replace("\n", string.Empty).Replace("\r", string.Empty);
@@ -91,7 +91,7 @@ namespace HMIControl.VisualStudio.Design
                         coolTextBox1.Text = string.Empty;
                     }
                     break;
-                case "删除":
+                case "Delete":
                     bindingSource1.RemoveCurrent();
                     combo1.Text = string.Empty;
                     coolTextBox1.Text = string.Empty;

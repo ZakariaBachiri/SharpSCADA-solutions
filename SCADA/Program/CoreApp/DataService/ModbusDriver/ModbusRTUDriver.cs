@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
@@ -9,7 +9,7 @@ using RJCP.IO.Ports;
 
 namespace ModbusDriver
 {
-    [Description("Modbus RTU协议")]
+    [Description("Modbus RTU Protocol")]
     public sealed class ModbusRTUReader : IPLCDriver
     {
         short _id;
@@ -445,7 +445,7 @@ namespace ModbusDriver
             int k = 0;
             foreach (PDUArea area in _rangeList)
             {
-                byte[] rcvBytes = _plcReader.ReadBytes(area.Start, (ushort)area.Len);//从PLC读取数据  
+                byte[] rcvBytes = _plcReader.ReadBytes(area.Start, (ushort)area.Len);//FromPLCRead data  
                 if (rcvBytes == null)
                 {
                     _plcReader.Connect();
@@ -457,7 +457,7 @@ namespace ModbusDriver
                     fixed (byte* p1 = rcvBytes)
                     {
                         short* prcv = (short*)p1;
-                        int index = area.StartIndex;//index指向_items中的Tag元数据
+                        int index = area.StartIndex;//index points to _items in TagMetadata
                         int count = index + area.Count;
                         while (index < count)
                         {
@@ -511,7 +511,7 @@ namespace ModbusDriver
                         for (int j = 0; j < len; j++)
                         {
                             cache[j + k] = prcv[j];
-                        }//将PLC读取的数据写入到CacheReader中
+                        }//Write PLC read data to CacheReader 
                     }
                     k += len;
                 }

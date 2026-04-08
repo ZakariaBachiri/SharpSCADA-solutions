@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -7,7 +7,7 @@ namespace HMIControl
 {
     public abstract class LinkableControl : Control
     {
-        #region 用于定义被连接端口的依赖属性
+        #region Dependency properties for connected port
         public static readonly DependencyProperty LeftPinProperty =
             DependencyProperty.Register("LeftPin", typeof(ConnectInfo), typeof(LinkableControl),
             new FrameworkPropertyMetadata(ConnectInfo.Empty));
@@ -46,7 +46,7 @@ namespace HMIControl
 
         #endregion        
 
-        public ControlAdorner LinkableAdorner{ get; set; }//在OnRenderSizeChanged函数中创建
+        public ControlAdorner LinkableAdorner{ get; set; }//Created in OnRenderSizeChanged function
 
         protected override void OnRenderSizeChanged(SizeChangedInfo sizeInfo)
         {

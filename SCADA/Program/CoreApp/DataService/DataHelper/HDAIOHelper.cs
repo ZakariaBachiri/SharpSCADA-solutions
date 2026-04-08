@@ -1,4 +1,4 @@
-﻿using DataService;
+using DataService;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -90,17 +90,17 @@ namespace DatabaseLib
             }
         }
 
-        public static int WriteToFile(DateTime date)//每天凌晨写入昨天的数据到文件，可以考虑用服务或计划任务;数据库只保留当天的记录；调度程序负责删除过期记录;历史数据应支持合并
+        public static int WriteToFile(DateTime date)//Write yesterday's data to file at midnight, can use service or scheduled task; database only keeps today's records; scheduler deletes expired records; historical data should support merging
         {
             int year = date.Year; int month = date.Month; int day = date.Day;
             string path = string.Concat(m_Path, "\\", year.ToString(), "-", month.ToString(), ".bin");
-            if (CreateFile(year, month))//如该月文件不存在，则创建；否则写入
+            if (CreateFile(year, month))//If the monthly file does not exist, create it; otherwise write to it
             {
                 using (FileStream stream = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {
-                    stream.Seek(day * 8, SeekOrigin.Begin);//先读入索引区，定位到该日期的指针
+                    stream.Seek(day * 8, SeekOrigin.Begin);//First read the index area, locate the pointer for this date
                     byte[] bits = new byte[8];
-                    stream.Read(bits, 0, 8);//如果该位置指针为>0的正数，说明该区域已有数据
+                    stream.Read(bits, 0, 8);//If position pointer is positive (>0), the area already has data
                     if (BitConverter.ToInt64(bits, 0) > 0) return -1;
                 }
                 using (var dataReader = DataHelper.Instance.ExecuteProcedureReader("WRITEHDATA", DataHelper.CreateParam("@DATE", SqlDbType.DateTime, date)))
@@ -109,23 +109,23 @@ namespace DatabaseLib
                     else
                     {
                         dataReader.Read();
-                        int cont = dataReader.GetInt32(0);//读入标签数量
+                        int cont = dataReader.GetInt32(0);//Read tag count
                         if (cont == 0) return -2;
                         string path2 = path + ".temp";
                         try
                         {
-                            File.Copy(path, path2, true);//先把原文件全部复制到临时文件
+                            File.Copy(path, path2, true);//First copy all original files to temp file
                             //Stopwatch sw = Stopwatch.StartNew();
                             using (FileStream stream = File.Open(path2, FileMode.Open))
                             {
                                 //w.Seek(8 + day * 8, SeekOrigin.Begin);
                                 //w.Seek(0x100, SeekOrigin.Begin);
-                                long start = stream.Seek(0, SeekOrigin.End);//定位到文件末尾
+                                long start = stream.Seek(0, SeekOrigin.End);//Seek to end of file
                                 long end = 0;
                                 using (BinaryWriter w = new BinaryWriter(stream))
                                 {
-                                    w.Write(new SqlDateTime(date).DayTicks);//写入日期
-                                    w.Write(cont);///写入标签数量
+                                    w.Write(new SqlDateTime(date).DayTicks);//Write date
+                                    w.Write(cont);///Write tag count
                                     int count = dataReader.GetInt32(1);
                                     w.Write(count);
                                     HDataFormat[] list = new HDataFormat[count];
@@ -133,11 +133,11 @@ namespace DatabaseLib
                                     {
                                         int p = 0;
                                         int x = 0;
-                                        while (dataReader.Read())//写入标签元数据
+                                        while (dataReader.Read())//Write tag metadata
                                         {
-                                            short id = dataReader.GetInt16(0);//ID号
-                                            byte type = dataReader.GetByte(1);//数据类型
-                                            int cn = dataReader.GetInt32(2);//标签个数
+                                            short id = dataReader.GetInt16(0);//ID number
+                                            byte type = dataReader.GetByte(1);//Data type
+                                            int cn = dataReader.GetInt32(2);//Tag count
                                             //list[x].ID = id;
                                             list[x].Type = (DataType)type;
                                             list[x].Count = cn;
@@ -184,10 +184,10 @@ namespace DatabaseLib
 
                                         }
                                     }
-                                    end = stream.Position;//文件的结尾，总长度
-                                    w.Seek((day - 1) * 8, SeekOrigin.Begin);//定位到索引区
-                                    w.Write(start);//写入当日指针
-                                    w.Write(end);//写入下一日指针
+                                    end = stream.Position;//End of file, total length
+                                    w.Seek((day - 1) * 8, SeekOrigin.Begin);//Set Bit to index area
+                                    w.Write(start);//Write current day pointer
+                                    w.Write(end);//Write next day pointer
                                     //w.Close();
                                 }
                             }
@@ -205,9 +205,9 @@ namespace DatabaseLib
                         }
                         //dataReader.Close();
                         return 0;
-                        /*写入失败，则将备份文件还原；数据库不做删除动作，保留记录，次日服务检查数据文件是否存在，不存在则合并写入
-                        可在服务内建XML文件保存失败记录的日期列表，以便还原；用File.Mov；定时间隔、开始时间也可XML定义。
-                        先备份二进制归档库，再加载数据库数据，写入文件；如成功，删除数据库当日记录并删除备份文件
+                        /*If write fails, restore the backup file; do not delete from database, keep records, next day service checks if data file exists, if not merge and write
+                        Can build XML file in service to save failed records date list for recovery; use File.Move; interval and start time can also be XML-defined.
+                        First backup the binary archive, then load database data and write to file; if successful, delete today's database records and backup file
                         sw.Stop();
                          * if (sw.ElapsedTicks > 0) { }
                         */
@@ -220,9 +220,9 @@ namespace DatabaseLib
         public static IEnumerable<HistoryData> LoadFromFile(DateTime start, DateTime end, bool sdt = false)
         {
             //Stopwatch sw = Stopwatch.StartNew();
-            //文件的组织格式：头文件：31，ln为间隔日期，position为指向日期段的指针，sizes为日期段的长度。
-            //每日的抬头：按ID次序，包含每个TAG的数量，arr为每个日期所有的标签、每标签数量、数据类型、位置指针。
-            //按时间排序，每个标签的值、时间戳。
+            //File organization format: header: 31, ln=interval date, position=Pointer to date segment, sizes=Length of date segment.
+            //Daily header: by ID order, contains count for each TAG, array: for each date: all tags, tag count, data type, position pointer.
+            //Sorted by time, value of each tag, timestamp.
             string path = string.Concat(m_Path, "\\", start.Year.ToString(), "-", start.Month.ToString(), sdt ? ".sdt" : ".bin");
             if (!File.Exists(path)) yield break;
             int day1 = start.Day;
@@ -239,7 +239,7 @@ namespace DatabaseLib
                 for (int i = 0; i < ln; i++)
                 {
                     positions[i + 1] = reader.ReadInt64();
-                    sizes[i] = positions[i + 1] - positions[i];//每一天数据的长度
+                    sizes[i] = positions[i + 1] - positions[i];//Length of each day's data
                 }
                 //reader.Close();
                 HistoryData data = HistoryData.Empty;
@@ -264,7 +264,7 @@ namespace DatabaseLib
                                 pos += 2;
                                 arr[i].Type = (DataType)acc.ReadByte(pos);
                                 pos++;
-                                arr[i].Count = acc.ReadInt32(pos);//4个字节是预留
+                                arr[i].Count = acc.ReadInt32(pos);//4 bytes are reserved
                                 pos += 8;
                             }
                             long tempos = pos;
@@ -276,7 +276,7 @@ namespace DatabaseLib
                                 long pf = pos;
                                 DataType type = arr[i].Type;
                                 int len = dataLen[(int)type];
-                                if (k == 0)        //判断是否为起始日期或结束日期
+                                if (k == 0)        //Determine whether it is start date or end date
                                 {
                                     int ind = BinarySearchTime(acc, pf, con, len, startTicks);
                                     if (ind < 0) ind = ~ind;
@@ -332,26 +332,26 @@ namespace DatabaseLib
             string path = string.Concat(m_Path, "\\", start.Year.ToString(), "-", start.Month.ToString(), sdt ? ".sdt" : ".bin");//bin-sdt
             if (!File.Exists(path)) yield break;
             int day1 = start.Day;
-            int startTicks = new SqlDateTime(start).TimeTicks;//开始日期部分的4位数据
+            int startTicks = new SqlDateTime(start).TimeTicks;//Start date portion 4 Bit data
             int endTicks = new SqlDateTime(end).TimeTicks;
-            int ln = end.Day - day1 + 1;//日期天数
+            int ln = end.Day - day1 + 1;//Number of days
             using (FileStream stream = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read))
             {
-                long filelen = stream.Length;//文件长度
+                long filelen = stream.Length;//File length
                 BinaryReader reader = new BinaryReader(stream);
-                long[] positions = new long[ln];//每日数据指针（指向第一条数据，包括当日数据索引区）
-                stream.Seek((day1 - 1) * 8, SeekOrigin.Begin);///找到对应的开始日期索引位置
+                long[] positions = new long[ln];//Daily data pointer (pointing to first record, including current day index area)
+                stream.Seek((day1 - 1) * 8, SeekOrigin.Begin);///Find corresponding start date index Bit position
 
                 for (int i = 0; i < ln; i++)
                 {
-                    positions[i] = reader.ReadInt64();//读入时间段内每日数据长度值
+                    positions[i] = reader.ReadInt64();//Read daily data length value within time range
                 }
                 long[] sizes = new long[ln];
                 for (int i = 0; i < ln; i++)
                 {
-                    if (positions[i] >= filelen) break;//如果读入长度超过文件大小则退出
-                    stream.Seek(positions[i] + 8, SeekOrigin.Begin);//定位文件指针到当日数据开头
-                    sizes[i] = reader.ReadInt32();//sizes为当日该标签数
+                    if (positions[i] >= filelen) break;//Exit if read length exceeds file size
+                    stream.Seek(positions[i] + 8, SeekOrigin.Begin);//Set Bit file pointer to start of current day data
+                    sizes[i] = reader.ReadInt32();//sizesFor today's tag count
                 }
                 //reader.Close();
                 HistoryData data = HistoryData.Empty;
@@ -359,7 +359,7 @@ namespace DatabaseLib
                 using (MemoryMappedFile mapp = MemoryMappedFile.CreateFromFile(stream, Guid.NewGuid().ToString(), filelen, MemoryMappedFileAccess.Read,
                     HandleInheritability.Inheritable, false))
                 {
-                    for (int k = 0; k < ln; k++)//先读入当日索引区
+                    for (int k = 0; k < ln; k++)//First read today's index area
                     {
                         if (positions[k] < 0x100 || sizes[k] <= 0 || positions[k] + sizes[k] > filelen)
                             continue;
@@ -369,41 +369,41 @@ namespace DatabaseLib
                         int day = 0;
                         int len = 0;
                         DataType type = DataType.NONE;
-                        using (MemoryMappedViewAccessor acc1 = mapp.CreateViewAccessor(positions[k], 12 + sizes[k] * 11, MemoryMappedFileAccess.Read))//12是头的长度，11是一个格式字段的长度
+                        using (MemoryMappedViewAccessor acc1 = mapp.CreateViewAccessor(positions[k], 12 + sizes[k] * 11, MemoryMappedFileAccess.Read))//12 is header length, 11 is format field length
                         {
-                            day = acc1.ReadInt32(0);//当日日期部分
-                            int index = BinarySearch(acc1, (int)sizes[k], ID);//找到当天 指定标签的记录索引
+                            day = acc1.ReadInt32(0);//Current day date portion
+                            int index = BinarySearch(acc1, (int)sizes[k], ID);//Find record index of specified tag for the day
                             if (index >= 0)
-                                index = index * 11 + 12;//如找到，则定位到当日数据的元数据（相对位移）
+                                index = index * 11 + 12;//If found, set Bit to current day Metadata (relative Bit offset)
                             //sw.Stop();
                             else continue;
-                            byte tp = acc1.ReadByte(index + 2);//读入数据类型
+                            byte tp = acc1.ReadByte(index + 2);//Read data type
                             type = (DataType)tp;
-                            len = dataLen[tp];//4，6，8分别为存储的标签长度，其中4字节是时间戳
-                            count = acc1.ReadInt32(index + 3);//读入数量
-                            pos = positions[k] + 12 + sizes[k] * 11 + acc1.ReadInt32(index + 7);//指针指向当日当前标签第一条记录
+                            len = dataLen[tp];//4,6,8 are stored tag lengths respectively, 4 bytes is timestamp
+                            count = acc1.ReadInt32(index + 3);//Read count
+                            pos = positions[k] + 12 + sizes[k] * 11 + acc1.ReadInt32(index + 7);//Pointer points to first record of current day's current tag
                         }
-                        using (MemoryMappedViewAccessor acc2 = mapp.CreateViewAccessor(pos, count * len, MemoryMappedFileAccess.Read))//重新从头定位文件指针到数据区
+                        using (MemoryMappedViewAccessor acc2 = mapp.CreateViewAccessor(pos, count * len, MemoryMappedFileAccess.Read))//Reposition Bit file pointer to data area from beginning
                         {
                             pos = 0;
                             int j = 0;
-                            if (k == 0)//判断是否为起始日期或结束日期
+                            if (k == 0)//Determine whether it is start date or end date
                             {
-                                int ind = BinarySearchTime(acc2, 0, count, len, startTicks);//根据时间排序方式二分法查找当日当前时间节点的数据，如为第一日
+                                int ind = BinarySearchTime(acc2, 0, count, len, startTicks);//Use binary search sorted by time to find current time node data for the day, if first day
                                 if (ind < 0) ind = ~ind;
                                 j += ind;
                                 pos += ind * len;
                             }
                             if (k == ln - 1)
                             {
-                                int ind = BinarySearchTime(acc2, 0, count, len, endTicks);//如果为最后一日的数据，则按结束时间定位
+                                int ind = BinarySearchTime(acc2, 0, count, len, endTicks);//If this is last day data, set Bit by end time
                                 count = ind >= 0 ? ind : ~ind;
                             }
                             while (j++ < count)
                             {
                                 data.ID = ID;
-                                data.TimeStamp = new SqlDateTime(day, acc2.ReadInt32(pos)).Value;//日期在前(4位）
-                                pos += 4;//数据区也是4位
+                                data.TimeStamp = new SqlDateTime(day, acc2.ReadInt32(pos)).Value;//Date before (4bit)
+                                pos += 4;//Data area is also 4 Bit
                                 switch (type)
                                 {
                                     case DataType.BOOL:
@@ -626,7 +626,7 @@ namespace DatabaseLib
                                     offset = acc.ReadInt32(pos + 7);
                                     list[j].ID = id;
                                     list[j].Type = (DataType)type;
-                                    list[j].Offset = off;//此处可采取三次到五次抽样得到E和TLM
+                                    list[j].Offset = off;//Can sample 3 to 5 times here to get E and TLM
                                     if (count < 3)
                                     {
                                         long pos2 = len1 + offset;
@@ -848,7 +848,7 @@ namespace DatabaseLib
             }
         }
 
-        //遍历两个文件夹下所有历史记录文件；如日期无重复，则复制源路径下文件到目标路径；否则合并到一个文件
+        //Traverse all historical record files in two folders; if no duplicate dates, copy source files to destination; otherwise merge into one file
         public static unsafe bool Merge(string sourcePath, string targetPath)
         {
             return true;

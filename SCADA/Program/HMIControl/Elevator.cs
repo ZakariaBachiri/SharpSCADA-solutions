@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Windows;
 
@@ -23,7 +23,7 @@ namespace HMIControl
             new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender,
                 new PropertyChangedCallback(OnValueChanged)));
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public float Amps
         {
@@ -65,14 +65,14 @@ namespace HMIControl
 
         public override string[] GetActions()
         {
-            return new string[] { TagActions.DEVICENAME, TagActions.VISIBLE, TagActions.CAPTION, TagActions.ALARM, "LowSpeed", "OverCurrent", TagActions.RUN, TagActions.AMPS, TagActions.SPEED, "跑偏" }; 
+            return new string[] { TagActions.DEVICENAME, TagActions.VISIBLE, TagActions.CAPTION, TagActions.ALARM, "LowSpeed", "OverCurrent", TagActions.RUN, TagActions.AMPS, TagActions.SPEED, "Belt deviation" }; 
         }
 
         public override Action SetTagReader(string key, Delegate tagChanged)
         {
             switch (key)
             {
-                case "跑偏":
+                case "Belt deviation":
                     var _funcSliding = tagChanged as Func<bool>;
                     if (_funcSliding != null)
                     {

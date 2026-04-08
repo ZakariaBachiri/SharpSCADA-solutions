@@ -1,4 +1,4 @@
-﻿using DatabaseLib;
+using DatabaseLib;
 using Microsoft.Office.Interop.Excel;
 using System;
 using System.Collections.Generic;
@@ -12,7 +12,7 @@ using Excel = Microsoft.Office.Interop.Excel;
 
 namespace TagConfig
 {
-    //可考虑支持EXCEL文件的导入导出
+    //Consider supporting EXCEL file import/export
     public partial class Form1 : Form
     {
         const string FILENAME = "meta.xml";
@@ -37,9 +37,9 @@ namespace TagConfig
 
         public static readonly List<DataTypeSource> DataDict = new List<DataTypeSource>
         {
-           new DataTypeSource (1,"开关型"),new DataTypeSource (3,"字节"), new DataTypeSource (4,"短整型"),
-           new DataTypeSource (5,"单字型"),new DataTypeSource (6,"双字型"),new DataTypeSource (7,"长整型"),
-           new DataTypeSource (8,"浮点型"),new DataTypeSource (9,"系统型"),new DataTypeSource (10,"ASCII字符串"),
+           new DataTypeSource (1,"OpenCloseType"),new DataTypeSource (3,"Byte"), new DataTypeSource (4,"Short integer type"),
+           new DataTypeSource (5,"Single word type"),new DataTypeSource (6,"Double word type"),new DataTypeSource (7,"Long integer type"),
+           new DataTypeSource (8,"Float type"),new DataTypeSource (9,"System type"),new DataTypeSource (10,"ASCIIString"),
            new DataTypeSource(0,"")
         };
 
@@ -55,7 +55,7 @@ namespace TagConfig
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            majorTop = treeView1.Nodes.Add("", "服务器", 0, 0);
+            majorTop = treeView1.Nodes.Add("", "Server", 0, 0);
             LoadFromDatabase();
             treeView1.ExpandAll();
         }
@@ -761,7 +761,7 @@ namespace TagConfig
             }
             else
             {
-                MessageBox.Show("包含下级，禁止删除!");
+                MessageBox.Show("Contains sub-level, deletion is prohibited!");
             }
         }
 
@@ -801,7 +801,7 @@ namespace TagConfig
                     }
                     else
                     {
-                        MessageBox.Show("组名不能重复!");
+                        MessageBox.Show("Group name cannot be repeated!");
                     }
                 }
             }
@@ -853,38 +853,38 @@ namespace TagConfig
         {
             switch (e.ClickedItem.Text)
             {
-                case "增加":
+                case "Add new":
                     if (treeView1.SelectedNode != null && treeView1.SelectedNode.Level == 2)
                     {
                         AddTag();
                     }
                     break;
-                case "删除":
+                case "Delete":
                     {
                         TagData tag = bindingSource1.Current as TagData;
                         bindingSource1.Remove(tag);
                         list.Remove(tag);
                     }
                     break;
-                case "清除":
-                    if (MessageBox.Show("将清除所有的标签，是否确定？", "警告", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                case "ClearDivide":
+                    if (MessageBox.Show("Will clear all tags, confirm?", "Warning", MessageBoxButtons.YesNo) == DialogResult.Yes)
                     {
                         bindingSource1.Clear();
                         list.Clear();
                     }
                     break;
-                case "保存":
+                case "Save":
                     if (Save())
-                        MessageBox.Show("保存成功!");
+                        MessageBox.Show("Save successful!");
                     break;
 
-                case "注册":
+                case "Register":
                     {
                         RegisterSet frm = new RegisterSet();
                         frm.ShowDialog();
                     }
                     break;
-                case "查找":
+                case "Find":
                     {
                         string filter = txtFind.Text.ToUpper();
                         for (int i = 0; i < dataGridView1.Rows.Count; i++)
@@ -898,7 +898,7 @@ namespace TagConfig
                         }
                     }
                     break;
-                case "名称过滤":
+                case "Name filter":
                     {
                         dataGridView1.ClearSelection();
                         string filter = txtFilter.Text.ToUpper();
@@ -913,7 +913,7 @@ namespace TagConfig
                         }
                     }
                     break;
-                case "描述过滤":
+                case "DescriptionFilter":
                     {
                         dataGridView1.ClearSelection();
                         string filter = txtFilter1.Text.ToUpper();
@@ -928,7 +928,7 @@ namespace TagConfig
                         }
                     }
                     break;
-                case "退出":
+                case "Exit":
                     this.Close();
                     break;
             }
@@ -939,8 +939,8 @@ namespace TagConfig
         {
             switch (e.ClickedItem.Text)
             {
-                case "导入变量":
-                    openFileDialog1.Filter = "xml文件 (*.xml)|*.xml|excel文件 (*.xlsx)|*.xlsx|kepserver文件 (*.csv)|*.csv|All files (*.*)|*.*";
+                case "ImportVariable":
+                    openFileDialog1.Filter = "xmlFile (*.xml)|*.xml|excelFile (*.xlsx)|*.xlsx|kepserverFile (*.csv)|*.csv|All files (*.*)|*.*";
                     openFileDialog1.DefaultExt = "xml";
                     if (openFileDialog1.ShowDialog() == DialogResult.OK)
                     {
@@ -959,8 +959,8 @@ namespace TagConfig
                         }
                     }
                     break;
-                case "导出变量":
-                    saveFileDialog1.Filter = "xml文件 (*.xml)|*.xml|csv文件 (*.csv)|*.csv|All files (*.*)|*.*";
+                case "ExportVariable":
+                    saveFileDialog1.Filter = "xmlFile (*.xml)|*.xml|csvFile (*.csv)|*.csv|All files (*.*)|*.*";
                     saveFileDialog1.DefaultExt = "xml";
                     if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                     {
@@ -976,9 +976,9 @@ namespace TagConfig
                         }
                     }
                     break;
-                case "导入报警":
+                case "ImportAlarm":
                     {
-                        openFileDialog1.Filter = "excel文件 (*.xlsx)|*.xlsx|All files (*.*)|*.*";
+                        openFileDialog1.Filter = "excelFile (*.xlsx)|*.xlsx|All files (*.*)|*.*";
                         openFileDialog1.DefaultExt = "xlsx";
                         if (openFileDialog1.ShowDialog() == DialogResult.OK)
                         {
@@ -994,7 +994,7 @@ namespace TagConfig
         {
             switch (e.ClickedItem.Text)
             {
-                case "前缀":
+                case "Prefix":
                     {
                         string front = txtFront.Text;
                         if (treeView1.SelectedNode.Level == 0)
@@ -1025,7 +1025,7 @@ namespace TagConfig
                         }
                     }
                     break;
-                case "替换地址":
+                case "ReplaceAddress":
                     {
                         string filter = txtReplaceAddr1.Text;
                         string replace = txtReplaceAddr2.Text;
@@ -1035,7 +1035,7 @@ namespace TagConfig
                         }
                     }
                     break;
-                case "偏移":
+                case "Offset":
                     {
                         string offset = tspOffset.Text;
                         int baseaddr;
@@ -1059,7 +1059,7 @@ namespace TagConfig
                         }
                     }
                     break;
-                case "替换名称":
+                case "Replace name":
                     {
                         string filter = txtReplace1.Text;
                         string replace = txtReplace2.Text;
@@ -1076,16 +1076,16 @@ namespace TagConfig
         {
             switch (e.ClickedItem.Text)
             {
-                case "增加":
+                case "Add new":
                     AddNode();
                     break;
-                case "删除":
+                case "Delete":
                     RemoveNode();
                     break;
-                case "重命名":
+                case "Rename":
                     UpdateNode();
                     break;
-                case "参数设置":
+                case "ParameterSettings":
                     {
                         TreeNode node = treeView1.SelectedNode;
                         if (node != null)
@@ -1128,7 +1128,7 @@ namespace TagConfig
         {
             switch (e.ClickedItem.Text)
             {
-                case "变量编辑":
+                case "Variable editing":
                     {
                         if (bindingSource1.Count > 0)
                         {
@@ -1137,7 +1137,7 @@ namespace TagConfig
                         }
                     }
                     break;
-                case "报警":
+                case "Alarm":
                     {
                         var tag = bindingSource1.Current as TagData;
                         if (tag != null)
@@ -1149,7 +1149,7 @@ namespace TagConfig
                         }
                     }
                     break;
-                case "量程":
+                case "Range":
                     {
                         var tag = bindingSource1.Current as TagData;
                         if (tag != null)
@@ -1160,7 +1160,7 @@ namespace TagConfig
                         }
                     }
                     break;
-                case "复制":
+                case "Copy":
                     {
                         selectedTags.Clear();
                         var rows = dataGridView1.SelectedRows;
@@ -1178,7 +1178,7 @@ namespace TagConfig
                         isCut = false;
                     }
                     break;
-                case "剪切":
+                case "Cut":
                     {
                         selectedTags.Clear();
                         var rows = dataGridView1.SelectedRows;
@@ -1193,10 +1193,10 @@ namespace TagConfig
                         isCut = true;
                     }
                     break;
-                case "粘贴CSV":
+                case "PasteCSV":
                     LoadFromCsv();
                     break;
-                case "粘帖":
+                case "Paste":
                     {
                         if (treeView1.SelectedNode == null || treeView1.SelectedNode.Level != 2)
                             return;
@@ -1225,7 +1225,7 @@ namespace TagConfig
                         selectedTags.Clear();
                     }
                     break;
-                case "批量删除":
+                case "Batch delete":
                     {
                         var rows = dataGridView1.SelectedRows;
                         if (rows != null)
@@ -1251,7 +1251,7 @@ namespace TagConfig
 
         private void Form1_FormClosed(object sender, FormClosedEventArgs e)
         {
-            if (MessageBox.Show("退出之前是否需要保存？", "警告", MessageBoxButtons.OKCancel) == DialogResult.OK)
+            if (MessageBox.Show("Whether to save before exit?", "Warning", MessageBoxButtons.OKCancel) == DialogResult.OK)
             {
                 Save();
             }
@@ -1292,13 +1292,13 @@ namespace TagConfig
             }
         }
 
-        private void 事件归档ToolStripMenuItem_CheckedChanged(object sender, EventArgs e)
+        private void Event archiveToolStripMenuItem_CheckedChanged(object sender, EventArgs e)
         {
             var tag = bindingSource1.Current as TagData;
             if (tag != null)
             {
                 string name = tag.Name.ToUpper();
-                if (事件归档ToolStripMenuItem.Checked)
+                if (Event archiveToolStripMenuItem.Checked)
                 {
                     foreach (var cond in conditions)
                     {
@@ -1334,11 +1334,11 @@ namespace TagConfig
                 {
                     if (cond.Source.ToUpper() == name && cond.EventType == 2)
                     {
-                        事件归档ToolStripMenuItem.Checked = true; return;
+                        Event archiveToolStripMenuItem.Checked = true; return;
                     }
                 }
             }
-            事件归档ToolStripMenuItem.Checked = false;
+            Event archiveToolStripMenuItem.Checked = false;
         }
 
     }

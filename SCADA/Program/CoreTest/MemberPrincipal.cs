@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Security.Principal;
@@ -22,8 +22,8 @@ namespace CoreTest
         RoleType _roles = RoleType.NONE;
         SortedList<string, RoleType> _roleDict = new SortedList<string, RoleType>()
             {
-                {"一般用户",RoleType.NONE},{"操作员",RoleType.OP}, {"中控员",RoleType.Electrician}, {"质检员",RoleType.QA}, {"管理员",RoleType.Admin},
-                {"超级管理员",RoleType.NONE|RoleType.OP|RoleType.Electrician|RoleType.QA|RoleType.Admin}
+                {"General user",RoleType.NONE},{"Operator",RoleType.OP}, {"Central Controller",RoleType.Electrician}, {"Quality inspector",RoleType.QA}, {"Administrator",RoleType.Admin},
+                {"Super administrator",RoleType.NONE|RoleType.OP|RoleType.Electrician|RoleType.QA|RoleType.Admin}
             };
 
         MemberIdentity _identity;

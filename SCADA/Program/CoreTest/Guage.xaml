@@ -12,7 +12,7 @@
                     Orientation="Vertical" Minimum="0" Maximum="20" />
         <my:HVValueIndicator Canvas.Left="110" Canvas.Top="172" Height="53" Name="hVValueIndicator1" Width="78" />
         <my:Frame Canvas.Left="187" Canvas.Top="194" Height="400" x:Name="frame1" Width="400" BevelWidth="5" BevelColor="#FF407979" FrameColor="#FF6A75B1">
-            <my:Tacho Height="369" Width="424" Minimum="0" Maximum="10" Foreground="White" Caption="蒸汽压力表" FontSize="18" EndAngle="-45" NeedleDesign="Classic" StartAngle="225" MinTicksCount="5" TickFrequency="1" TagReadText="实际值:PRS\"/>
+            <my:Tacho Height="369" Width="424" Minimum="0" Maximum="10" Foreground="White" Caption="Steam pressure gauge" FontSize="18" EndAngle="-45" NeedleDesign="Classic" StartAngle="225" MinTicksCount="5" TickFrequency="1" TagReadText="Actual value:PRS\"/>
         </my:Frame>
 
     </Canvas>

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text;
@@ -6,10 +6,10 @@ using DataService;
 
 namespace DDEDriver
 {
-    [Description("DDE 通讯协议")]
+    [Description("DDE Communication protocol")]
     public class DDEReader : IDriver
     {
-        //DDE用常量定义#region DDE用常量定义
+        //DDE constant definitions #region DDE constant definitions
         /**/
         /// <summary>
         /// ///////////////////////////////////////////////////////////////////////////
@@ -116,7 +116,7 @@ namespace DDEDriver
                 Ddeml.DdeDisconnect(hconvCurrent);
                 hconvCurrent = IntPtr.Zero;
             };
-            //如果是第一次，则什么也不做
+            //If first time,Then do nothing
             Ddeml.DdeInitialize(ref dwDDEInst, _Callback, 0x3f000, 0);
             // Connect to the server
             hszTopic = Ddeml.DdeCreateStringHandle(dwDDEInst, _topic, Ddeml.CP_WINANSI);
@@ -186,7 +186,7 @@ namespace DDEDriver
             return new IntPtr(Ddeml.DDE_FACK);
         }
 
-        //与Server建立Hoot连接
+        //AndServerEstablishHootConnect
         public unsafe bool TransactItem(string name)
         {
             IntPtr hszItem, hDDEData;
@@ -244,7 +244,7 @@ namespace DDEDriver
             return res;
         }
 
-        //必须设置item.ItemName和item.ItemValue后调用
+        //Must set item.ItemName and item.ItemValue before calling
         public int Poke(string name, string value)
         {
             IntPtr hszItem, hDDEData;
@@ -279,7 +279,7 @@ namespace DDEDriver
         }
 
         //  [10/24/2003]
-        //主动请求Item的值
+        //Active request item value
         public unsafe string Request(string name)
         {
             IntPtr hszItem, hDDEData;

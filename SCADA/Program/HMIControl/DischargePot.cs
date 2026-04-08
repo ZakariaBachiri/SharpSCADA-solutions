@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.ComponentModel;
 
 namespace HMIControl
@@ -44,7 +44,7 @@ namespace HMIControl
            typeof(DischargePot),
            new PropertyMetadata(new PropertyChangedCallback(ValueChangedCallback)));
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public bool IsOpen
         {

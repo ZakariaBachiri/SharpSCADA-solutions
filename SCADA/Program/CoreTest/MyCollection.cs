@@ -240,7 +240,7 @@ namespace CoreTest
             this.updatesEnabled = true;
             this.RaiseDataChanged();
         }
-        //已重写
+        //Overridden
         public void AppendAsync(Dispatcher dispatcher, T item)
         {
             dispatcher.Invoke(handle, DispatcherPriority.Normal, item);

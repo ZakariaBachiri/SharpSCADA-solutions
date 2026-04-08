@@ -1,4 +1,4 @@
-﻿namespace TagConfig
+namespace TagConfig
 {
     partial class AlarmForm
     {
@@ -73,7 +73,7 @@
             this.tspAdd.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tspAdd.Name = "tspAdd";
             this.tspAdd.Size = new System.Drawing.Size(52, 22);
-            this.tspAdd.Text = "增加";
+            this.tspAdd.Text = "Add new";
             // 
             // tspDel
             // 
@@ -81,7 +81,7 @@
             this.tspDel.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tspDel.Name = "tspDel";
             this.tspDel.Size = new System.Drawing.Size(52, 22);
-            this.tspDel.Text = "删除";
+            this.tspDel.Text = "Delete";
             // 
             // tspClear
             // 
@@ -89,7 +89,7 @@
             this.tspClear.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tspClear.Name = "tspClear";
             this.tspClear.Size = new System.Drawing.Size(52, 22);
-            this.tspClear.Text = "清除";
+            this.tspClear.Text = "ClearDivide";
             // 
             // tspSave
             // 
@@ -97,7 +97,7 @@
             this.tspSave.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tspSave.Name = "tspSave";
             this.tspSave.Size = new System.Drawing.Size(52, 22);
-            this.tspSave.Text = "保存";
+            this.tspSave.Text = "Save";
             // 
             // toolStripSeparator2
             // 
@@ -110,7 +110,7 @@
             this.tspImp.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tspImp.Name = "tspImp";
             this.tspImp.Size = new System.Drawing.Size(52, 22);
-            this.tspImp.Text = "导入";
+            this.tspImp.Text = "Import";
             // 
             // tspExp
             // 
@@ -118,7 +118,7 @@
             this.tspExp.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tspExp.Name = "tspExp";
             this.tspExp.Size = new System.Drawing.Size(52, 22);
-            this.tspExp.Text = "导出";
+            this.tspExp.Text = "Export";
             // 
             // toolStripSeparator1
             // 
@@ -131,8 +131,8 @@
             this.tsbText.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbText.Name = "tsbText";
             this.tsbText.Size = new System.Drawing.Size(52, 22);
-            this.tsbText.Text = "查找";
-            this.tsbText.ToolTipText = "查找标签";
+            this.tsbText.Text = "Find";
+            this.tsbText.ToolTipText = "Find tag";
             // 
             // tspText
             // 
@@ -150,7 +150,7 @@
             this.tspExit.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tspExit.Name = "tspExit";
             this.tspExit.Size = new System.Drawing.Size(52, 22);
-            this.tspExit.Text = "退出";
+            this.tspExit.Text = "Exit";
             // 
             // dataGridView1
             // 
@@ -169,7 +169,7 @@
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.toolStrip1);
             this.Name = "AlarmForm";
-            this.Text = "报警列表";
+            this.Text = "AlarmList";
             this.toolStrip1.ResumeLayout(false);
             this.toolStrip1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();

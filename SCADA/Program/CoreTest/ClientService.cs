@@ -1,4 +1,4 @@
-﻿using ClientDriver;
+using ClientDriver;
 using DatabaseLib;
 using DataService;
 using System;
@@ -103,8 +103,8 @@ namespace CoreTest
 
         public DAServer()
         {
-            /*hda = new HDAQueue(MAXHDACAP);历史数据均保存于服务器；本机如需查询，需复制历史数据文件到指定文件夹。
-             * 历史数据在服务器上分包（1024字节）发送，客户端每接收一条记录，异步附加或yield return*/
+            /*hda = new HDAQueue(MAXHDACAP); All historical data is saved on the server; to query locally, copy historical data files to the specified folder.
+             * Historical data sent in packets (1024 bytes) from server, client receives each record asynchronously or yield return*/
             if (!EventLog.SourceExists(SERVICELOGSOURCE))
             {
                 EventLog.CreateEventSource(SERVICELOGSOURCE, SERVICELOGNAME);
@@ -291,7 +291,7 @@ namespace CoreTest
         {
             if (reader == null)
             {
-                reader = new ClientReader(this, id, name);//server应为远程主机名/IP，从本地字符串解析获取
+                reader = new ClientReader(this, id, name);//server should be remote hostname/IP, obtained by parsing local string
             }
             return reader;
         }
@@ -376,7 +376,7 @@ namespace CoreTest
 
         void cond_AckAlarm(object sender, EventArgs e)
         {
-            SystemLog.AddLog(new SystemLog(EventType.Simple, DateTime.Now, App.LogSource, "报警应答"));
+            SystemLog.AddLog(new SystemLog(EventType.Simple, DateTime.Now, App.LogSource, "Alarm acknowledgment"));
         }
 
         string[] itemList = null;
@@ -477,16 +477,16 @@ namespace CoreTest
 
         public IEnumerable<HistoryData> ReadAtTime(params DateTime[] timeStamps)
         {
-            return null;//待定
+            return null;//To be determined
         }
 
         public IEnumerable<HistoryData> ReadAtTime(short ID, params DateTime[] timeStamps)
         {
-            return null;//待定
+            return null;//To be determined
         }
 
-        //考虑用异步Socket从服务器获取历史数据，命令包含起始时间和ID，以数组返回（要拆包）
-        //对日期、时间如何分割？可返回任意时间段；合并；对于历史数据，如本地文件夹存在，则从本地读取；没有则当日从服务器读取，历史数据分离处理
+        //Consider async Socket to get historical data from server, command contains start time and ID, return as array (needs unpacking)
+        //How to split date and time? Can return any time range; merge;For historical data, if local folder exists, read from local; otherwise read from server for current day, process historical data separately
         public IEnumerable<HistoryData> ReadRaw(DateTime start, DateTime end)
         {
             if (end < start) return null;
@@ -536,7 +536,7 @@ namespace CoreTest
                 while (month <= (year == eyear ? emonth : 12))
                 {
                     var result = HDAIOHelper.LoadFromFile((year == syear && month == smonth ? start : new DateTime(year, month, 1)),
-                        (year == eyear && month == emonth ? end : new DateTime(year, month, 1).AddMonths(1).AddMilliseconds(-2)), ID);//考虑按月遍历
+                        (year == eyear && month == emonth ? end : new DateTime(year, month, 1).AddMonths(1).AddMilliseconds(-2)), ID);//Consider iterating by month
                     if (result != null)
                     {
                         foreach (var data in result)
@@ -561,7 +561,7 @@ namespace CoreTest
                 while (month <= (year == eyear ? emonth : 12))
                 {
                     var result = HDAIOHelper.LoadFromFile((year == syear && month == smonth ? start : new DateTime(year, month, 1)),
-                        (year == eyear && month == emonth ? end : new DateTime(year, month, 1).AddMonths(1).AddMilliseconds(-2)));//考虑按月遍历
+                        (year == eyear && month == emonth ? end : new DateTime(year, month, 1).AddMonths(1).AddMilliseconds(-2)));//Consider iterating by month
                     if (result != null)
                     {
                         foreach (var data in result)

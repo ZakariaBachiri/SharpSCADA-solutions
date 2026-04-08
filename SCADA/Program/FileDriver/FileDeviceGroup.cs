@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using DataService;
@@ -7,7 +7,7 @@ namespace FileDriver
 {
     public class FileDeviceGroup : IGroup
     {
-        //可采用定期轮询和消息通知改变两种方式
+        //Can use periodic polling or message notification change
         bool _isActive;
         public bool IsActive
         {
@@ -393,7 +393,7 @@ namespace FileDriver
 
         public bool RecieveData(string data)//when sendmessge arrived WM_COPYDATA
         {
-            int index = data.IndexOf('#');//格式：GroupID#TagID:Value|TagID:Value|TagID:Value
+            int index = data.IndexOf('#');//Format: GroupID#TagID:Value|TagID:Value|TagID:Value
             if (index > 0 && data.Substring(0, index) == _id.ToString())
             {
                 string[] strs = data.Right(index).Split('|');
@@ -439,7 +439,7 @@ namespace FileDriver
                                     case DataType.STR:
                                         break;
                                 }
-                                tag.Update(value, date, QUALITIES.QUALITY_GOOD);//也可以不传值，tag自身refresh
+                                tag.Update(value, date, QUALITIES.QUALITY_GOOD);//Can also omit value, tag will self-refresh
                                 hdata[i].ID = tag.ID;
                                 hdata[i].Value = value;
                                 hdata[i].TimeStamp = date;

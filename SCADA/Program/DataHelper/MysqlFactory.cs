@@ -1,4 +1,4 @@
-﻿using MySql.Data.MySqlClient;
+using MySql.Data.MySqlClient;
 using System;
 using System.Data;
 using System.Data.Common;
@@ -16,14 +16,14 @@ namespace DatabaseLib
 
         public bool ConnectionTest()
         {
-            //创建连接对象
+            //Create connection object
             using (MySqlConnection m_Conn = new MySqlConnection(DataHelper.ConnectString))
             {
-                //myMySqlConnection.ConnectionTimeout = 1;//设置连接超时的时间
+                //myMySqlConnection.ConnectionTimeout = 1;//Set connection timeout
                 try
                 {
                     //Open DataBase
-                    //打开数据库
+                    //Open database
                     m_Conn.Open();
                     if (m_Conn.State == ConnectionState.Open)
                     {
@@ -114,13 +114,13 @@ namespace DatabaseLib
             return parameter;
         }
 
-        #region ExecuteDataset  //执行查询语句，返回一个记录集
+        #region ExecuteDataset  //Execute query statement, return a record set
 
         /// <summary>
-        /// 返回记录集
+        /// Return record set
         /// </summary>
-        /// <param name="SQL">用于返回记录集的SQL语句</param>
-        /// <returns>记录集</returns>
+        /// <param name="SQL">SQL statement for returning record set</param>
+        /// <returns>Record set</returns>
         public DataSet ExecuteDataset(string SQL)
         {
             DataSet ds = new DataSet();
@@ -143,11 +143,11 @@ namespace DatabaseLib
 
 
         /// <summary>
-        /// 返回记录集
+        /// Return record set
         /// </summary>
-        /// <param name="SQL">用于返回记录集的SQL语句</param>
-        /// <param name="TableName">映射表名</param>
-        /// <returns>记录集</returns>
+        /// <param name="SQL">SQL statement for returning record set</param>
+        /// <param name="TableName">Mapping table name</param>
+        /// <returns>Record set</returns>
         public DataSet ExecuteDataset(string SQL, string TableName)
         {
             DataSet ds = new DataSet();
@@ -169,11 +169,11 @@ namespace DatabaseLib
         }
 
         /// <summary>
-        /// 返回包含多个表的记录集
+        /// Return record set containing multiple tables
         /// </summary>
-        /// <param name="SQLs">用于返回记录集的SQL语句</param>
-        /// <param name="TableNames">映射表名</param>
-        /// <returns>记录集</returns>
+        /// <param name="SQLs">SQL statement for returning record set</param>
+        /// <param name="TableNames">Mapping table name</param>
+        /// <returns>Record set</returns>
 
         public DataSet ExecuteDataset(string[] SQLs, string[] TableNames)
         {
@@ -201,10 +201,10 @@ namespace DatabaseLib
         #endregion ExecuteDataset
 
         /// <summary>
-        /// 返回表
+        /// Return table
         /// </summary>
-        /// <param name="SQL">用于返回记录集的SQL语句</param>
-        /// <returns>记录集</returns>
+        /// <param name="SQL">SQL statement for returning record set</param>
+        /// <returns>Record set</returns>
         public DataTable ExecuteDataTable(string SQL)
         {
             DataTable dt = new DataTable();
@@ -225,13 +225,13 @@ namespace DatabaseLib
             return dt;
         }
 
-        #region ExecuteNonQuery //执行非查询语句
+        #region ExecuteNonQuery //Execute non-query statement
 
         /// <summary>
-        /// 执行一条INSERT、UPDATE、DELETE语句
+        /// Execute a single INSERT, UPDATE, DELETE statement
         /// </summary>
-        /// <param name="SQL">T-SQL语句</param>
-        /// <returns>返回影响的行数</returns>
+        /// <param name="SQL">T-SQL statement</param>
+        /// <returns>Returns the number of affected rows</returns>
         public int ExecuteNonQuery(string SQL)
         {
             int res = -1;
@@ -264,10 +264,10 @@ namespace DatabaseLib
         }
 
         /// <summary>
-        /// 执行一组INSERT、UPDATE、DELETE语句
+        /// Execute a set of INSERT, UPDATE, DELETE statements
         /// </summary>
-        /// <param name="SQLs">T-SQL语句</param>
-        /// <returns>返回影响的行数</returns>
+        /// <param name="SQLs">T-SQL statement</param>
+        /// <returns>Returns the number of affected rows</returns>
         public int ExecuteNonQuery(string[] SQLs)
         {
             int res = -1;
@@ -301,11 +301,11 @@ namespace DatabaseLib
         }
 
         /// <summary>
-        /// 执行一组INSERT、UPDATE、DELETE语句
+        /// Execute a set of INSERT, UPDATE, DELETE statements
         /// </summary>
-        /// <param name="SQLs">T-SQL语句</param>
-        /// <param name="Pars">执行参数</param>
-        /// <returns>返回影响的行数</returns>
+        /// <param name="SQLs">T-SQL statement</param>
+        /// <param name="Pars">Execution parameters</param>
+        /// <returns>Returns the number of affected rows</returns>
         public int ExecuteNonQuery(string[] SQLs, object[][] Pars)
         {
             int res = -1;
@@ -345,14 +345,14 @@ namespace DatabaseLib
 
         #endregion ExecuteNonQuery
 
-        #region FillDataSet //填充一个记录集
+        #region FillDataSet //Fill a record set
 
         /// <summary>
-        /// 用指定的SQL语句来填充一个记录集
+        /// Fill a record set with the specified SQL statement
         /// </summary>
-        /// <param name="ds">记录集</param>
-        /// <param name="SQL">SELECT语句</param>
-        /// <param name="TableName">映射表名</param>
+        /// <param name="ds">Record set</param>
+        /// <param name="SQL">SELECTStatement</param>
+        /// <param name="TableName">Mapping table name</param>
         public void FillDataSet(ref DataSet ds, string SQL, string TableName)
         {
             try
@@ -374,7 +374,7 @@ namespace DatabaseLib
 
         #region
         // <summary>
-        /// 返回一个MySqlDataReader
+        /// Return aMySqlDataReader
         /// </summary>
         public DbDataReader ExecuteReader(string sSQL)
         {
@@ -409,12 +409,12 @@ namespace DatabaseLib
         }
         #endregion
 
-        #region ExecuteScalar //执行查询，并返回查询所返回的结果集中第一行的第一列
+        #region ExecuteScalar //Execute query and return the first column of the first row in the result set
 
         /// <summary>
-        /// 执行查询，并返回查询所返回的结果集中第一行的第一列
+        /// Execute query and return the first column of the first row in the result set
         /// </summary>
-        /// <param name="sSQL">SQL语句</param>
+        /// <param name="sSQL">SQL statement</param>
         /// <returns></returns>
         public object ExecuteScalar(string sSQL)
         {
@@ -445,16 +445,16 @@ namespace DatabaseLib
 
         #endregion ExecuteScalar
 
-        #region ExecuteStoredProcedure //执行一个存储过程
+        #region ExecuteStoredProcedure //Execute a stored procedure
 
         /// <summary>
-        /// 执行一个带参数的存储过程
+        /// Execute a stored procedure with parameters
         /// </summary>
-        /// <param name="ProName">存储过程名</param>
-        /// <param name="ParaName">参数名称</param>
-        /// <param name="ParaDir">参数方向，Input参数是输入参数 InputOutput参数既能输入，也能输出 Output参数是输出参数 ReturnValue参数存储过程返回值。</param>
-        /// <param name="Para">参数对象数组</param>
-        /// <returns>成功返回true，失败返回false</returns>
+        /// <param name="ProName">Stored procedure name</param>
+        /// <param name="ParaName">Parameter name</param>
+        /// <param name="ParaDir">Parameter direction: Input parameter is input, InputOutput can be both input and output, Output is output, ReturnValue is return value.</param>
+        /// <param name="Para">Parameter object array</param>
+        /// <returns>Returns true on success, false on failure</returns>
         public int ExecuteStoredProcedure(string ProName, params DbParameter[] ParaName)
         {
             using (MySqlConnection m_Conn = new MySqlConnection(DataHelper.ConnectString))
@@ -488,11 +488,11 @@ namespace DatabaseLib
         }
 
         /// <summary>
-        /// 执行一个没有参数和返回值的存储过程（默认参数类型）
+        /// Execute a stored procedure without parameters and return value (default parameter type)
         /// </summary>
-        /// <param name="ProName">存储过程名</param>
-        /// <param name="Para">参数对象数组</param>
-        /// <returns>成功返回true，失败返回false</returns>
+        /// <param name="ProName">Stored procedure name</param>
+        /// <param name="Para">Parameter object array</param>
+        /// <returns>Returns true on success, false on failure</returns>
         public bool ExecuteStoredProcedure(string ProName)
         {
             using (MySqlConnection m_Conn = new MySqlConnection(DataHelper.ConnectString))
@@ -515,13 +515,13 @@ namespace DatabaseLib
         }
 
         /// <summary>
-        /// 执行一个带参数的存储过程，并返回数据集
+        /// Execute a stored procedure with parameters and return a dataset
         /// </summary>
-        /// <param name="ProName">存储过程名</param>
-        /// <param name="ParaName">参数名称</param>
-        /// <param name="Para">参数对象数组</param>
-        /// <param name="ds">执行过程中返回的数据集</param>
-        /// <returns>成功返回true，失败返回false</returns>
+        /// <param name="ProName">Stored procedure name</param>
+        /// <param name="ParaName">Parameter name</param>
+        /// <param name="Para">Parameter object array</param>
+        /// <param name="ds">Dataset returned during execution</param>
+        /// <returns>Returns true on success, false on failure</returns>
         public DataSet ExecuteDataSetProcedure(string ProName, ref int returnValue, params DbParameter[] ParaName)
         {
             using (MySqlConnection m_Conn = new MySqlConnection(DataHelper.ConnectString))
@@ -583,13 +583,13 @@ namespace DatabaseLib
         }
 
         /// <summary>
-        /// 执行一个带参数的存储过程，并返回数据集
+        /// Execute a stored procedure with parameters and return a dataset
         /// </summary>
-        /// <param name="ProName">存储过程名</param>
-        /// <param name="ParaName">参数名称</param>
-        /// <param name="Para">参数对象数组</param>
-        /// <param name="ds">执行过程中返回的数据集</param>
-        /// <returns>成功返回true，失败返回false</returns>
+        /// <param name="ProName">Stored procedure name</param>
+        /// <param name="ParaName">Parameter name</param>
+        /// <param name="Para">Parameter object array</param>
+        /// <param name="ds">Dataset returned during execution</param>
+        /// <returns>Returns true on success, false on failure</returns>
         /// 
         public DataTable ExecuteDataTableProcedure(string ProName, params DbParameter[] ParaName)
         {
@@ -651,12 +651,12 @@ namespace DatabaseLib
         }
 
         /// <summary>
-        /// 执行一个带参数的存储过程,同时输出一行
+        /// Execute a stored procedure with parameters and output one row
         /// </summary>
-        /// <param name="ProName">存储过程名</param>
-        /// <param name="ParaName">参数名称</param>
-        /// <param name="Para">参数对象数组</param>
-        /// <returns>返回整数</returns>		
+        /// <param name="ProName">Stored procedure name</param>
+        /// <param name="ParaName">Parameter name</param>
+        /// <param name="Para">Parameter object array</param>
+        /// <returns>Returns integer</returns>		
         public DataRow ExecuteDataRowProcedure(string ProName, params DbParameter[] ParaName)
         {
             using (MySqlConnection m_Conn = new MySqlConnection(DataHelper.ConnectString))
@@ -689,12 +689,12 @@ namespace DatabaseLib
         }
 
         /// <summary>
-        /// 执行一个带参数的存储过程,同时输出一行
+        /// Execute a stored procedure with parameters and output one row
         /// </summary>
-        /// <param name="ProName">存储过程名</param>
-        /// <param name="ParaName">参数名称</param>
-        /// <param name="Para">参数对象数组</param>
-        /// <returns>返回整数</returns>		
+        /// <param name="ProName">Stored procedure name</param>
+        /// <param name="ParaName">Parameter name</param>
+        /// <param name="Para">Parameter object array</param>
+        /// <returns>Returns integer</returns>		
         public DataRowView ExecuteDataRowViewProcedure(string ProName, params DbParameter[] ParaName)
         {
             using (MySqlConnection m_Conn = new MySqlConnection(DataHelper.ConnectString))
@@ -756,7 +756,7 @@ namespace DatabaseLib
                         TableName = tableName,
                     };
                     //copy.BatchSize = _capacity;
-                    copy.Load();//如果写入失败，考虑不能无限增加线程数
+                    copy.Load();//If write fails, consider not infinitely increasing thread count
                                 //Clear();
                     sqlT.Commit();
                     m_Conn.Close();

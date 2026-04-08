@@ -1,4 +1,4 @@
-﻿using DataService;
+using DataService;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -8,7 +8,7 @@ using System.Text;
 
 namespace OmronPlcDriver
 {
-    [Description("Omron(CS/CJ) UDP协议")]
+    [Description("Omron(CS/CJ) UDPProtocol")]
     public sealed class OmronCsCjUDPReader : IPLCDriver, IMultiReadWrite                    //IPLCDriver : IDriver, IReaderWriter       IDriver : IDisposable
     {
 
@@ -16,17 +16,17 @@ namespace OmronPlcDriver
         #region
 
         /****************************************/
-        //更新人： zjf
-        //更新内容：新增_pdu,可以根据实际情况进行采集
-        //更新日期：20171205
-        //更新原因：根据现场进行参数调整以提高采集响应速度或者减小网络压力
+        //Updated by: zjf
+        //Update content:Add new_pdu,Can collect based on actual conditions
+        //UpdateDate:20171205
+        //Update reason: Adjust parameters based on field conditions to improve data collection response speed or reduce network load
         /***************************************/
         /// <summary>
-        /// PDU的值,包大小上限
+        /// PDU value, maximum packet size
         /// </summary>
         int _pdu;
         /// <summary>
-        /// 获取PDU的值
+        /// Get PDU value
         /// </summary>
         public int PDU
         {
@@ -34,7 +34,7 @@ namespace OmronPlcDriver
             set { _pdu = value; }
         }
         /// <summary>
-        /// 获取设备地址
+        /// GetDeviceAddress
         /// </summary>
         /// <param name="address"></param>
         /// <returns></returns>
@@ -68,7 +68,7 @@ namespace OmronPlcDriver
                             dv.Start = int.Parse(address);
                     }
                     break;
-                case 'D'://DM区
+                case 'D'://DMArea
                     {
                         int index = address.IndexOf('.');
                         dv.DBNumber = OmronCSCJ.fctDM;
@@ -81,7 +81,7 @@ namespace OmronPlcDriver
                             dv.Start = int.Parse(address.Substring(1));
                     }
                     break;
-                case 'H'://HR区
+                case 'H'://HRArea
                     {
                         int index = address.IndexOf('.');
                         dv.DBNumber = OmronCSCJ.fctHR;
@@ -94,7 +94,7 @@ namespace OmronPlcDriver
                             dv.Start = int.Parse(address.Substring(1));
                     }
                     break;
-                case 'A'://AR区
+                case 'A'://ARArea
                     {
                         int index = address.IndexOf('.');
                         dv.DBNumber = OmronCSCJ.fctA;
@@ -118,14 +118,14 @@ namespace OmronPlcDriver
         }
 
         #endregion
-        private int _timeout;//超时数据
+        private int _timeout;//TimeoutData
 
         private Socket udpSynCl;
-        //接受字符串
+        //Receive string
         private byte[] udpSynClBuffer = new byte[1024];
 
-        short _id;//驱动id
-        //驱动id
+        short _id;//Driverid
+        //Driverid
         public short ID
         {
             get
@@ -134,9 +134,9 @@ namespace OmronPlcDriver
             }
         }
 
-        string _name;//驱动名称
+        string _name;//Driver name
         /// <summary>
-        /// 驱动名称
+        /// Driver name
         /// </summary>
         public string Name
         {
@@ -146,8 +146,8 @@ namespace OmronPlcDriver
             }
         }
 
-        string _ip;//服务ip
-        int _port = 9600; //服务端口
+        string _ip;//Serviceip
+        int _port = 9600; //Service port
         public int Port
         {
             get { return _port; }
@@ -160,7 +160,7 @@ namespace OmronPlcDriver
             set { _ip = value; }
         }
         /// <summary>
-        /// 是否关闭
+        /// WhetherClose
         /// </summary>
         public bool IsClosed
         {
@@ -170,7 +170,7 @@ namespace OmronPlcDriver
             }
         }
         /// <summary>
-        /// 超时时间
+        /// TimeoutTime
         /// </summary>
 
         public int TimeOut
@@ -179,9 +179,9 @@ namespace OmronPlcDriver
             set { _timeout = value; }
         }
 
-        byte _plcNodeId;//plc节点号
+        byte _plcNodeId;//plcNode number
         /// <summary>
-        /// plc节点号，从para1参数读取
+        /// plcNode number,Frompara1ParameterRead
         /// </summary>
         public byte PlcNodeId
         {
@@ -189,9 +189,9 @@ namespace OmronPlcDriver
             set { _pcNodeId = value; }
         }
 
-        byte _pcNodeId;//电脑节点号
+        byte _pcNodeId;//ComputerNode number
         /// <summary>
-        /// 电脑节点号，从para2参数读取
+        /// ComputerNode number,Frompara2ParameterRead
         /// </summary>
         public byte PcNodeId
         {
@@ -219,14 +219,14 @@ namespace OmronPlcDriver
         }
 
         /// <summary>
-        /// 连接
+        /// Connect
         /// </summary>
         /// <returns></returns>
         public bool Connect()
         {
             try
             {
-                Console.WriteLine("开始连接");
+                Console.WriteLine("StartConnect");
 
                 if (udpSynCl != null)
                     udpSynCl.Close();
@@ -247,13 +247,13 @@ namespace OmronPlcDriver
             }
         }
         /// <summary>
-        /// 生成读命令头
+        /// Generate read command header
         /// </summary>        
-        /// <param name="pcnode">电脑节点号，设置和PLC节点不一致即可</param>
-        /// <param name="startAddress">读取的起始地址</param>
-        /// <param name="length">读取长度,2个字节为一个单位</param>
+        /// <param name="pcnode">ComputerNode number,SettingsAndPLCNode inconsistency is sufficient</param>
+        /// <param name="startAddress">Read start address</param>
+        /// <param name="length">Read length,2 bytes as a unit</param>
         /// <param name="function"></param>
-        /// <param name="plcnode">PLC节点号，可为0</param>
+        /// <param name="plcnode">PLCNode number,Can be0</param>
         /// <returns></returns>
         private byte[] CreateReadHeader(byte pcnode, int startAddress, ushort length, byte function, byte plcnode = 0)
         {
@@ -262,28 +262,28 @@ namespace OmronPlcDriver
             byte[] data = new byte[18];
             data[0] = 0x80;
             data[1] = 0;
-            data[2] = 0;            //80 00 02       固定帧头
+            data[2] = 0;            //80 00 02       Fixed frame header
             data[2] = 0;
             data[3] = plcnode;
-            data[5] = 0;		    //设备的网络号，节点号，单元号			
+            data[5] = 0;		    //Device network number, node number, unit number			
             data[6] = 0;
             data[7] = pcnode;
-            data[8] = 0;            //PC的网络号，节点号，单元号
+            data[8] = 0;            //PC network number, node number, unit number
             data[9] = 0;
             data[10] = 1;
             data[11] = 1;           //SID+MRC+SRC
-            data[12] = function;    //数据区代码
+            data[12] = function;    //Data area code
             byte[] _adr = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)startAddress));
-            data[13] = _adr[0];				// 首地址高字节
-            data[14] = _adr[1];				// 首地址低字节
-            data[15] = 0;                   // 固定0
+            data[13] = _adr[0];				// First address high byte
+            data[14] = _adr[1];				// First address low byte
+            data[15] = 0;                   // Fixed0
             byte[] _length = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)length));
-            data[16] = _length[0];			// 读取数量高字节
-            data[17] = _length[1];			// 读取数量低字节
+            data[16] = _length[0];			// Read countHighByte
+            data[17] = _length[1];			// Read countLowByte
             return data;
         }
         /// <summary>
-        /// 生成写命令头
+        /// Generate write command header
         /// </summary>
         /// <param name="id"></param>
         /// <param name="startAddress"></param>
@@ -296,30 +296,30 @@ namespace OmronPlcDriver
             byte[] data = new byte[numData + 18];
             data[0] = 0x80;
             data[1] = 0;
-            data[2] = 0;            //80 00 02       固定帧头
+            data[2] = 0;            //80 00 02       Fixed frame header
             data[3] = 0;
             data[4] = plcnode;
-            data[5] = 0;		    //设备的网络号，节点号，单元号			
+            data[5] = 0;		    //Device network number, node number, unit number			
             data[6] = 0;
             data[7] = pcnode;
-            data[8] = 0;            //PC的网络号，节点号，单元号
+            data[8] = 0;            //PC network number, node number, unit number
             data[9] = 0;
             data[10] = 1;
             data[11] = 2;           //SID+MRC+SRC
-            data[12] = function;    //数据区代码
+            data[12] = function;    //Data area code
             byte[] _adr = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)startAddress));
-            data[13] = _adr[0];				// 首地址高字节
-            data[14] = _adr[1];				// 首地址低字节
-            data[15] = 0;                   // 固定0
+            data[13] = _adr[0];				// First address high byte
+            data[14] = _adr[1];				// First address low byte
+            data[15] = 0;                   // Fixed0
             byte[] length = BitConverter.GetBytes(IPAddress.HostToNetworkOrder((short)numData / 2));
-            data[16] = length[0];			// 写取数量高字节
-            data[17] = length[1];			// 写取数量低字节
+            data[16] = length[0];			// Write/read count high byte
+            data[17] = length[1];			// Write/read count low byte
             return data;
         }
         /// <summary>
-        /// 同步写数据到udp
+        /// Synchronously write data to UDP
         /// </summary>
-        /// <param name="write_data">写的字节数组</param>
+        /// <param name="write_data">Number of bytes writtenGroup</param>
         /// <returns></returns>
         private byte[] WriteSyncData(byte[] write_data)
         {
@@ -329,10 +329,10 @@ namespace OmronPlcDriver
             {
                 try
                 {
-                    udpSynCl.Send(write_data, 0, write_data.Length, SocketFlags.None);//是否存在lock的问题？
+                    udpSynCl.Send(write_data, 0, write_data.Length, SocketFlags.None);//Whether there is a lock issue?
                     int result = udpSynCl.Receive(udpSynClBuffer, 0, 1024, SocketFlags.None);
 
-                    byte function = udpSynClBuffer[11];//读写功能
+                    byte function = udpSynClBuffer[11];//Read/write function
                     byte[] data;
 
                     int err = udpSynClBuffer[12] * 256 + udpSynClBuffer[13];
@@ -375,13 +375,13 @@ namespace OmronPlcDriver
         }
 
         /// <summary>
-        /// 写单个寄存器
+        /// Write single register
         /// </summary>
-        /// <param name="pcnode">电脑节点号</param>
-        /// <param name="startAddress">起始地址</param>
-        /// <param name="function">内存区功能吗</param>
-        /// <param name="values">写值数组</param>
-        /// <param name="plcnode">plc节点号</param>
+        /// <param name="pcnode">ComputerNode number</param>
+        /// <param name="startAddress">Start address</param>
+        /// <param name="function">Memory area function code?</param>
+        /// <param name="values">Write value array</param>
+        /// <param name="plcnode">plcNode number</param>
         /// <returns></returns>
         public byte[] WriteSingleRegister(byte pcnode, int startAddress, byte function, byte[] values, byte plcnode = 0)
         {
@@ -392,13 +392,13 @@ namespace OmronPlcDriver
             return WriteSyncData(data);
         }
         /// <summary>
-        /// 写多个寄存器
+        /// Write multiple registers
         /// </summary>
-        /// <param name="pcnode">电脑节点号</param>
-        /// <param name="startAddress">起始地址</param>
-        /// <param name="function">内存区功能号</param>
-        /// <param name="values">写值数组</param>
-        /// <param name="plcnode">plc节点号</param>
+        /// <param name="pcnode">ComputerNode number</param>
+        /// <param name="startAddress">Start address</param>
+        /// <param name="function">Memory area function code</param>
+        /// <param name="values">Write value array</param>
+        /// <param name="plcnode">plcNode number</param>
         /// <returns></returns>
         public byte[] WriteMultipleRegister(byte pcnode, int startAddress, byte function, byte[] values, byte plcnode = 0)
         {
@@ -476,7 +476,7 @@ namespace OmronPlcDriver
         internal void CallException(int id, byte function, byte exception)
         {
             if (udpSynCl == null) return;
-            //Console.WriteLine("OmronReader错误->" + GetErrorString(exception));
+            //Console.WriteLine("OmronReaderError->" + GetErrorString(exception));
             if (exception == OmronCSCJ.excExceptionConnectionLost && IsClosed == false)
             {
                 if (OnError != null)
@@ -486,10 +486,10 @@ namespace OmronPlcDriver
         }
 
         /// <summary>
-        /// 读取字节数组
+        /// ReadByte countGroup
         /// </summary>
-        /// <param name="address">标签变量地址结构</param>
-        /// <param name="size">长度,</param>
+        /// <param name="address">TagVariable addressStructure</param>
+        /// <param name="size">Length,</param>
         /// <returns></returns>
         public byte[] ReadBytes(DeviceAddress address, ushort size)
         {
@@ -501,9 +501,9 @@ namespace OmronPlcDriver
             return WriteSyncData(CreateReadHeader(PcNodeId, address.Start, (ushort)(len), (byte)address.DBNumber, (byte)address.Area));
         }
         /// <summary>
-        /// 读取32位整数
+        /// Read32bit integer
         /// </summary>
-        /// <param name="address">标签变量地址结构</param>
+        /// <param name="address">TagVariable addressStructure</param>
         /// <returns></returns>
         public ItemData<int> ReadInt32(DeviceAddress address)
         {
@@ -532,9 +532,9 @@ namespace OmronPlcDriver
                 return new ItemData<ushort>((ushort)IPAddress.HostToNetworkOrder(BitConverter.ToInt16(data, 0)), 0, QUALITIES.QUALITY_GOOD);
         }
         /// <summary>
-        /// 读取16位整数
+        /// Read16bit integer
         /// </summary>
-        /// <param name="address">标签变量地址结构</param>
+        /// <param name="address">TagVariable addressStructure</param>
         /// <returns></returns>
         public ItemData<short> ReadInt16(DeviceAddress address)
         {
@@ -545,9 +545,9 @@ namespace OmronPlcDriver
                 return new ItemData<short>(IPAddress.HostToNetworkOrder(BitConverter.ToInt16(data, 0)), 0, QUALITIES.QUALITY_GOOD);
         }
         /// <summary>
-        /// 读取1字节
+        /// Read1Byte
         /// </summary>
-        /// <param name="address">标签变量地址结构</param>
+        /// <param name="address">TagVariable addressStructure</param>
         /// <returns></returns>
         public ItemData<byte> ReadByte(DeviceAddress address)
         {
@@ -558,10 +558,10 @@ namespace OmronPlcDriver
                 return new ItemData<byte>(data[0], 0, QUALITIES.QUALITY_GOOD);
         }
         /// <summary>
-        /// 读取字符串
+        /// ReadString
         /// </summary>
-        /// <param name="address">标签变量地址结构</param>
-        /// <param name="size">长度</param>
+        /// <param name="address">TagVariable addressStructure</param>
+        /// <param name="size">Length</param>
         /// <returns></returns>
         public ItemData<string> ReadString(DeviceAddress address, ushort size)
         {
@@ -569,12 +569,12 @@ namespace OmronPlcDriver
             if (data == null)
                 return new ItemData<string>(string.Empty, 0, QUALITIES.QUALITY_BAD);
             else
-                return new ItemData<string>(Encoding.ASCII.GetString(data, 0, data.Length), 0, QUALITIES.QUALITY_GOOD);//是否考虑字节序问题？
+                return new ItemData<string>(Encoding.ASCII.GetString(data, 0, data.Length), 0, QUALITIES.QUALITY_GOOD);//Consider byte order issues?
         }
         /// <summary>
-        /// 读取32位浮点数 
+        /// Read32bit float 
         /// </summary>
-        /// <param name="address">标签变量地址结构</param>
+        /// <param name="address">TagVariable addressStructure</param>
         /// <returns></returns>
         public unsafe ItemData<float> ReadFloat(DeviceAddress address)
         {
@@ -588,9 +588,9 @@ namespace OmronPlcDriver
             }
         }
         /// <summary>
-        /// 读取1位
+        /// Read1Bit
         /// </summary>
-        /// <param name="address">标签变量地址结构体</param>
+        /// <param name="address">Tag variable address structure</param>
         /// <returns></returns>
         public ItemData<bool> ReadBit(DeviceAddress address)
         {
@@ -609,7 +609,7 @@ namespace OmronPlcDriver
             }
         }
         /// <summary>
-        /// 读object类型
+        /// ReadobjectType
         /// </summary>
         /// <param name="address"></param>
         /// <returns></returns>
@@ -618,10 +618,10 @@ namespace OmronPlcDriver
             return this.ReadValueEx(address);
         }
         /// <summary>
-        /// 写字节数组到设备
+        /// Write byte array to device
         /// </summary>
-        /// <param name="address">标签变量地址结构</param>
-        /// <param name="bits">需写的字节数组</param>
+        /// <param name="address">TagVariable addressStructure</param>
+        /// <param name="bits">NeedsNumber of bytes writtenGroup</param>
         /// <returns></returns>
         public int WriteBytes(DeviceAddress address, byte[] bits)
         {
@@ -704,12 +704,12 @@ namespace OmronPlcDriver
     }
 
     /// <summary>
-    /// 欧姆龙Omron CS/CJ系列PLC数据区功能号和错误代码常数定义类
+    /// OmronOmron CS/CJSeriesPLCData area function code andErrorCode constant definition class
     /// </summary>
     public sealed class OmronCSCJ
     {
         /*****************************************************/
-        //OMRON PLC CS/CJ系列数据区功能号
+        //OMRON PLC CS/CJSeries data area function code
         /****************************************************/
         /// <summary>
         /// CIO 0000 to CIO 6143

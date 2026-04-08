@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
@@ -16,7 +16,7 @@ namespace CoreTest
 {
     public static class WindowHelper
     {
-        //绑定到DAServer,采用递归
+        //Bind to DAServer, using recursion
         public static List<TagNodeHandle> BindingToServer(this DependencyObject panel, IDataServer _srv)
         {
             if (_srv == null) return null;
@@ -87,7 +87,7 @@ namespace CoreTest
                         catch (Exception e)
                         {
                             App.AddErrorLog(e);
-                            MessageBox.Show(string.Format("设备'{0}'属性'{1}'的值'{2}'转化出错！", string.IsNullOrEmpty(r.Node) ? r.GetType().ToString() : r.Node, key, v.Value));
+                            MessageBox.Show(string.Format("Device'{0}'Property'{1}'' value{2}'Conversion error!", string.IsNullOrEmpty(r.Node) ? r.GetType().ToString() : r.Node, key, v.Value));
                         }
                         if (Attribute.IsDefined(tagConn.GetType(), typeof(StartableAttribute), false))
                         {
@@ -127,7 +127,7 @@ namespace CoreTest
                     catch (Exception e)
                     {
                         App.AddErrorLog(e);
-                        MessageBox.Show(string.Format("设备{0}变量{1}写入PLC公式转换失败", taglink.Node, item.Key) + "\n" + e.Message);
+                        MessageBox.Show(string.Format("Device{0}Variable{1}WritePLCFormula conversion failed", taglink.Node, item.Key) + "\n" + e.Message);
                     }
                     writer.SetTagWriter(delgts);
                 }
@@ -450,7 +450,7 @@ namespace CoreTest
 
         public static void SetWindowPos(this Window window, int screenIndex)
         {
-            var screens = FORMS.Screen.AllScreens;//只是测试状态，待完善
+            var screens = FORMS.Screen.AllScreens;//Test/trial status only, to be improved
             if (screenIndex < screens.Length)
             {
                 var area = screens[screenIndex].WorkingArea;
@@ -514,7 +514,7 @@ namespace CoreTest
             team = null;
         }
 
-        //startTime/endTime:班次上/下班时间 starthour/endhour:阶段起始/结束时间 start/end:本班次阶段区间 
+        //startTime/endTime: Shift/end-of-shift time; starthour/endhour: phase start/end time; start/end: current shift phase range 
         public static void GetTimeRange(DateTime startTime, DateTime endTime, float starthour, float endhour, out DateTime start, out DateTime end)
         {
             if (starthour == endhour)
@@ -708,10 +708,10 @@ namespace CoreTest
         }
 
         /// <summary>
-        /// 返回指定变量最接近指定时间的值
+        /// Return specified variable value closest to specified time
         /// </summary>
         /// <param name="list"></param>
-        /// <param name="time">时间</param>
+        /// <param name="time">Time</param>
         /// <param name="id"></param>
         /// <returns></returns>
         public static int GetInt(this IEnumerable<HistoryData> list, DateTime time, short id)
@@ -722,10 +722,10 @@ namespace CoreTest
         }
 
         /// <summary>
-        /// 返回变量最接近指定时间的值
+        /// Return variable value closest to specified time
         /// </summary>
         /// <param name="list"></param>
-        /// <param name="time">时间</param>
+        /// <param name="time">Time</param>
         /// <returns></returns>
         public static int GetInt(this IEnumerable<HistoryData> list, DateTime time)
         {
@@ -735,11 +735,11 @@ namespace CoreTest
         }
 
         /// <summary>
-        /// 返回在开始时间和结束时间范围内变量的变化值
+        /// Return variable change values within start and end time range
         /// </summary>
         /// <param name="list"></param>
-        /// <param name="start">开始时间</param>
-        /// <param name="end">结束时间</param>
+        /// <param name="start">StartTime</param>
+        /// <param name="end">EndTime</param>
         /// <param name="id"></param>
         /// <returns></returns>
         public static int GetInt(this IEnumerable<HistoryData> list, DateTime start, DateTime end, short id)
@@ -748,10 +748,10 @@ namespace CoreTest
         }
 
         /// <summary>
-        /// 返回指定变量最接近指定时间的值
+        /// Return specified variable value closest to specified time
         /// </summary>
         /// <param name="list"></param>
-        /// <param name="time">时间</param>
+        /// <param name="time">Time</param>
         /// <param name="id"></param>
         /// <returns></returns>
         public static float GetFloat(this IEnumerable<HistoryData> list, DateTime time, short id)
@@ -762,10 +762,10 @@ namespace CoreTest
         }
 
         /// <summary>
-        /// 返回变量最接近指定时间的值
+        /// Return variable value closest to specified time
         /// </summary>
         /// <param name="list"></param>
-        /// <param name="time">时间</param>
+        /// <param name="time">Time</param>
         /// <returns></returns>
         public static float GetFloat(this IEnumerable<HistoryData> list, DateTime time)
         {
@@ -775,11 +775,11 @@ namespace CoreTest
         }
 
         /// <summary>
-        /// 返回在开始时间和结束时间范围内变量的变化值
+        /// Return variable change values within start and end time range
         /// </summary>
         /// <param name="list"></param>
-        /// <param name="start">开始时间</param>
-        /// <param name="end">结束时间</param>
+        /// <param name="start">StartTime</param>
+        /// <param name="end">EndTime</param>
         /// <param name="id"></param>
         /// <returns></returns>
         public static float GetFloat(this IEnumerable<HistoryData> list, DateTime start, DateTime end, short id)

@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.ComponentModel;
 using System;
 
@@ -20,7 +20,7 @@ namespace HMIControl
             return new string[] { TagActions.DEVICENAME, TagActions.VISIBLE, TagActions.CAPTION, TagActions.ALARM, TagActions.ON, TagActions.OFF };
         }
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public bool IsInWork
         {

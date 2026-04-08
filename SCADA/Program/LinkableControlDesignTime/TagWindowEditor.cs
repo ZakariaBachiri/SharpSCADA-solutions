@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Controls;
@@ -95,7 +95,7 @@ namespace HMIControl.VisualStudio.Design
         {
             switch (e.ClickedItem.Text)
             {
-                case "保存":
+                case "Save":
                     _isSaved = true;
                     this.Close();
                     break;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
@@ -8,7 +8,7 @@ using DataService;
 
 namespace FileDriver
 {
-    [Description("内存映射文件")]
+    [Description("Memory mapped file")]
     public class MemoryReader : IFileDriver
     {
         internal struct MemoryVar
@@ -22,7 +22,7 @@ namespace FileDriver
                 Size = size;
             }
         }
-        //共享内存如何释放？还是长久保存在内存中
+        //How to release shared memory? Or keep saved in memory long-term 
         string _fileName;
         public string FileName
         {
@@ -36,7 +36,7 @@ namespace FileDriver
             }
         }
 
-        short _id;//内存及文件中的地址与ID相关
+        short _id;//Address in memory and file are ID-related
         public short ID
         {
             get

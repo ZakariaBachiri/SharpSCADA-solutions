@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.ComponentModel;
 using System;
 
@@ -25,7 +25,7 @@ namespace HMIControl
             VisualStateManager.GoToState(obj as LiquidAdd, (bool)e.NewValue ? "On" : "Off", true);
         }
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public float Value
         {
@@ -78,7 +78,7 @@ namespace HMIControl
 
         public override string[] GetActions()
         {
-            return new string[] { TagActions.STATE, TagActions.VISIBLE, TagActions.CAPTION, TagActions.DEVICENAME, "放料阀", "实际值" };
+            return new string[] { TagActions.STATE, TagActions.VISIBLE, TagActions.CAPTION, TagActions.DEVICENAME, "Discharge valve", "Actual value" };
         }
 
         public override Action SetTagReader(string key, Delegate tagChanged)
@@ -92,7 +92,7 @@ namespace HMIControl
                         return delegate { Status = (short)_funcStatus(); };
                     }
                     else return null;
-                case "放料阀":
+                case "Discharge valve":
                     var _funcSwitch = tagChanged as Func<bool>;
                     if (_funcSwitch != null)
                     {
@@ -102,7 +102,7 @@ namespace HMIControl
                         };
                     }
                     else return null;
-                case "实际值":
+                case "Actual value":
                     var _funcWeight = tagChanged as Func<float>;
                     if (_funcWeight != null)
                     {

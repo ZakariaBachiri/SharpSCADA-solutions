@@ -1,4 +1,4 @@
-﻿using DataService;
+using DataService;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -8,7 +8,7 @@ using System.Text;
 
 namespace ModbusDriver
 {
-    [Description("Modbus TCP协议")]
+    [Description("Modbus TCP Protocol")]
     public sealed class ModbusTCPReader : IPLCDriver, IMultiReadWrite                    //IPLCDriver : IDriver, IReaderWriter       IDriver : IDisposable
     {
         #region
@@ -16,14 +16,14 @@ namespace ModbusDriver
         {
             // get { return 252; }
             //get { return 256; }
-            /* 更新人：yjz
-              更新日期：20171125
-              更新原因： 在 modbus——TCP中协议规定如下：
-                       ADU=MBAP+功能码+数据    其中 ADU 256字节，MBAP 7字节，功能码1字节，数据为248字节 
-                       PDU=功能码+数据        
-                       所以PDU应为： 249字节
+            /* Updated by: yjz
+              UpdateDate:20171125
+              Update reason: In modbus--TCP protocol specification:
+                       ADU=MBAP+Function code+Data, ADU 256 bytes, MBAP 7 bytes, Function code 1 byte, Data 248 bytes 
+                       PDU=Function code+Data        
+                       ThereforePDUShould be: 249Byte
              */
-            get { return 249; } //0xF9 十进制为249
+            get { return 249; } //0xF9 Decimal is249
         }
 
         public DeviceAddress GetDeviceAddress(string address)
@@ -254,7 +254,7 @@ namespace ModbusDriver
                 {
                     try
                     {
-                        tcpSynCl.Send(write_data, 0, write_data.Length, SocketFlags.None);//是否存在lock的问题？
+                        tcpSynCl.Send(write_data, 0, write_data.Length, SocketFlags.None);//Whether there is a lock issue?
                         int result = tcpSynCl.Receive(tcpSynClBuffer, 0, 0xFF, SocketFlags.None);
 
                         byte function = tcpSynClBuffer[7];
@@ -432,7 +432,7 @@ namespace ModbusDriver
             if (data == null)
                 return new ItemData<string>(string.Empty, 0, QUALITIES.QUALITY_BAD);
             else
-                return new ItemData<string>(Encoding.ASCII.GetString(data, 0, data.Length), 0, QUALITIES.QUALITY_GOOD);//是否考虑字节序问题？
+                return new ItemData<string>(Encoding.ASCII.GetString(data, 0, data.Length), 0, QUALITIES.QUALITY_GOOD);//Consider byte order issues?
         }
 
         public unsafe ItemData<float> ReadFloat(DeviceAddress address)
@@ -472,7 +472,7 @@ namespace ModbusDriver
         public int WriteBytes(DeviceAddress address, byte[] bit)
         {
             var data = address.DBNumber > 2 ? WriteMultipleRegister(address.Area, address.Start, bit)
-                : WriteMultipleCoils(address.Area, address.Start, (ushort)(8 * bit.Length), bit);//应考虑到
+                : WriteMultipleCoils(address.Area, address.Start, (ushort)(8 * bit.Length), bit);//should consider
             return data == null ? -1 : 0;
         }
 

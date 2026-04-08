@@ -1,4 +1,4 @@
-﻿using DataService;
+using DataService;
 using HMIControl;
 using System;
 using System.Collections.Generic;
@@ -19,14 +19,14 @@ namespace CoreTest
     /// </summary>
     public partial class MainWindow : Window
     {
-        double x1 = SystemParameters.PrimaryScreenWidth;//得到屏幕整体宽度
-        double y1 = SystemParameters.PrimaryScreenHeight;//得到屏幕整体高度
+        double x1 = SystemParameters.PrimaryScreenWidth;//Get screen total width
+        double y1 = SystemParameters.PrimaryScreenHeight;//Get screen total height
 
         public MainWindow()
         {
             InitializeComponent();
-            this.Width = x1;//设置窗体宽度
-            this.Height = y1;//设置窗体高度
+            this.Width = x1;//Set form width
+            this.Height = y1;//Set form height
         }
 
         List<TagNodeHandle> _valueChangedList;
@@ -39,10 +39,10 @@ namespace CoreTest
             }
             if (App.Principal != null)
             {
-                txtuser.Text = string.Format("当前用户:{0}    权限{1}", App.Principal.Identity.Name, App.Principal.ToString());
-                //确定中控员权限
+                txtuser.Text = string.Format("Current user:{0}    Permission{1}", App.Principal.Identity.Name, App.Principal.ToString());
+                //Confirm in ControllerPermission
             }
-            #region  显示缺省界面
+            #region  Show default interface
             if (Tag != null && !string.IsNullOrEmpty(Tag.ToString()))
             {
                 var Wintypes = Tag.ToString().TrimEnd(';');
@@ -58,7 +58,7 @@ namespace CoreTest
                 }
             }
             #endregion
-            #region  显示状态栏时间、显示PLC连接状态、与PLC看门狗通讯
+            #region  Show status bar time, show PLC connection status, PLC watchdog communication
             DispatcherTimer ShowTimer = new DispatcherTimer();
             ShowTimer.Interval = new TimeSpan(0, 0, 1);
             ShowTimer.Tick += (s, e1) =>
@@ -68,7 +68,7 @@ namespace CoreTest
             };
             ShowTimer.Start();
             #endregion
-            #region  绑定到Server
+            #region  Bind to server
             lock (this)
             {
                 _valueChangedList = this.BindingToServer(App.Server);
@@ -88,8 +88,8 @@ namespace CoreTest
                     if (tag != null)
                     {
                         App.Events.ReverseEnqueue(string.Format("{0}     {1}     {2}", tag.GetTagName(), DateTime.Now, tag.ToString()));
-                        if (tag.ToString().Contains("错误:"))
-                            MessageBox.Show(tag.ToString(), "错误！", MessageBoxButton.OK, MessageBoxImage.Error);
+                        if (tag.ToString().Contains("Error:"))
+                            MessageBox.Show(tag.ToString(), "Error!", MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 };
             }
@@ -114,7 +114,7 @@ namespace CoreTest
                     {
                         var tag = App.Server["Sys_Alarm"];
                         tag.Write(true);
-                        MessageBox.Show(cond.Message, "警告！", MessageBoxButton.OK, MessageBoxImage.Error);//发生致命错误，需要在系统服务内根据错误类型挂起相应Order;由客户端手动解挂。
+                        MessageBox.Show(cond.Message, "Warning!", MessageBoxButton.OK, MessageBoxImage.Error);//Fatal error, need to suspend corresponding Order in system service based on error type; manually resume by client.
                     }
                 }
             }
@@ -243,9 +243,9 @@ namespace CoreTest
 
         private void hMIButton7_Click(object sender, RoutedEventArgs e)
         {
-            var result = MessageBox.Show("确定退出系统？", "警告", MessageBoxButton.OKCancel);
+            var result = MessageBox.Show("Confirm exit system?", "Warning", MessageBoxButton.OKCancel);
             if (result == MessageBoxResult.Cancel) return;
-            //SystemLog.AddLog(new SystemLog(EventType.Simple, DateTime.Now, App.LogSource, "退出"));
+            //SystemLog.AddLog(new SystemLog(EventType.Simple, DateTime.Now, App.LogSource, "Exit"));
             App.Current.Shutdown();
             e.Handled = true;
         }

@@ -1,4 +1,4 @@
-﻿using DataService;
+using DataService;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,12 +9,12 @@ using System.Threading;
 
 namespace ModbusDriver
 {
-    [Description("Modbus RTU协议")]
+    [Description("Modbus RTU Protocol")]
     //ModbusRTUReader : IPLCDriver         IPLCDriver : IDriver, IReaderWriter              IDriver : IDisposable
     public sealed class ModbusRTUReader : IPLCDriver
     {
         #region :IDriver
-        //从站地址
+        //Slave address
         short _id;
         public short ID
         {
@@ -34,7 +34,7 @@ namespace ModbusDriver
         }
 
         string _port = "COM1";
-        [Category("串口设置"), Description("串口号")]
+        [Category("Serial port settings"), Description("COM port number")]
         public string PortName
         {
             get { return _port; }
@@ -50,7 +50,7 @@ namespace ModbusDriver
         }
 
         private int _timeOut = 3000;
-        [Category("串口设置"), Description("通迅超时时间")]
+        [Category("Serial port settings"), Description("Communication timeout time")]
         public int TimeOut
         {
             get { return _timeOut; }
@@ -59,7 +59,7 @@ namespace ModbusDriver
 
 
         private int _baudRate = 9600;
-        [Category("串口设置"), Description("波特率")]
+        [Category("Serial port settings"), Description("Baud rate")]
         public int BaudRate
         {
             get { return _baudRate; }
@@ -68,14 +68,14 @@ namespace ModbusDriver
         //   private SerialPort _serialPort;
 
         private int _dataBits = 8;
-        [Category("串口设置"), Description("数据位")]
+        [Category("Serial port settings"), Description("DataBit")]
         public int DataBits
         {
             get { return _dataBits; }
             set { _dataBits = value; }
         }
         private StopBits _stopBits = StopBits.One;
-        [Category("串口设置"), Description("停止位")]
+        [Category("Serial port settings"), Description("StopBit")]
         public StopBits StopBits
         {
             get { return _stopBits; }
@@ -83,7 +83,7 @@ namespace ModbusDriver
         }
 
         private Parity _parity = Parity.None;
-        [Category("串口设置"), Description("奇偶校验")]
+        [Category("Serial port settings"), Description("Parity check")]
         public Parity Parity
         {
             get { return _parity; }
@@ -142,7 +142,7 @@ namespace ModbusDriver
         }
         public event IOErrorEventHandler OnError;
         #endregion
-        //自定义构造函数3
+        //Custom constructor3
         public ModbusRTUReader(IDataServer server, short id, string name)
         {
             _id = id;
@@ -153,35 +153,35 @@ namespace ModbusDriver
         private SerialPort _serialPort;
 
         /*
-         Sbyte:代表有符号的8位整数，数值范围从-128 ～ 127
-　      　Byte:代表无符号的8位整数，数值范围从0～255
-　     　Short:代表有符号的16位整数，范围从-32768 ～ 32767
-　     　ushort:代表有符号的16位整数，范围从0 到 65,535
-        Int:代表有符号的32位整数，范围从-2147483648 ～ 2147483648
-　　     uint:代表无符号的32位整数，范围从0 ～ 4294967295
-　     　Long:代表有符号的64位整数，范围从-9223372036854775808 ～ 9223372036854775808
-　     　Ulong:代表无符号的64位整数，范围从0 ～ 18446744073709551615。
+         Sbyte:Represents signed8bit integer, range from-128 ~ 127
+        Byte:Represents unsigned8bit integer, range from0~255
+       Short:Represents signed16bit integer, range from-32768 ~ 32767
+       ushort:Represents signed16bit integer, range from0 to 65,535
+        Int:Represents signed32bit integer, range from-2147483648 ~ 2147483648
+       uint:Represents unsigned32bit integer, range from0 ~ 4294967295
+       Long:Represents signed64bit integer, range from-9223372036854775808 ~ 9223372036854775808
+       Ulong:Represents unsigned64bit integer, range from0 ~ 18446744073709551615.
         */
         private byte[] CreateReadHeader(int id, int startAddress, ushort length, byte function)
         {
             byte[] data = new byte[8];
-            data[0] = (byte)id;				// Slave id high byte   从站地址
+            data[0] = (byte)id;				// Slave id high byte   Slave address
             data[1] = function;					// Message size
-            byte[] _adr = BitConverter.GetBytes((short)startAddress);//以字节数组的形式返回指定的 16 位无符号整数值。
+            byte[] _adr = BitConverter.GetBytes((short)startAddress);//Return the specified as byte array 16 bit unsigned integer value.
             //apply on small endian, TODO:support big endian
-            data[2] = _adr[1];				// Start address 起始地址的高八位
-            data[3] = _adr[0];				// Start address起始地址的低八位
+            data[2] = _adr[1];				// Start address high byte
+            data[3] = _adr[0];				// Start address low byte
             byte[] _length = BitConverter.GetBytes((short)length);
             //apply on small endian, TODO:support big endian
-            data[4] = _length[1];			// Number of data to read 寄存器数量的高八位
-            data[5] = _length[0];			// Number of data to read 寄存器数量的低八位
+            data[4] = _length[1];			// Number of data to read Of register countHighEightBit
+            data[5] = _length[0];			// Number of data to read Of register countLowEightBit
             byte[] arr = Utility.CalculateCrc(data, 6);
-            data[6] = arr[0]; //CRC校验的低八位
-            data[7] = arr[1];//CRC校验的高八位
+            data[6] = arr[0]; //CRCChecksumLowEightBit
+            data[7] = arr[1];//CRCChecksumHighEightBit
             return data;
         }
 
-        #region 写单个线圈或单个离散输出   功能码：0x05
+        #region Write single coil or single discrete output   Function code:0x05
         public int WriteSingleCoils(int id, int startAddress, bool OnOff)
         {
             byte[] data = new byte[8];
@@ -203,7 +203,7 @@ namespace ModbusDriver
                     numBytesRead += _serialPort.Read(frameBytes, numBytesRead, frameBytes.Length - numBytesRead);
                 var slave = frameBytes[0];
                 var code = frameBytes[1];
-                if (code == 0x85)//错误则只需读5字节
+                if (code == 0x85)//Error, only need to read 5 bytes
                 {
                     var errorcode = frameBytes[2];
                     if (OnError != null)
@@ -213,7 +213,7 @@ namespace ModbusDriver
                     Thread.Sleep(10);
                     return -1;
                 }
-                else//正确需8字节
+                else//Correct, needs 8 bytes
                 {
                     numBytesRead = 0;
                     while (numBytesRead < 3)
@@ -225,24 +225,24 @@ namespace ModbusDriver
         }
         #endregion
 
-        #region 写多个线圈  功能码：0x0F   15
+        #region Write multiple coils  Function code:0x0F   15
         public int WriteMultipleCoils(int id, int startAddress, ushort numBits, byte[] values)
         {
             int len = values.Length;
             byte[] data = new byte[len + 9];
-            data[0] = (byte)id;				// Slave id high byte  从站地址高八位
-            data[1] = Modbus.fctWriteMultipleCoils;				// Function code  功能码
+            data[0] = (byte)id;				// Slave id high byte  Slave addressHighEightBit
+            data[1] = Modbus.fctWriteMultipleCoils;				// Function code  Function code
             byte[] _adr = BitConverter.GetBytes((short)startAddress);
-            data[2] = _adr[1];				// Start address       开始地址高八位
-            data[3] = _adr[0];				// Start address       开始地址低八位
+            data[2] = _adr[1];				// Start address       StartAddressHighEightBit
+            data[3] = _adr[0];				// Start address       StartAddressLowEightBit
             byte[] _length = BitConverter.GetBytes((short)numBits);
-            data[4] = _length[1];			// Number of data to read  寄存器数量高八位
-            data[5] = _length[0];           // Number of data to read  寄存器数量低八位
-            data[6] = (byte)len;            //字节数量
-            Array.Copy(values, 0, data, 7, len);  //在data中加入变更数据
+            data[4] = _length[1];			// Number of data to read  Register countHighEightBit
+            data[5] = _length[0];           // Number of data to read  Register countLowEightBit
+            data[6] = (byte)len;            //Byte count
+            Array.Copy(values, 0, data, 7, len);  //IndataAdd change data to
             byte[] arr = Utility.CalculateCrc(data, len + 7);
-            data[len + 7] = arr[0];  //CRC校验的低八位
-            data[len + 8] = arr[1];  //CRC校验的高八位
+            data[len + 7] = arr[0];  //CRCChecksumLowEightBit
+            data[len + 8] = arr[1];  //CRCChecksumHighEightBit
             lock (_async)
             {
                 _serialPort.Write(data, 0, data.Length);
@@ -252,7 +252,7 @@ namespace ModbusDriver
                     numBytesRead += _serialPort.Read(frameBytes, numBytesRead, frameBytes.Length - numBytesRead);
                 var slave = frameBytes[0];
                 var code = frameBytes[1];
-                if (code == 0x85)//错误则只需读5字节
+                if (code == 0x85)//Error, only need to read 5 bytes
                 {
                     var errorcode = frameBytes[2];
                     if (OnError != null)
@@ -262,7 +262,7 @@ namespace ModbusDriver
                     Thread.Sleep(10);
                     return -1;
                 }
-                else//正确需9字节
+                else//Correct, needs 9 bytes
                 {
                     numBytesRead = 0;
                     while (numBytesRead < 4)
@@ -274,20 +274,20 @@ namespace ModbusDriver
         }
         #endregion
 
-        #region 写单个保持寄存器 功能码:0x06
+        #region Write single holding register Function code:0x06
         public int WriteSingleRegister(int id, int startAddress, byte[] values)
         {
             byte[] data = new byte[8];
-            data[0] = (byte)id;				// Slave id high byte 从站地址高八位
-            data[1] = Modbus.fctWriteSingleRegister;				// Function code 功能码
+            data[0] = (byte)id;				// Slave id high byte Slave addressHighEightBit
+            data[1] = Modbus.fctWriteSingleRegister;				// Function code Function code
             byte[] _adr = BitConverter.GetBytes((short)startAddress);
-            data[2] = _adr[1];				// Start address    开始地址高八位
-            data[3] = _adr[0];				// Start address    开始地址高八位
-            data[4] = values[1];            //变更数据的高位
-            data[5] = values[0];            //变更数据的低位
+            data[2] = _adr[1];				// Start address    StartAddressHighEightBit
+            data[3] = _adr[0];				// Start address    StartAddressHighEightBit
+            data[4] = values[1];            //Of changed dataHighBit
+            data[5] = values[0];            //Of changed dataLowBit
             byte[] arr = Utility.CalculateCrc(data, 6);
-            data[6] = arr[0];               //CRC校验码低八位
-            data[7] = arr[1];               //CRC校验码高八位
+            data[6] = arr[0];               //CRCChecksumLowEightBit
+            data[7] = arr[1];               //CRCChecksumHighEightBit
             lock (_async)
             {
                 _serialPort.Write(data, 0, data.Length);
@@ -297,7 +297,7 @@ namespace ModbusDriver
                     numBytesRead += _serialPort.Read(frameBytes, numBytesRead, frameBytes.Length - numBytesRead);
                 var slave = frameBytes[0];
                 var code = frameBytes[1];
-                if (code == 0x85)//错误则只需读5字节
+                if (code == 0x85)//Error, only need to read 5 bytes
                 {
                     var errorcode = frameBytes[2];
                     if (OnError != null)
@@ -307,7 +307,7 @@ namespace ModbusDriver
                     Thread.Sleep(10);
                     return -1;
                 }
-                else//正确需8字节
+                else//Correct, needs 8 bytes
                 {
                     numBytesRead = 0;
                     while (numBytesRead < 3)
@@ -319,25 +319,25 @@ namespace ModbusDriver
         }
         #endregion
 
-        #region 写多个保持寄存器 功能码：0x10    16
+        #region Write multiple holding registers Function code:0x10    16
         public int WriteMultipleRegister(int id, int startAddress, byte[] values)
         {
             int len = values.Length;
             if (len % 2 > 0) len++;
             byte[] data = new byte[len + 9];
-            data[0] = (byte)id;			// Slave id high byte  从站地址
-            data[1] = Modbus.fctWriteMultipleRegister;				// Function code  功能码
+            data[0] = (byte)id;			// Slave id high byte  Slave address
+            data[1] = Modbus.fctWriteMultipleRegister;				// Function code  Function code
             byte[] _adr = BitConverter.GetBytes((short)startAddress);
-            data[2] = _adr[1];				// Start address        开始地址高八位
-            data[3] = _adr[0];				// Start address        开始地址低八位
+            data[2] = _adr[1];				// Start address        StartAddressHighEightBit
+            data[3] = _adr[0];				// Start address        StartAddressLowEightBit
             byte[] _length = BitConverter.GetBytes((short)(len >> 1));
-            data[4] = _length[1];			// Number of data to read 寄存器数量高八位
-            data[5] = _length[0];			// Number of data to read 寄存器数量低八位
-            data[6] = (byte)len;            //字节数
-            Array.Copy(values, 0, data, 7, len); //把变更数据加入data中
+            data[4] = _length[1];			// Number of data to read Register countHighEightBit
+            data[5] = _length[0];			// Number of data to read Register countLowEightBit
+            data[6] = (byte)len;            //Byte count
+            Array.Copy(values, 0, data, 7, len); //Add changed data into data 
             byte[] arr = Utility.CalculateCrc(data, len + 7);
-            data[len + 7] = arr[0];          //crc校验的低八位
-            data[len + 8] = arr[1];          //CRC校验的高八位
+            data[len + 7] = arr[0];          //crcChecksumLowEightBit
+            data[len + 8] = arr[1];          //CRCChecksumHighEightBit
             lock (_async)
             {
                 _serialPort.Write(data, 0, data.Length);
@@ -347,7 +347,7 @@ namespace ModbusDriver
                     numBytesRead += _serialPort.Read(frameBytes, numBytesRead, frameBytes.Length - numBytesRead);
                 var slave = frameBytes[0];
                 var code = frameBytes[1];
-                if (code == 0x85)//错误则只需读5字节
+                if (code == 0x85)//Error, only need to read 5 bytes
                 {
                     var errorcode = frameBytes[2];
                     if (OnError != null)
@@ -357,7 +357,7 @@ namespace ModbusDriver
                     Thread.Sleep(10);
                     return -1;
                 }
-                else//正确需8字节
+                else//Correct, needs 8 bytes
                 {
                     numBytesRead = 0;
                     while (numBytesRead < 3)
@@ -372,14 +372,14 @@ namespace ModbusDriver
         #region  :IPLCDriver
         public int PDU
         {
-            // get { return 0x100; } //0x100十进制值为256
-            /* 更新人：yjz
-               更新日期：20171125
-               更新原因： 在串行通信中RS232 / RS485  modbus协议规定如下：
-                        ADU=地址域+功能码+数据+差错校验   其中 ADU 256字节，地址域1字节，功能码1字节，数据为252字节 ，    差错检验2字节，
-                        PDU=功能码+数据        
-                        所以PDU应为： 253字节 */
-            get { return 0xFD; } //0xFD 十进制为253
+            // get { return 0x100; } //0x100Decimal value is256
+            /* Updated by: yjz
+               UpdateDate:20171125
+               Update reason: In serial communication in RS232 / RS485  modbusProtocol specification:
+                        ADU=Address field+Function code+Data+Error check, ADU 256 bytes, Address field 1 byte, Function code 1 byte, Data 252 bytes, Error check 2 bytes,
+                        PDU=Function code+Data        
+                        ThereforePDUShould be: 253Byte */
+            get { return 0xFD; } //0xFD Decimal is253
         }
         private string _serverName = "unknown";
         public string ServerName
