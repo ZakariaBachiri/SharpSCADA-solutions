@@ -7,3 +7,14 @@ Desktop.ini
 !*.exe
 !*.dll
 !*.bak
+
+# Build artifacts
+[Oo]bj/
+[Bb]in/
+*.user
+*.suo
+.vs/
+
+# NuGet
+.nuget/nuget.exe
+packages/
