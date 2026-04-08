@@ -12,7 +12,7 @@ namespace CoreTest
 {
     public partial class AlarmSet : Window
     {
-        QueueCollection<AlarmItem> collection;//数据类型
+        QueueCollection<AlarmItem> collection;//Data type
 
         public AlarmSet()
         {

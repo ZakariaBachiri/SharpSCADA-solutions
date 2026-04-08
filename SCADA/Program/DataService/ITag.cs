@@ -85,7 +85,7 @@ namespace DataService
 
         public void Update(Storage newvalue, DateTime timeStamp, QUALITIES quality)
         {
-            if (_timeStamp > timeStamp) return;//如果时间戳更旧或值未改变
+            if (_timeStamp > timeStamp) return;//If timestamp is older or value has not changed
             if (ValueChanging != null)
             {
                 ValueChanging(this, new ValueChangingEventArgs<Storage>(quality, _value, newvalue, _timeStamp, timeStamp));

@@ -1,10 +1,10 @@
-﻿using System.Windows.Input;
+using System.Windows.Input;
 
 namespace HMIControl
 {
     public static class DeviceCommand
     {
-        #region  手动更换仓指令
+        #region  Manual bin change command
         public static RoutedCommand ManualChangeTarget = new RoutedCommand("ManualChangeTarget", typeof(DeviceCommand));
         public static RoutedCommand ManualChangeOrigin = new RoutedCommand("ManualChangeOrigin", typeof(DeviceCommand));
         public static RoutedCommand ManualChangeStore  = new RoutedCommand("ManualChangeStore", typeof(DeviceCommand));

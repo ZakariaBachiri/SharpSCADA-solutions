@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Windows;
 
@@ -86,45 +86,45 @@ namespace HMIControl
 
     public class TagActions
     {
-        public const string RUN = "运行";
-        public const string ALARM = "报警";
-        public const string SP = "理论值";
-        public const string PV = "实际值";
-        public const string BYPASS = "旁通";
-        public const string RAWNAME = "料名";
-        public const string CAPTION = "标题";
-        public const string TEXT = "文本";
-        public const string ON = "开";
-        public const string OFF = "关";
-        public const string ONOFF = "开/关";
-        public const string START = "启动";
-        public const string STOP = "停止";
-        public const string DEVICENAME = "设备名";
-        public const string ONALARM = "开不到位";
-        public const string OFFALARM = "关不到位";
-        public const string LEFTALARM = "左不到位";
-        public const string RIGHTALARM = "右不到位";
-        public const string WARN = "提醒";
-        public const string PRESS = "按下按钮";
-        public const string HIGHLEVEL = "高料位";
-        public const string LOWLEVEL = "低料位";
-        public const string SPEED = "速度";
-        public const string AMPS = "电流";
-        public const string LEFT = "左";
-        public const string RIGHT = "右";
-        public const string MID = "中";
-        public const string STATE = "状态变化";
-        public const string STATE1 = "状态1";
-        public const string STATE2 = "状态2";
-        public const string STATE3 = "状态3";
-        public const string STATE4 = "状态4";
-        public const string STATE5 = "状态5";
-        public const string STATE6 = "状态6";
-        public const string STATE7 = "状态7";
-        public const string STATE8 = "状态8";
-        public const string VISIBLE = "可见性";
-        public const string ENABLE = "使能";
-        public const string DISABLE = "失效";
+        public const string RUN = "Running";
+        public const string ALARM = "Alarm";
+        public const string SP = "Theoretical value";
+        public const string PV = "Actual value";
+        public const string BYPASS = "Bypass";
+        public const string RAWNAME = "Material name";
+        public const string CAPTION = "Title";
+        public const string TEXT = "Text";
+        public const string ON = "Open";
+        public const string OFF = "Close";
+        public const string ONOFF = "Open/Close";
+        public const string START = "Start";
+        public const string STOP = "Stop";
+        public const string DEVICENAME = "DeviceName";
+        public const string ONALARM = "Cannot open to position";
+        public const string OFFALARM = "Cannot close to position";
+        public const string LEFTALARM = "Cannot reach left position";
+        public const string RIGHTALARM = "Cannot reach right position";
+        public const string WARN = "Reminder";
+        public const string PRESS = "Press button";
+        public const string HIGHLEVEL = "High level";
+        public const string LOWLEVEL = "Low level";
+        public const string SPEED = "Speed";
+        public const string AMPS = "Current";
+        public const string LEFT = "";
+        public const string RIGHT = "";
+        public const string MID = " in ";
+        public const string STATE = "StatusChange";
+        public const string STATE1 = "Status1";
+        public const string STATE2 = "Status2";
+        public const string STATE3 = "Status3";
+        public const string STATE4 = "Status4";
+        public const string STATE5 = "Status5";
+        public const string STATE6 = "Status6";
+        public const string STATE7 = "Status7";
+        public const string STATE8 = "Status8";
+        public const string VISIBLE = "Visible";
+        public const string ENABLE = "Enable";
+        public const string DISABLE = "Failure";
     }
 
 }

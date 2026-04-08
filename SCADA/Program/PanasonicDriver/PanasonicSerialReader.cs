@@ -1,4 +1,4 @@
-﻿using DataService;
+using DataService;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,7 +9,7 @@ using System.Text;
 
 namespace PanasonicPLCriver
 {
-    [Description("松下协议串口通讯")]
+    [Description("Panasonic protocol serial communication")]
     public class PanasonicSerialReader : IPLCDriver, IMultiReadWrite
     {
         private SerialPort _serialPort;
@@ -23,7 +23,7 @@ namespace PanasonicPLCriver
         {
             get { return _server; }
         }
-        #region 本程序不会用到的方法
+        #region Methods not used in this program
         short _id;
         public short ID
         {
@@ -55,7 +55,7 @@ namespace PanasonicPLCriver
 
         public int Limit
         {
-            get { return 60; }//应该是读取最大数的上限吧
+            get { return 60; }//Should be upper limit of maximum read count
         }
 
         string _name;
@@ -71,7 +71,7 @@ namespace PanasonicPLCriver
         {
             get
             {
-                return 256;//每帧最大字节数
+                return 256;//everyByte count
             }
         }
         string _com;
@@ -149,7 +149,7 @@ namespace PanasonicPLCriver
             if (string.IsNullOrEmpty(address))
                 return dv;
             string area = address.Substring(0, 1);
-            if (!isBool(area))//如果输入的不是单触点寄存器地址
+            if (!isBool(area))//If input is not single contact register address
             {
                 int st;
                 int.TryParse(address.Substring(2), out st);
@@ -182,7 +182,7 @@ namespace PanasonicPLCriver
                         break;
                 }
             }
-            else//输入的是布尔量  如R10.4   但在PLC那端定义位R104  R10.A  在PLC哪里就是..
+            else//Input is Boolean. If R10.4, in PLC it is R104. R10.A, in PLC it is...
             {
                 int index = address.IndexOf('.');
                 if (index > 0)// index = 3 
@@ -192,7 +192,7 @@ namespace PanasonicPLCriver
                     dv.Start = int.Parse(start);//10
                     dv.Bit = byte.Parse(bit, NumberStyles.HexNumber);//4
                 }
-                else //index = -1  用户输入了R104  就认为是R104.0
+                else //index = -1, user entered R104, considered as R104.0
                     dv.Start = int.Parse(address.Substring(1));
                 switch (address.Substring(0, 1))
                 {
@@ -215,11 +215,11 @@ namespace PanasonicPLCriver
             }
             return dv;
         }
-        #region 实现了四个命令 其余没有做
+        #region Implements four commands, rest not implemented
         /// <summary>
-        /// 按字单位读取触点状态 从0-999
-        /// 如果是读取R100.4 和R101.5就是CreateRCCCmd(100, 2,Panasonic.Rarea,out respBeginStr)
-        /// 然后从读来的16位数中获取需要的位
+        /// PressWord singleBitReadContactStatus From0-999
+        /// If reading R100.4 and R101.5, create RCCCmd(100, 2, Panasonic.Rarea, out respBeginStr)
+        /// ThenFromRead from16Get required bits from bit count
         /// </summary>
         /// <returns></returns>
         private string CreateRCCCmd(int start, ushort size, int areaType, out string respBeginStr)
@@ -246,13 +246,13 @@ namespace PanasonicPLCriver
             return readCmd;
         }
         /// <summary>
-        /// 创建写入单触点状态命令
+        /// Create write single contact state command
         /// </summary>
-        /// <param name="start">开始地址</param>
-        /// <param name="bit">位索引</param>
-        /// <param name="areaType">触点类型：X，Y，R，C</param>
-        /// <param name="value">写入的值</param>
-        /// <param name="respBeginStr">响应的开始帧</param>
+        /// <param name="start">StartAddress</param>
+        /// <param name="bit">Bit index</param>
+        /// <param name="areaType">ContactType:X,Y,R,C</param>
+        /// <param name="value">Value to write</param>
+        /// <param name="respBeginStr">Response start frame</param>
         private string CreateWCSCmd(int start, int bit, int areaType, bool value, out string respBeginStr)
         {
             string area = string.Empty;
@@ -280,11 +280,11 @@ namespace PanasonicPLCriver
             return readCmd;
         }
         /// <summary>
-        /// 读取多个寄存器 只支持DT寄存器
+        /// Read multiple registers, only supports DT register
         /// </summary>
-        /// <param name="start">开始地址</param>
-        /// <param name="size">寄存器个数</param>
-        /// <param name="respBeginStr">响应的开始帧</param>
+        /// <param name="start">StartAddress</param>
+        /// <param name="size">Registercount</param>
+        /// <param name="respBeginStr">Response start frame</param>
         /// <returns></returns>
         private string CreateRDCmd(int start, ushort size, out string respBeginStr)
         {
@@ -294,12 +294,12 @@ namespace PanasonicPLCriver
             return readCmd;
         }
         /// <summary>
-        /// 写入连续一块区域寄存器
+        /// Write continuous block of register area
         /// </summary>
-        /// <param name="start">开始地址</param>
-        /// <param name="size">寄存器个数(最小是1)</param>
-        /// <param name="values">写入的值</param>
-        /// <param name="respBeginStr">响应的开始帧</param>
+        /// <param name="start">StartAddress</param>
+        /// <param name="size">Registercount(Minimum is1)</param>
+        /// <param name="values">Value to write</param>
+        /// <param name="respBeginStr">Response start frame</param>
         /// <returns></returns>
         public string CreateWDCmd(int start, short[] values, out string respBeginStr)
         {
@@ -317,12 +317,12 @@ namespace PanasonicPLCriver
         }
         #endregion
         /// <summary>
-        /// 读取多个字 松下只能读取16位数读取，不支持32位，浮点和字符串
-        /// 如果是读取数据寄存器的值的话，读取的是4字符16位数
-        /// 读来的数据比如是3124H   那么真实值应该是2431H   最大值为FFFFH
+        /// Read multiple words Panasonic can only read16Bit read, not supported32bit, float and string
+        /// If reading data register value, read 4 chars (16 bits)
+        /// Read data such as3124H   Then real value should be2431H   Maximum value isFFFFH
         /// </summary>
-        /// <param name="startAddress">开始的地址</param>
-        /// <param name="size">个数</param>
+        /// <param name="startAddress">Start address</param>
+        /// <param name="size">count</param>
         /// <returns></returns>
         public byte[] ReadBytes(DeviceAddress startAddress, ushort size)
         {
@@ -330,11 +330,11 @@ namespace PanasonicPLCriver
             string cmd;
             try
             {
-                if (!isBool(startAddress.Area))//读寄存器的情况 
+                if (!isBool(startAddress.Area))//Register read case 
                 {
                     cmd = CreateRDCmd(startAddress.Start, size, out respBeginStr);
                 }
-                else //读触点的情况
+                else //Contact read case
                 {
                     cmd = CreateRCCCmd(startAddress.Start, size, startAddress.Area, out respBeginStr);
                 }
@@ -352,8 +352,8 @@ namespace PanasonicPLCriver
         {
             byte[] writeData = Encoding.Default.GetBytes(cmd);
             string recv = string.Empty;
-            lock (syncLock)//这里加锁 防止一个刚写完还没全读来  另一就去写 
-                           //但这就会造成锁死的情况  比如循环读的时候  触发去写 这时候必须要等读完才能去写
+            lock (syncLock)//Add lock here to prevent reading before write is complete, the other one goes to write 
+                           //But this causes deadlock. For example when reading in a loop, trigger write, must wait for read to complete before writing
             {
                 _serialPort.Write(writeData, 0, writeData.Length);
                 try
@@ -363,29 +363,29 @@ namespace PanasonicPLCriver
                 catch (Exception)
                 {
                     if (OnError != null)
-                        OnError(this, new IOErrorEventArgs("读取超时"));
+                        OnError(this, new IOErrorEventArgs("ReadTimeout"));
                     return null;
                 }
             }
-            if (recv.Substring(3, 1) == "!")//返回为错误代码
+            if (recv.Substring(3, 1) == "!")//Return value isErrorCode
             {
                 string err = recv.Substring(4, 2);
                 if (OnError != null)
                     OnError(this, new IOErrorEventArgs(daveStrerror(err)));
                 return null;
             }
-            string needXorStr = recv.Substring(0, recv.Length - 2);//需要进行xor校验的字符串
-            string recvCheck = recv.Substring(recv.Length - 2, 2);//接收的xor字符串
+            string needXorStr = recv.Substring(0, recv.Length - 2);//Needs toxorChecksumString
+            string recvCheck = recv.Substring(recv.Length - 2, 2);//Received XOR string
             string checkStr = Utility.XorCheck(needXorStr);
             if (checkStr != recvCheck)
             {
                 if (OnError != null)
-                    OnError(this, new IOErrorEventArgs("校验失败"));
+                    OnError(this, new IOErrorEventArgs("Checksum failed"));
                 return null;
             }
             else
             {
-                if (recv.Substring(4, 1) == "W")//如果是写入命令
+                if (recv.Substring(4, 1) == "W")//If it isWriteCommand
                 {
                     return new byte[0];
                 }
@@ -397,32 +397,32 @@ namespace PanasonicPLCriver
         {
             switch (code)
             {
-                case "20": return "未定义";
-                case "21": return "远程单元无法被正确识别，或者发生了数据错误.";
-                case "22": return "用于远程单元的接收缓冲区已满.";
-                case "23": return "远程单元编号(01 至16)设置与本地单元重复.";
-                case "24": return "试图发送不符合传输格式的数据,或者某一帧数据溢出或发生了数据错误.";
-                case "25": return "传输系统硬件停止操作.";
-                case "26": return "远程单元的编号设置超出01 至63 的范围.";
-                case "27": return "接收方数据帧溢出. 试图在不同的模块之间发送不同帧长度的数据.";
-                case "28": return "远程单元不存在. (超时)";
-                case "29": return "试图发送或接收处于关闭状态的缓冲区.";
-                case "30": return "持续处于传输禁止状态.";
-                case "40": return "在指令数据中发生传输错误.";
-                case "41": return "所发送的指令信息不符合传输格式.";
-                case "42": return "发送了一个未被支持的指令向未被支持的目标站发送了指令";
-                case "43": return "在处于传输请求信息挂起时,发送了其他指令.";
-                case "50": return "设置了实际不存在的链接编号..";
-                case "51": return "当向其他单元发出指令时,本地单元的传输缓冲区已满..";
-                case "52": return "无法向其他单元传输";
-                case "53": return "在接收到指令时,正在处理其他指令.";
-                case "60": return "在指令中包含有无法使用的代码,或者代码没有附带区域指定参数(X,Y,D,等以外.).";
-                case "61": return "触点编号,区域编号,数据代码格式(BCD,hex,等)上溢出, 下溢出以及区域指定错误.";
-                case "62": return "过多记录数据在未记录状态下的操作";
-                case "63": return "当一条指令发出时，运行模式不能够对指令进行处理";
-                case "65": return "在存储保护状态下执行写操作到程序区域或系统寄存器。";
-                case "66": return "地址（程序地址、绝对地址等）数据编码形式（BCD、hex 等）、上溢、下溢或指定范围错误";
-                case "67": return "要读的数据不存在。（读取没有写入注释寄存区的数据。）";
+                case "20": return "Undefined";
+                case "21": return "Remote unit cannot be identified correctly, or data error occurred.";
+                case "22": return "Receive buffer for remote unit is full.";
+                case "23": return "Remote unit number(01 To16)SettingsAndLocal unit duplicate.";
+                case "24": return "Attempted to send data not conforming to transfer format, or a frame data overflow or data error.";
+                case "25": return "Hardware stop operation.";
+                case "26": return "Remote unit number settings exceeded range 01 to 63.";
+                case "27": return "Receiver data frame overflow. Tried to send different frame lengths between different modules.";
+                case "28": return "Remote unit does not exist. (Timeout)";
+                case "29": return "Attempted to send or receive while in closed buffer area.";
+                case "30": return "Continuously in transmission forbidden status.";
+                case "40": return "In command data in Transmission errorError.";
+                case "41": return "Sent command information does not conform to transfer format.";
+                case "42": return "Sent an unsupported command to an unsupported destination station";
+                case "43": return "While transfer request is pending,Sent other commands.";
+                case "50": return "Set a link number that does not actually exist.";
+                case "51": return "When issuing commands to other units,Transmission buffer for local unit is full..";
+                case "52": return "Cannot transmit to other units";
+                case "53": return "When command is received, currently processing another command.";
+                case "60": return "Command contains unusable code, or code does not have area specification parameter (X, Y, D, etc.).";
+                case "61": return "Contact number, area number, data code format (BCD, hex, etc.) overflow, underflow and area specification error.";
+                case "62": return "Too many records in unrecorded status";
+                case "63": return "When a command is issued, cannot process in run mode";
+                case "65": return "Execute write operation to program area or system registers while in storage protection status.";
+                case "66": return "Address (program address, absolute address, etc.) data encoding format (BCD, hex, etc.), overflow, underflow or specified range error";
+                case "67": return "Data to read does not exist. (Read not found, write to comment register data.)";
                 default: return "no message defined!";
             }
         }
@@ -447,7 +447,7 @@ namespace PanasonicPLCriver
             throw new NotImplementedException();
         }
         /// <summary>
-        /// 读取一个32位数  返回如果是6300  则认为是0063H 高低位要反 而且是16进账
+        /// Read one 32-bit value. If value is 6300, treat as 0063H. High/low bits need to be reversed (16-bit record)
         /// </summary>
         /// <param name="address"></param>
         public ItemData<int> ReadInt32(DeviceAddress address)
@@ -540,37 +540,37 @@ namespace PanasonicPLCriver
             throw new NotImplementedException();
         }
 
-        #region 类中类中工具方法 
+        #region Inner class utility methods 
         /// <summary>
-        /// 将byte类型转换成两位16进制字符串
+        /// Convert byte type to 2-digit hex string
         /// </summary>
         private static string IntTo2Hex(int num)
         {
             return num.ToString("X2").PadLeft(2, '0');//15 -> 0F
         }
         /// <summary>
-        /// 将byte类型转换成4位16进制字符串
+        /// Convert byte type to 4-digit hex string
         /// </summary>
         private static string IntTo4Hex(int num)
         {
             return num.ToString("X2").PadLeft(4, '0');//15 -> 000F
         }
         /// <summary>
-        /// 将Int类型转换成3位BCD字符串
+        /// Convert int type to 3-digit BCD string
         /// </summary>
         private string IntTo3Bcd(int num)
         {
             return num.ToString().PadLeft(3, '0');  //9->009
         }
         /// <summary>
-        /// 将Int类型转换成4位BCD字符串
+        /// Convert int type to 4-digit BCD string
         /// </summary>
         private string IntTo4Bcd(int num)
         {
             return num.ToString().PadLeft(4, '0');  //9->0009
         }
         /// <summary>
-        /// 将Int类型转换成5位BCD字符串
+        /// Convert int type to 5-digit BCD string
         /// </summary>
         private string IntTo5Bcd(int num)
         {
@@ -581,58 +581,58 @@ namespace PanasonicPLCriver
 
     public struct Panasonic
     {
-        //用的是松下的协议 支持串口和以太网。
+        //Using Panasonic protocol Supports serial and Ethernet.
         /// <summary>
-        ///1. 读取单触点状态 
+        ///1. Read single contact status 
         /// </summary>
         public const string RCSCmd = "RCS";
         /// <summary>
-        /// 2. 写入单触点状态
+        /// 2. Write single contact state
         /// </summary>
         public const string WCSCmd = "WCS";
         /// <summary>
-        ///3. 读取多触点状态
+        ///3. Read multiple contact status
         /// </summary>
         public const string RCPCmd = "RCP";
         /// <summary>
-        /// 4. 写入多触点状态
+        /// 4. Write multiple contact states
         /// </summary>
         public const string WCPCmd = "WCP";
         /// <summary>
-        /// 5. 按字单位读取触点状态
+        /// 5. PressWord singleBitReadContactStatus
         /// </summary>
         public const string RCCCmd = "RCC";
         /// <summary>
-        /// 6. 按字单位写入触点状态
+        /// 6. PressWord singleBitWriteContactStatus
         /// </summary>
         public const string WCCCmd = "WCC";
         /// <summary>
-        /// 7.读取数据寄存器值 不支持索引
+        /// 7.Read dataRegisterValue Index not supported
         /// </summary>
         public const string RDCmd = "RD";
         /// <summary>
-        /// 8. 写入数据寄存器值
+        /// 8. Write data register value
         /// </summary>
         public const string WDCmd = "WD";
 
-        public const byte Xarea = 0;//外部输入
-        public const byte Yarea = 1;//外部输出
-        public const byte Rarea = 2;//内部继电器
-        public const byte Tarea = 3;//定时器
-        public const byte Carea = 4;//计数器 不支持
-        public const byte Larea = 5;//链接继电器 不支持
+        public const byte Xarea = 0;//External input
+        public const byte Yarea = 1;//External output
+        public const byte Rarea = 2;//Internal relay
+        public const byte Tarea = 3;//Timer
+        public const byte Carea = 4;//Counter, not supported
+        public const byte Larea = 5;//Link relay Not supported
 
-        public const byte DTarea = 6;//数据寄存器 DT
-        public const byte LDarea = 7;//链接寄存器 LD 不支持
-        public const byte FLarea = 8;//文件寄存器 FL 不支持
-        public const byte SVarea = 9;//目标值 SV 
-        public const byte EVarea = 10;//经过值 EV
-        public const byte IXarea = 11;//索引寄存器 IX
-        public const byte IYarea = 12;//索引寄存器 IY
-        public const byte WXarea = 13;//字单位外部输入 WX
-        public const byte WYarea = 14;//字单位外部输出 WY
-        public const byte WRarea = 15;//字单位内部继电器 WR
-        public const byte WLarea = 16;//字单位链接继电器 WL 不支持
+        public const byte DTarea = 6;//DataRegister DT
+        public const byte LDarea = 7;//Link register LD, not supported
+        public const byte FLarea = 8;//FileRegister FL Not supported
+        public const byte SVarea = 9;//Target value SV 
+        public const byte EVarea = 10;//Processed value EV
+        public const byte IXarea = 11;//IndexRegister IX
+        public const byte IYarea = 12;//IndexRegister IY
+        public const byte WXarea = 13;//Word singleBitExternal input WX
+        public const byte WYarea = 14;//Word singleBitExternal output WY
+        public const byte WRarea = 15;//Word singleBitInternal relay WR
+        public const byte WLarea = 16;//Word singleBitLink relay WL Not supported
 
     }
 }

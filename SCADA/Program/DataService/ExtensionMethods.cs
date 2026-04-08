@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Net;
 using System.Text;
@@ -197,14 +197,14 @@ namespace DataService
                 int bitCount = cacheReader.ByteCount;
                 if (count > 1)
                 {
-                    int cacheLength = 0;//缓冲区的大小
+                    int cacheLength = 0;//Buffer size
                     int cacheIndexStart = 0;
                     int startIndex = 0;
                     DeviceAddress segmentEnd, tagAddress;
                     DeviceAddress segmentStart = start;
                     for (int j = 1, i = 1; i < count; i++, j++)
                     {
-                        tagAddress = addrsArr[i];//当前变量地址 
+                        tagAddress = addrsArr[i];//Current variable address 
                         int offset1 = cacheReader.GetOffset(tagAddress, segmentStart);
                         if (offset1 > (PDU / cacheReader.ByteCount))
                         {
@@ -215,9 +215,9 @@ namespace DataService
                             addrsArr[i] = tagAddress;
                             rangeList.Add(new PDUArea(segmentStart, len, startIndex, j));
                             startIndex += j; j = 0;
-                            cacheLength += len;//更新缓存长度
+                            cacheLength += len;//Update cache length
                             cacheIndexStart = cacheLength;
-                            segmentStart = tagAddress;//更新数据片段的起始地址
+                            segmentStart = tagAddress;//Update data segment start address
                         }
                         else
                         {
@@ -243,12 +243,12 @@ namespace DataService
                     cacheReader.Size = cacheLength;
                 }
                 else
-                    cacheReader.Size = start.DataSize <= bitCount ? 1 : start.DataSize / bitCount;//改变Cache的Size属性值将创建Cache的内存区域
+                    cacheReader.Size = start.DataSize <= bitCount ? 1 : start.DataSize / bitCount;//Changing Cache Size property will create Cache memory area
             }
             return rangeList;
         }
 
-        //调用前应对地址数组排序(是否加锁？)
+        //Sort address array before calling (add lock?)
         public static ItemData<Storage>[] PLCReadMultiple(this IPLCDriver plc, ICache cache, DeviceAddress[] addrsArr)
         {
             if (addrsArr == null || cache == null || addrsArr.Length == 0) return null;
@@ -301,7 +301,7 @@ namespace DataService
         {
             if (cache == null || addrArr == null || buffer == null || addrArr.Length != buffer.Length) return -1;
             if (addrArr.Length == 1) return plc.WriteValue(addrArr[0], buffer[0]);
-            lock (plc)//不锁定会有并发冲突问题；锁定也不能保障绝对安全，如有人现场操作会导致数据刷新
+            lock (plc)//Not locking causes concurrency conflicts; locking cannot guarantee absolute safety, on-site operations may cause data refresh
             {
                 List<PDUArea> areas = cache.AssignFromPDU(plc.PDU, addrArr);
                 int offset = 0;
@@ -834,7 +834,7 @@ namespace DataService
 
         public static string ConvertToString(byte[] bytes, int start = 0, int len = 0)
         {
-            //西门子300、400
+            //Siemens 300, 400
             if (bytes == null || bytes.Length == 0)
                 return string.Empty;
             var klen = bytes[start + 1];
@@ -849,11 +849,11 @@ namespace DataService
         }
 
         /// <summary>
-        /// 掐头去尾得到数据字符串 
+        /// Trim head and tail to get data string 
         /// </summary>
-        /// <param name="allStr">全部字符串</param>
-        /// <param name="startStr">头字符串</param>
-        /// <param name="endStr">尾字符串</param>
+        /// <param name="allStr">All strings</param>
+        /// <param name="startStr">Header string</param>
+        /// <param name="endStr">Tail string</param>
         /// <returns></returns>
         public static string Pinchstring(string allStr, string startStr, string endStr)
         {
@@ -872,19 +872,19 @@ namespace DataService
         }
 
         /// <summary>
-        /// 异或校验
+        /// XOR checksum
         /// </summary>
-        /// <param name="xorStr">传进来进行校验的字符串</param>
-        /// <returns>校验码</returns>
+        /// <param name="xorStr">String passed in for verification</param>
+        /// <returns>Checksum</returns>
         public static string XorCheck(string xorStr)
         {
 
             try
             {
-                //小写转换成大写，因为XOR校验区分大小写
+                //Convert lowercase to uppercase, because XOR checksum is case-sensitive
                 /*****************************************************
-                * XOR校验（异或校验）
-                * VerifyByte是得到的校验码
+                * XOR checksum verification
+                * VerifyByte is the obtained checksum
                 ***************************************************/
                 xorStr = xorStr.ToUpper();
                 byte[] bt = Encoding.Default.GetBytes(xorStr);
@@ -895,7 +895,7 @@ namespace DataService
                 }
 
                 /**********************************
-                 * 校验码如果小于0X10则十位补零
+                 * If checksum is less than 0x10, pad tens digit with zero
                  * **********************************/
                 string xor = "";
                 if (VerifyByte < 16)

@@ -1,4 +1,4 @@
-﻿namespace TagConfig
+namespace TagConfig
 {
     partial class TagParam
     {
@@ -191,7 +191,7 @@
             this.chkActive.Name = "chkActive";
             this.chkActive.Size = new System.Drawing.Size(50, 17);
             this.chkActive.TabIndex = 23;
-            this.chkActive.Text = "启用";
+            this.chkActive.Text = "Enable";
             this.chkActive.UseVisualStyleBackColor = true;
             // 
             // comboBox1
@@ -211,7 +211,7 @@
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(43, 13);
             this.label6.TabIndex = 21;
-            this.label6.Text = "类型：";
+            this.label6.Text = "Type:";
             // 
             // txtDesp
             // 
@@ -229,7 +229,7 @@
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(43, 13);
             this.label5.TabIndex = 19;
-            this.label5.Text = "描述：";
+            this.label5.Text = "Description:";
             // 
             // label3
             // 
@@ -238,7 +238,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(43, 13);
             this.label3.TabIndex = 17;
-            this.label3.Text = "地址：";
+            this.label3.Text = "Address:";
             // 
             // label2
             // 
@@ -247,7 +247,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(43, 13);
             this.label2.TabIndex = 15;
-            this.label2.Text = "长度：";
+            this.label2.Text = "Length:";
             // 
             // txtName
             // 
@@ -264,7 +264,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(55, 13);
             this.label1.TabIndex = 13;
-            this.label1.Text = "变量名：";
+            this.label1.Text = "Variable name:";
             // 
             // label4
             // 
@@ -273,7 +273,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(55, 13);
             this.label4.TabIndex = 25;
-            this.label4.Text = "默认值：";
+            this.label4.Text = "Default value:";
             // 
             // txtValue
             // 
@@ -300,7 +300,7 @@
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(55, 13);
             this.label7.TabIndex = 27;
-            this.label7.Text = "最大值：";
+            this.label7.Text = "Maximum value:";
             // 
             // label8
             // 
@@ -309,7 +309,7 @@
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(55, 13);
             this.label8.TabIndex = 29;
-            this.label8.Text = "最小值：";
+            this.label8.Text = "Minimum value:";
             // 
             // txtAddress
             // 
@@ -398,7 +398,7 @@
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(67, 13);
             this.label9.TabIndex = 36;
-            this.label9.Text = "归档周期：";
+            this.label9.Text = "Archive cycle:";
             // 
             // chkarchive
             // 
@@ -407,7 +407,7 @@
             this.chkarchive.Name = "chkarchive";
             this.chkarchive.Size = new System.Drawing.Size(50, 17);
             this.chkarchive.TabIndex = 37;
-            this.chkarchive.Text = "归档";
+            this.chkarchive.Text = "Archive";
             this.chkarchive.UseVisualStyleBackColor = true;
             // 
             // TagParam
@@ -441,7 +441,7 @@
             this.MinimizeBox = false;
             this.Name = "TagParam";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "变量设置";
+            this.Text = "Variable settings";
             this.Load += new System.EventHandler(this.Form2_Load);
             ((System.ComponentModel.ISupportInitialize)(this.bindingNavigator1)).EndInit();
             this.bindingNavigator1.ResumeLayout(false);

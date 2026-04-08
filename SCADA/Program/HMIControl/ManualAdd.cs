@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -15,7 +15,7 @@ using System.ComponentModel;
 namespace HMIControl
 {
 	/// <summary>
-	/// ManualAdd.xaml 的交互逻辑
+	/// ManualAdd.xaml interaction logic
 	/// </summary>
     public  class ManualAdd : HMIControlBase
 	{
@@ -35,7 +35,7 @@ namespace HMIControl
             base.OnApplyTemplate();
         }
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public bool IsInWork
         {

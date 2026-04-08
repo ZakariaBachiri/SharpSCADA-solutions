@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Windows;
 
@@ -28,7 +28,7 @@ namespace HMIControl
             children = new ITagLink[] { alarm, fan, gate };
         }
 
-        #region HMI属性
+        #region HMI Properties
 
         [Category("HMI")]
         public bool IsNeedAdd
@@ -78,14 +78,14 @@ namespace HMIControl
 
         public override string[] GetActions()
         {
-            return new string[] { "状态", TagActions.VISIBLE, TagActions.CAPTION, TagActions.DEVICENAME, TagActions.RUN, TagActions.RAWNAME, TagActions.WARN };
+            return new string[] { "Status", TagActions.VISIBLE, TagActions.CAPTION, TagActions.DEVICENAME, TagActions.RUN, TagActions.RAWNAME, TagActions.WARN };
         }
 
         public override Action SetTagReader(string key, Delegate tagChanged)
         {
             switch (key)
             {
-                case "状态":
+                case "Status":
                     var _funcStatus = tagChanged as Func<Int32>;
                     if (_funcStatus != null)
                     {

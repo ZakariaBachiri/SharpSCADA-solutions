@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows;
@@ -10,7 +10,7 @@ namespace HMIControl
 {
     public class LinkLine : FrameworkElement, ITagReader
     {
-        #region 用于定义连线形状的依赖属性
+        #region Dependency properties for connection line shape
         public static readonly DependencyProperty LineBrushProperty =
             DependencyProperty.Register("LineBrush", typeof(SolidColorBrush), typeof(LinkLine),
             new FrameworkPropertyMetadata(Brushes.DarkGray, FrameworkPropertyMetadataOptions.AffectsRender));
@@ -73,7 +73,7 @@ namespace HMIControl
         }
         #endregion
 
-        #region 用于定义被连接空间的依赖属性
+        #region Dependency properties for connected space
         public static readonly DependencyProperty OriginInfoProperty =
             DependencyProperty.Register("OriginInfo", typeof(ConnectInfo), typeof(LinkLine),
             new FrameworkPropertyMetadata(ConnectInfo.Empty, FrameworkPropertyMetadataOptions.AffectsRender));
@@ -135,7 +135,7 @@ namespace HMIControl
             }
         }
 
-        #region ITagReader接口实现
+        #region ITagReader interface implementation
         public Action SetTagReader(string key, Delegate tagChanged)
         {
             switch (key)

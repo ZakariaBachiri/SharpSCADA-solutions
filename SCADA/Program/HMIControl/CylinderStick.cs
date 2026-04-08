@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Windows;
 
@@ -17,7 +17,7 @@ namespace HMIControl
            typeof(CylinderStick),
            new PropertyMetadata(new PropertyChangedCallback(ValueChangedCallback)));
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public bool IsInWork
         {

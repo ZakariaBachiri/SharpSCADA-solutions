@@ -1,4 +1,4 @@
-﻿namespace TagConfig
+namespace TagConfig
 {
     partial class Form1
     {
@@ -37,10 +37,10 @@
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.treeView1 = new System.Windows.Forms.TreeView();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.增加ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.删除ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.修改ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.参数设置ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.AddNewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.DeleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.ModifyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.ParameterSettingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.imageList1 = new System.Windows.Forms.ImageList(this.components);
             this.panel1 = new System.Windows.Forms.Panel();
             this.button1 = new System.Windows.Forms.Button();
@@ -66,9 +66,9 @@
             this.tspcopy = new System.Windows.Forms.ToolStripMenuItem();
             this.tspcut = new System.Windows.Forms.ToolStripMenuItem();
             this.tsppaste = new System.Windows.Forms.ToolStripMenuItem();
-            this.批量删除ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.事件归档ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.粘贴CSVToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.BatchDeleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.Event archiveToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.PasteCSVToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.bindingSource1 = new System.Windows.Forms.BindingSource(this.components);
             this.toolStrip2 = new System.Windows.Forms.ToolStrip();
             this.tspImp = new System.Windows.Forms.ToolStripButton();
@@ -169,37 +169,37 @@
             // contextMenuStrip1
             // 
             this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.增加ToolStripMenuItem,
-            this.删除ToolStripMenuItem,
-            this.修改ToolStripMenuItem,
-            this.参数设置ToolStripMenuItem});
+            this.AddNewToolStripMenuItem,
+            this.DeleteToolStripMenuItem,
+            this.ModifyToolStripMenuItem,
+            this.ParameterSettingsToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
             this.contextMenuStrip1.Size = new System.Drawing.Size(153, 114);
             this.contextMenuStrip1.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.contextMenuStrip1_ItemClicked);
             // 
-            // 增加ToolStripMenuItem
+            // AddNewToolStripMenuItem
             // 
-            this.增加ToolStripMenuItem.Name = "增加ToolStripMenuItem";
-            this.增加ToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
-            this.增加ToolStripMenuItem.Text = "增加";
+            this.AddNewToolStripMenuItem.Name = "AddNewToolStripMenuItem";
+            this.AddNewToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.AddNewToolStripMenuItem.Text = "Add new";
             // 
-            // 删除ToolStripMenuItem
+            // DeleteToolStripMenuItem
             // 
-            this.删除ToolStripMenuItem.Name = "删除ToolStripMenuItem";
-            this.删除ToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
-            this.删除ToolStripMenuItem.Text = "删除";
+            this.DeleteToolStripMenuItem.Name = "DeleteToolStripMenuItem";
+            this.DeleteToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.DeleteToolStripMenuItem.Text = "Delete";
             // 
-            // 修改ToolStripMenuItem
+            // ModifyToolStripMenuItem
             // 
-            this.修改ToolStripMenuItem.Name = "修改ToolStripMenuItem";
-            this.修改ToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
-            this.修改ToolStripMenuItem.Text = "重命名";
+            this.ModifyToolStripMenuItem.Name = "ModifyToolStripMenuItem";
+            this.ModifyToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.ModifyToolStripMenuItem.Text = "Rename";
             // 
-            // 参数设置ToolStripMenuItem
+            // ParameterSettingsToolStripMenuItem
             // 
-            this.参数设置ToolStripMenuItem.Name = "参数设置ToolStripMenuItem";
-            this.参数设置ToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
-            this.参数设置ToolStripMenuItem.Text = "参数设置";
+            this.ParameterSettingsToolStripMenuItem.Name = "ParameterSettingsToolStripMenuItem";
+            this.ParameterSettingsToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.ParameterSettingsToolStripMenuItem.Text = "ParameterSettings";
             // 
             // imageList1
             // 
@@ -228,7 +228,7 @@
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(59, 21);
             this.button1.TabIndex = 2;
-            this.button1.Text = "搜索";
+            this.button1.Text = "Search";
             this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
@@ -247,7 +247,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(41, 12);
             this.label1.TabIndex = 0;
-            this.label1.Text = "搜索：";
+            this.label1.Text = "Search:";
             // 
             // dataGridView1
             // 
@@ -283,27 +283,27 @@
             // 
             this.Column1.DataPropertyName = "Name";
             this.Column1.Frozen = true;
-            this.Column1.HeaderText = "标签名";
+            this.Column1.HeaderText = "Tag name";
             this.Column1.Name = "Column1";
             this.Column1.Width = 150;
             // 
             // Column2
             // 
             this.Column2.DataPropertyName = "Address";
-            this.Column2.HeaderText = "地址";
+            this.Column2.HeaderText = "Address";
             this.Column2.Name = "Column2";
             this.Column2.Width = 180;
             // 
             // Column3
             // 
             this.Column3.DataPropertyName = "DataType";
-            this.Column3.HeaderText = "数据类型";
+            this.Column3.HeaderText = "Data type";
             this.Column3.Name = "Column3";
             // 
             // Column5
             // 
             this.Column5.DataPropertyName = "Size";
-            this.Column5.HeaderText = "数据长度";
+            this.Column5.HeaderText = "DataLength";
             this.Column5.Name = "Column5";
             // 
             // Column8
@@ -314,7 +314,7 @@
             dataGridViewCellStyle1.NullValue = false;
             this.Column8.DefaultCellStyle = dataGridViewCellStyle1;
             this.Column8.FalseValue = "False";
-            this.Column8.HeaderText = "是否激活";
+            this.Column8.HeaderText = "Whether active";
             this.Column8.Name = "Column8";
             this.Column8.TrueValue = "True";
             this.Column8.Width = 70;
@@ -327,7 +327,7 @@
             dataGridViewCellStyle2.NullValue = false;
             this.Column9.DefaultCellStyle = dataGridViewCellStyle2;
             this.Column9.FalseValue = "False";
-            this.Column9.HeaderText = "是否报警";
+            this.Column9.HeaderText = "WhetherAlarm";
             this.Column9.Name = "Column9";
             this.Column9.ReadOnly = true;
             this.Column9.TrueValue = "True";
@@ -341,7 +341,7 @@
             dataGridViewCellStyle3.NullValue = false;
             this.Column11.DefaultCellStyle = dataGridViewCellStyle3;
             this.Column11.FalseValue = "False";
-            this.Column11.HeaderText = "是否量程";
+            this.Column11.HeaderText = "WhetherRange";
             this.Column11.Name = "Column11";
             this.Column11.ReadOnly = true;
             this.Column11.TrueValue = "True";
@@ -355,7 +355,7 @@
             dataGridViewCellStyle4.NullValue = false;
             this.Column12.DefaultCellStyle = dataGridViewCellStyle4;
             this.Column12.FalseValue = "False";
-            this.Column12.HeaderText = "是否归档";
+            this.Column12.HeaderText = "WhetherArchive";
             this.Column12.Name = "Column12";
             this.Column12.TrueValue = "True";
             this.Column12.Width = 70;
@@ -363,25 +363,25 @@
             // Column10
             // 
             this.Column10.DataPropertyName = "DefaultValue";
-            this.Column10.HeaderText = "默认值";
+            this.Column10.HeaderText = "Default value";
             this.Column10.Name = "Column10";
             // 
             // Column6
             // 
             this.Column6.DataPropertyName = "Maximum";
-            this.Column6.HeaderText = "最大值";
+            this.Column6.HeaderText = "Maximum value";
             this.Column6.Name = "Column6";
             // 
             // Column7
             // 
             this.Column7.DataPropertyName = "Minimum";
-            this.Column7.HeaderText = "最小值";
+            this.Column7.HeaderText = "Minimum value";
             this.Column7.Name = "Column7";
             // 
             // Column4
             // 
             this.Column4.DataPropertyName = "Description";
-            this.Column4.HeaderText = "描述";
+            this.Column4.HeaderText = "Description";
             this.Column4.Name = "Column4";
             this.Column4.Width = 200;
             // 
@@ -394,9 +394,9 @@
             this.tspcopy,
             this.tspcut,
             this.tsppaste,
-            this.批量删除ToolStripMenuItem,
-            this.事件归档ToolStripMenuItem,
-            this.粘贴CSVToolStripMenuItem});
+            this.BatchDeleteToolStripMenuItem,
+            this.Event archiveToolStripMenuItem,
+            this.PasteCSVToolStripMenuItem});
             this.contextMenuStrip2.Name = "contextMenuStrip2";
             this.contextMenuStrip2.Size = new System.Drawing.Size(195, 202);
             this.contextMenuStrip2.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip2_Opening);
@@ -407,65 +407,65 @@
             this.varCms.Name = "varCms";
             this.varCms.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.E)));
             this.varCms.Size = new System.Drawing.Size(194, 22);
-            this.varCms.Text = "变量编辑";
+            this.varCms.Text = "Variable editing";
             // 
             // AlarmCms
             // 
             this.AlarmCms.Name = "AlarmCms";
             this.AlarmCms.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.A)));
             this.AlarmCms.Size = new System.Drawing.Size(194, 22);
-            this.AlarmCms.Text = "报警";
+            this.AlarmCms.Text = "Alarm";
             // 
             // SclCms
             // 
             this.SclCms.Name = "SclCms";
             this.SclCms.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.S)));
             this.SclCms.Size = new System.Drawing.Size(194, 22);
-            this.SclCms.Text = "量程";
+            this.SclCms.Text = "Range";
             // 
             // tspcopy
             // 
             this.tspcopy.Name = "tspcopy";
             this.tspcopy.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.C)));
             this.tspcopy.Size = new System.Drawing.Size(194, 22);
-            this.tspcopy.Text = "复制";
+            this.tspcopy.Text = "Copy";
             // 
             // tspcut
             // 
             this.tspcut.Name = "tspcut";
             this.tspcut.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.X)));
             this.tspcut.Size = new System.Drawing.Size(194, 22);
-            this.tspcut.Text = "剪切";
+            this.tspcut.Text = "Cut";
             // 
             // tsppaste
             // 
             this.tsppaste.Name = "tsppaste";
             this.tsppaste.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.V)));
             this.tsppaste.Size = new System.Drawing.Size(194, 22);
-            this.tsppaste.Text = "粘帖";
+            this.tsppaste.Text = "Paste";
             // 
-            // 批量删除ToolStripMenuItem
+            // BatchDeleteToolStripMenuItem
             // 
-            this.批量删除ToolStripMenuItem.Name = "批量删除ToolStripMenuItem";
-            this.批量删除ToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Delete;
-            this.批量删除ToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
-            this.批量删除ToolStripMenuItem.Text = "批量删除";
+            this.BatchDeleteToolStripMenuItem.Name = "BatchDeleteToolStripMenuItem";
+            this.BatchDeleteToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Delete;
+            this.BatchDeleteToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.BatchDeleteToolStripMenuItem.Text = "Batch delete";
             // 
-            // 事件归档ToolStripMenuItem
+            // Event archiveToolStripMenuItem
             // 
-            this.事件归档ToolStripMenuItem.CheckOnClick = true;
-            this.事件归档ToolStripMenuItem.Name = "事件归档ToolStripMenuItem";
-            this.事件归档ToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Down)));
-            this.事件归档ToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
-            this.事件归档ToolStripMenuItem.Text = "事件归档";
-            this.事件归档ToolStripMenuItem.CheckedChanged += new System.EventHandler(this.事件归档ToolStripMenuItem_CheckedChanged);
+            this.Event archiveToolStripMenuItem.CheckOnClick = true;
+            this.Event archiveToolStripMenuItem.Name = "Event archiveToolStripMenuItem";
+            this.Event archiveToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Down)));
+            this.Event archiveToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.Event archiveToolStripMenuItem.Text = "Event archive";
+            this.Event archiveToolStripMenuItem.CheckedChanged += new System.EventHandler(this.Event archiveToolStripMenuItem_CheckedChanged);
             // 
-            // 粘贴CSVToolStripMenuItem
+            // PasteCSVToolStripMenuItem
             // 
-            this.粘贴CSVToolStripMenuItem.Name = "粘贴CSVToolStripMenuItem";
-            this.粘贴CSVToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Y)));
-            this.粘贴CSVToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
-            this.粘贴CSVToolStripMenuItem.Text = "粘贴CSV";
+            this.PasteCSVToolStripMenuItem.Name = "PasteCSVToolStripMenuItem";
+            this.PasteCSVToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Y)));
+            this.PasteCSVToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.PasteCSVToolStripMenuItem.Text = "PasteCSV";
             // 
             // toolStrip2
             // 
@@ -488,7 +488,7 @@
             this.tspImp.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tspImp.Name = "tspImp";
             this.tspImp.Size = new System.Drawing.Size(76, 22);
-            this.tspImp.Text = "导入变量";
+            this.tspImp.Text = "ImportVariable";
             // 
             // toolStripButton2
             // 
@@ -496,7 +496,7 @@
             this.toolStripButton2.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButton2.Name = "toolStripButton2";
             this.toolStripButton2.Size = new System.Drawing.Size(76, 22);
-            this.toolStripButton2.Text = "导入报警";
+            this.toolStripButton2.Text = "ImportAlarm";
             // 
             // toolStripSeparator7
             // 
@@ -509,7 +509,7 @@
             this.tspExp.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tspExp.Name = "tspExp";
             this.tspExp.Size = new System.Drawing.Size(76, 22);
-            this.tspExp.Text = "导出变量";
+            this.tspExp.Text = "ExportVariable";
             // 
             // toolStripSeparator8
             // 
@@ -544,8 +544,8 @@
             this.toolStripButton10.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButton10.Name = "toolStripButton10";
             this.toolStripButton10.Size = new System.Drawing.Size(52, 22);
-            this.toolStripButton10.Text = "前缀";
-            this.toolStripButton10.ToolTipText = "查找标签";
+            this.toolStripButton10.Text = "Prefix";
+            this.toolStripButton10.ToolTipText = "Find tag";
             // 
             // txtFront
             // 
@@ -563,7 +563,7 @@
             this.toolStripButton11.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButton11.Name = "toolStripButton11";
             this.toolStripButton11.Size = new System.Drawing.Size(76, 22);
-            this.toolStripButton11.Text = "替换地址";
+            this.toolStripButton11.Text = "ReplaceAddress";
             // 
             // txtReplaceAddr1
             // 
@@ -586,7 +586,7 @@
             this.tspReplace.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tspReplace.Name = "tspReplace";
             this.tspReplace.Size = new System.Drawing.Size(76, 22);
-            this.tspReplace.Text = "替换名称";
+            this.tspReplace.Text = "Replace name";
             // 
             // txtReplace1
             // 
@@ -604,7 +604,7 @@
             this.toolStripButton5.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButton5.Name = "toolStripButton5";
             this.toolStripButton5.Size = new System.Drawing.Size(52, 22);
-            this.toolStripButton5.Text = "偏移";
+            this.toolStripButton5.Text = "Offset";
             // 
             // tspOffset
             // 
@@ -645,7 +645,7 @@
             this.tspAdd.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tspAdd.Name = "tspAdd";
             this.tspAdd.Size = new System.Drawing.Size(52, 22);
-            this.tspAdd.Text = "增加";
+            this.tspAdd.Text = "Add new";
             // 
             // tspDel
             // 
@@ -653,7 +653,7 @@
             this.tspDel.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tspDel.Name = "tspDel";
             this.tspDel.Size = new System.Drawing.Size(52, 22);
-            this.tspDel.Text = "删除";
+            this.tspDel.Text = "Delete";
             // 
             // tspClear
             // 
@@ -661,7 +661,7 @@
             this.tspClear.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tspClear.Name = "tspClear";
             this.tspClear.Size = new System.Drawing.Size(52, 22);
-            this.tspClear.Text = "清除";
+            this.tspClear.Text = "ClearDivide";
             // 
             // toolStripSeparator1
             // 
@@ -674,7 +674,7 @@
             this.tspSave.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tspSave.Name = "tspSave";
             this.tspSave.Size = new System.Drawing.Size(52, 22);
-            this.tspSave.Text = "保存";
+            this.tspSave.Text = "Save";
             // 
             // toolStripSeparator2
             // 
@@ -687,7 +687,7 @@
             this.tspRegister.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tspRegister.Name = "tspRegister";
             this.tspRegister.Size = new System.Drawing.Size(52, 22);
-            this.tspRegister.Text = "注册";
+            this.tspRegister.Text = "Register";
             // 
             // toolStripSeparator4
             // 
@@ -700,8 +700,8 @@
             this.tsbText.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbText.Name = "tsbText";
             this.tsbText.Size = new System.Drawing.Size(52, 22);
-            this.tsbText.Text = "查找";
-            this.tsbText.ToolTipText = "查找标签";
+            this.tsbText.Text = "Find";
+            this.tsbText.ToolTipText = "Find tag";
             // 
             // txtFind
             // 
@@ -719,8 +719,8 @@
             this.toolStripButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButton1.Name = "toolStripButton1";
             this.toolStripButton1.Size = new System.Drawing.Size(76, 22);
-            this.toolStripButton1.Text = "名称过滤";
-            this.toolStripButton1.ToolTipText = "查找标签";
+            this.toolStripButton1.Text = "Name filter";
+            this.toolStripButton1.ToolTipText = "Find tag";
             // 
             // txtFilter
             // 
@@ -738,8 +738,8 @@
             this.toolStripButton4.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButton4.Name = "toolStripButton4";
             this.toolStripButton4.Size = new System.Drawing.Size(76, 22);
-            this.toolStripButton4.Text = "描述过滤";
-            this.toolStripButton4.ToolTipText = "查找标签";
+            this.toolStripButton4.Text = "DescriptionFilter";
+            this.toolStripButton4.ToolTipText = "Find tag";
             // 
             // txtFilter1
             // 
@@ -757,7 +757,7 @@
             this.tspExit.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tspExit.Name = "tspExit";
             this.tspExit.Size = new System.Drawing.Size(52, 22);
-            this.tspExit.Text = "退出";
+            this.tspExit.Text = "Exit";
             // 
             // statusStrip1
             // 
@@ -774,7 +774,7 @@
             // 
             this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
             this.toolStripStatusLabel1.Size = new System.Drawing.Size(56, 17);
-            this.toolStripStatusLabel1.Text = "标签数：";
+            this.toolStripStatusLabel1.Text = "Tag count:";
             // 
             // tspCount
             // 
@@ -790,7 +790,7 @@
             this.Controls.Add(this.splitContainer1);
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "变量管理器";
+            this.Text = "Variable manager";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.Form1_FormClosed);
             this.Load += new System.EventHandler(this.Form1_Load);
             this.splitContainer1.Panel1.ResumeLayout(false);
@@ -827,9 +827,9 @@
         private System.Windows.Forms.StatusStrip statusStrip1;
         private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
         private System.Windows.Forms.ToolTip toolTip1;
-        private System.Windows.Forms.ToolStripMenuItem 增加ToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem 删除ToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem 修改ToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem AddNewToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem DeleteToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem ModifyToolStripMenuItem;
         private System.Windows.Forms.BindingSource bindingSource1;
         private System.Windows.Forms.OpenFileDialog openFileDialog1;
         private System.Windows.Forms.SaveFileDialog saveFileDialog1;
@@ -839,7 +839,7 @@
         private System.Windows.Forms.ToolStripMenuItem SclCms;
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel1;
         private System.Windows.Forms.ToolStripStatusLabel tspCount;
-        private System.Windows.Forms.ToolStripMenuItem 参数设置ToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem ParameterSettingsToolStripMenuItem;
         private System.Windows.Forms.ImageList imageList1;
         private System.Windows.Forms.ToolStrip toolStrip1;
         private System.Windows.Forms.ToolStripButton tspAdd;
@@ -856,10 +856,10 @@
         private System.Windows.Forms.ToolStripMenuItem tsppaste;
         private System.Windows.Forms.ToolStripMenuItem tspcut;
         private System.Windows.Forms.ToolStripButton tspRegister;
-        private System.Windows.Forms.ToolStripMenuItem 批量删除ToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem BatchDeleteToolStripMenuItem;
         private System.Windows.Forms.ToolStripButton toolStripButton1;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator5;
-        private System.Windows.Forms.ToolStripMenuItem 事件归档ToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem Event archiveToolStripMenuItem;
         private System.Windows.Forms.ToolStrip toolStrip3;
         private System.Windows.Forms.ToolStripButton toolStripButton10;
         private System.Windows.Forms.ToolStripTextBox txtFront;
@@ -897,7 +897,7 @@
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator9;
         private System.Windows.Forms.ToolStripButton toolStripButton5;
         private System.Windows.Forms.ToolStripTextBox tspOffset;
-        private System.Windows.Forms.ToolStripMenuItem 粘贴CSVToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem PasteCSVToolStripMenuItem;
     }
 }
 

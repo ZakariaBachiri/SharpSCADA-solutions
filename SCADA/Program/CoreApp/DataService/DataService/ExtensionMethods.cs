@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Text;
 using System.Net;
 using System.Collections.Generic;
@@ -193,14 +193,14 @@ namespace DataService
                 int bitCount = cacheReader.ByteCount;
                 if (count > 1)
                 {
-                    int cacheLength = 0;//缓冲区的大小
+                    int cacheLength = 0;//Buffer size
                     int cacheIndexStart = 0;
                     int startIndex = 0;
                     DeviceAddress segmentEnd, tagAddress;
                     DeviceAddress segmentStart = start;
                     for (int j = 1, i = 1; i < count; i++, j++)
                     {
-                        tagAddress = addrsArr[i];//当前变量地址 
+                        tagAddress = addrsArr[i];//Current variable address 
                         int offset1 = cacheReader.GetOffset(tagAddress, segmentStart);
                         if (offset1 > (PDU / cacheReader.ByteCount))
                         {
@@ -211,9 +211,9 @@ namespace DataService
                             addrsArr[i] = tagAddress;
                             rangeList.Add(new PDUArea(segmentStart, len, startIndex, j));
                             startIndex += j; j = 0;
-                            cacheLength += len;//更新缓存长度
+                            cacheLength += len;//Update cache length
                             cacheIndexStart = cacheLength;
-                            segmentStart = tagAddress;//更新数据片段的起始地址
+                            segmentStart = tagAddress;//Update data segment start address
                         }
                         else
                         {
@@ -239,12 +239,12 @@ namespace DataService
                     cacheReader.Size = cacheLength;
                 }
                 else
-                    cacheReader.Size = start.DataSize <= bitCount ? 1 : start.DataSize / bitCount;//改变Cache的Size属性值将创建Cache的内存区域
+                    cacheReader.Size = start.DataSize <= bitCount ? 1 : start.DataSize / bitCount;//Changing Cache Size property will create Cache memory area
             }
             return rangeList;
         }
 
-        //调用前应对地址数组排序(是否加锁？)
+        //Sort address array before calling (add lock?)
         public static ItemData<Storage>[] PLCReadMultiple(this IPLCDriver plc, ICache cache, DeviceAddress[] addrsArr)
         {
             if (addrsArr == null || cache == null || addrsArr.Length == 0) return null;
@@ -293,7 +293,7 @@ namespace DataService
         {
             if (cache == null || addrArr == null || buffer == null || addrArr.Length != buffer.Length) return -1;
             if (addrArr.Length == 1) return plc.WriteValue(addrArr[0], buffer[0]);
-            lock (plc)//不锁定会有并发冲突问题；锁定也不能保障绝对安全，如有人现场操作会导致数据刷新
+            lock (plc)//Not locking causes concurrency conflicts; locking cannot guarantee absolute safety, on-site operations may cause data refresh
             {
                 List<PDUArea> areas = cache.AssignFromPDU(plc.PDU, addrArr);
                 int offset = 0;
@@ -801,7 +801,7 @@ namespace DataService
 
         public static string ConvertToString(byte[] bytes, int start = 0, int len = 0)
         {
-            //西门子300、400
+            //Siemens 300, 400
             if (bytes == null || bytes.Length == 0)
                 return string.Empty;
             var klen = bytes[start + 1];

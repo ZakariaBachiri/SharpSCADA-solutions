@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Runtime.InteropServices;
 using System.ServiceModel;
 
@@ -12,7 +12,7 @@ namespace BatchCoreService
         static void Main()
         {
             BatchCoreTest srv = new BatchCoreTest();
-            ConsoleUtil.RegisterCloseConsoleHandle();//注册控制台关闭事件,注意,只有执行该该操作,事件
+            ConsoleUtil.RegisterCloseConsoleHandle();//Register console CloseEvent, note: only after this operation, Event
             ConsoleUtil.ClosedConsole += (sender, e) => srv.Dispose();
             Console.ReadLine();
         }
@@ -53,10 +53,10 @@ namespace BatchCoreService
 
     public static class ConsoleUtil
     {
-        #region 禁用控制台关闭按钮
+        #region Disable console close button
 
         ///
-        /// 禁用关闭按钮
+        /// Disable close button
         ///
         public static void DisableCloseButton()
         {
@@ -64,9 +64,9 @@ namespace BatchCoreService
         }
 
         ///
-        /// 禁用关闭按钮
+        /// Disable close button
         ///
-        /// 控制台名字
+        /// Console name
         public static void DisableCloseButton(string consoleName)
         {
 
@@ -90,7 +90,7 @@ namespace BatchCoreService
 
         #endregion
 
-        #region 捕捉控制台关闭事件
+        #region Capture console close event
 
         public delegate bool ConsoleCtrlDelegate(int ctrlType);
 
@@ -100,7 +100,7 @@ namespace BatchCoreService
 
 
         ///
-        /// 注册控制台关闭事件,通过事件进行捕捉.
+        /// Register console CloseEvent, captured via Event.
         ///
         public static void RegisterCloseConsoleHandle()
         {
@@ -108,7 +108,7 @@ namespace BatchCoreService
         }
 
         ///
-        /// 当控制台被关闭时,引发事件.
+        /// When console is closed, raises Event.
         ///
         public static event EventHandler ClosedConsole;
 
@@ -120,7 +120,7 @@ namespace BatchCoreService
                 ClosedConsole("Console", e);
                 return e.IsCancel;
             }
-            return false; //忽略处理，让系统进行默认操作
+            return false; //Ignore handler, let system perform default action
         }
 
         #endregion
@@ -128,7 +128,7 @@ namespace BatchCoreService
     }
 
     ///
-    /// 控制台关闭事件.
+    /// Console CloseEvent.
     ///
     public class CloseConsoleEventArgs : EventArgs
     {
@@ -145,18 +145,18 @@ namespace BatchCoreService
         public CloseConsoleCategory Category { get; set; }
 
         ///
-        /// 是否取消操作.
+        /// Whether to cancel operation.
         ///
         public bool IsCancel { get; set; }
     }
 
     ///
-    /// 关闭控制台的类型.
+    /// Type of console close.
     ///
     public enum CloseConsoleCategory
     {
         ///
-        /// 当用户关闭Console
+        /// When user closes console
         ///
         CloseEvent = 2,
         ///
@@ -164,7 +164,7 @@ namespace BatchCoreService
         ///
         CtrlCEvent = 0,
         ///
-        /// 用户退出（注销）
+        /// UserExit(Logout)
         ///
         LogoffEvent = 5,
         ///
@@ -172,7 +172,7 @@ namespace BatchCoreService
         ///
         CtrlBreakEvent = 1,
         ///
-        /// 系统关闭
+        /// System close
         ///
         ShutdownEvent = 6,
     }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Windows;
 
@@ -22,7 +22,7 @@ namespace HMIControl
         public static readonly DependencyProperty StatusProperty =
            DependencyProperty.Register("Status", typeof(short), typeof(Scale));
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public bool DeviceConnected
         {
@@ -95,21 +95,21 @@ namespace HMIControl
 
         public override string[] GetActions()
         {
-            return new string[] { "状态", "仪表连接", TagActions.VISIBLE, TagActions.CAPTION, TagActions.DEVICENAME, TagActions.PV, "目标值", "重量超差", "皮重超差" };
+            return new string[] { "Status", "Instrument connection", TagActions.VISIBLE, TagActions.CAPTION, TagActions.DEVICENAME, TagActions.PV, "Target value", "Weight deviation", "Tare out of tolerance" };
         }
 
         public override Action SetTagReader(string key, Delegate tagChanged)
         {
             switch (key)
             {
-                case "状态":
+                case "Status":
                     var _funcStatus = tagChanged as Func<int>;
                     if (_funcStatus != null)
                     {
                         return delegate { Status = (short)_funcStatus(); };
                     }
                     else return null;
-                case "仪表连接":
+                case "Instrument connection":
                     var _funcConnected = tagChanged as Func<bool>;
                     if (_funcConnected != null)
                     {
@@ -123,14 +123,14 @@ namespace HMIControl
                         return delegate { Value = _funcPV(); };
                     }
                     else return null;
-                case "目标值":
+                case "Target value":
                     var _funcTarget = tagChanged as Func<float>;
                     if (_funcTarget != null)
                     {
                         return delegate { Target = _funcTarget(); };
                     }
                     else return null;
-                case "重量超差":
+                case "Weight deviation":
                     var _funcWeighOverDiff = tagChanged as Func<bool>;
                     if (_funcWeighOverDiff != null)
                     {
@@ -140,7 +140,7 @@ namespace HMIControl
                         };
                     }
                     else return null;
-                case "皮重超差":
+                case "Tare out of tolerance":
                     var _funcInitWeighOverDiff = tagChanged as Func<bool>;
                     if (_funcInitWeighOverDiff != null)
                     {

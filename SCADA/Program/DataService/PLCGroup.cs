@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Net;
 using System.Timers;
@@ -236,7 +236,7 @@ namespace DataService
                 int bitCount = _cacheReader.ByteCount;
                 if (count > 1)
                 {
-                    int cacheLength = 0;//缓冲区的大小
+                    int cacheLength = 0;//Buffer size
                     int cacheIndexStart = 0;
                     int startIndex = 0;
                     DeviceAddress segmentEnd = DeviceAddress.Empty;
@@ -244,7 +244,7 @@ namespace DataService
                     DeviceAddress segmentStart = _start;
                     for (int j = 1, i = 1; i < count; i++, j++)
                     {
-                        tagAddress = _items[i].Address;//当前变量地址 
+                        tagAddress = _items[i].Address;//Current variable address 
                         int offset1 = _cacheReader.GetOffset(tagAddress, segmentStart);
                         if (offset1 > (_plcReader.PDU - tagAddress.DataSize) / bitCount)
                         {
@@ -255,9 +255,9 @@ namespace DataService
                             _items[i].Address = tagAddress;
                             _rangeList.Add(new PDUArea(segmentStart, len, startIndex, j));
                             startIndex += j; j = 0;
-                            cacheLength += len;//更新缓存长度
+                            cacheLength += len;//Update cache length
                             cacheIndexStart = cacheLength;
-                            segmentStart = tagAddress;//更新数据片段的起始地址
+                            segmentStart = tagAddress;//Update data segment start address
                         }
                         else
                         {
@@ -286,7 +286,7 @@ namespace DataService
                 {
                     var size= _start.DataSize <= bitCount ? 1 : _start.DataSize / bitCount;
                     _rangeList.Add(new PDUArea(_start, size, 0, 1));
-                    _cacheReader.Size = size;//改变Cache的Size属性值将创建Cache的内存区域
+                    _cacheReader.Size = size;//Changing Cache Size property will create Cache memory area
                 }
             }
         }
@@ -326,7 +326,7 @@ namespace DataService
             int offset = 0;
             foreach (PDUArea area in _rangeList)
             {
-                byte[] rcvBytes = _plcReader.ReadBytes(area.Start, (ushort)area.Len);//从PLC读取数据                
+                byte[] rcvBytes = _plcReader.ReadBytes(area.Start, (ushort)area.Len);//FromPLCRead data                
                 if (rcvBytes == null)
                 {
                     //_plcReader.Connect();
@@ -334,7 +334,7 @@ namespace DataService
                 }
                 else
                 {
-                    int index = area.StartIndex;//index指向_items中的Tag元数据
+                    int index = area.StartIndex;//index points to _items in TagMetadata
                     int count = index + area.Count;
                     while (index < count)
                     {
@@ -379,7 +379,7 @@ namespace DataService
                         }
                     }
                     for (int j = 0; j < rcvBytes.Length; j++)
-                        cache[j + offset] = rcvBytes[j];//将PLC读取的数据写入到CacheReader中
+                        cache[j + offset] = rcvBytes[j];//Write PLC read data to CacheReader 
                 }
                 offset += rcvBytes.Length;
             }
@@ -757,7 +757,7 @@ namespace DataService
             int offset = 0;
             foreach (PDUArea area in _rangeList)
             {
-                byte[] rcvBytes = _plcReader.ReadBytes(area.Start, (ushort)area.Len);//从PLC读取数据                
+                byte[] rcvBytes = _plcReader.ReadBytes(area.Start, (ushort)area.Len);//FromPLCRead data                
                 if (rcvBytes == null)
                 {
                     //_plcReader.Connect();
@@ -765,7 +765,7 @@ namespace DataService
                 }
                 else
                 {
-                    int index = area.StartIndex;//index指向_items中的Tag元数据
+                    int index = area.StartIndex;//index points to _items in TagMetadata
                     int count = index + area.Count;
                     while (index < count)
                     {
@@ -810,7 +810,7 @@ namespace DataService
                         }
                     }
                     for (int j = 0; j < rcvBytes.Length; j++)
-                        cache[j + offset] = rcvBytes[j];//将PLC读取的数据写入到CacheReader中
+                        cache[j + offset] = rcvBytes[j];//Write PLC read data to CacheReader 
                 }
                 offset += rcvBytes.Length;
             }
@@ -838,7 +838,7 @@ namespace DataService
             int offset = 0;
             foreach (PDUArea area in _rangeList)
             {
-                byte[] rcvBytes = _plcReader.ReadBytes(area.Start, (ushort)area.Len);//从PLC读取数据  
+                byte[] rcvBytes = _plcReader.ReadBytes(area.Start, (ushort)area.Len);//FromPLCRead data  
                 if (rcvBytes == null || rcvBytes.Length == 0)
                 {
                     offset += (area.Len + 1) / 2;
@@ -851,7 +851,7 @@ namespace DataService
                     fixed (byte* p1 = rcvBytes)
                     {
                         short* prcv = (short*)p1;
-                        int index = area.StartIndex;//index指向_items中的Tag元数据
+                        int index = area.StartIndex;//index points to _items in TagMetadata
                         int count = index + area.Count;
                         while (index < count)
                         {
@@ -906,7 +906,7 @@ namespace DataService
                         for (int j = 0; j < len; j++)
                         {
                             cache[j + offset] = prcv[j];
-                        }//将PLC读取的数据写入到CacheReader中
+                        }//Write PLC read data to CacheReader 
                     }
                     offset += len;
                 }
@@ -935,7 +935,7 @@ namespace DataService
             int k = 0;
             foreach (PDUArea area in _rangeList)
             {
-                byte[] rcvBytes = _plcReader.ReadBytes(area.Start, (ushort)area.Len);//从PLC读取数据  
+                byte[] rcvBytes = _plcReader.ReadBytes(area.Start, (ushort)area.Len);//FromPLCRead data  
                 if (rcvBytes == null)
                 {
                     k += (area.Len + 1) / 2;
@@ -947,7 +947,7 @@ namespace DataService
                     fixed (byte* p1 = rcvBytes)
                     {
                         short* prcv = (short*)p1;
-                        int index = area.StartIndex;//index指向_items中的Tag元数据
+                        int index = area.StartIndex;//index points to _items in TagMetadata
                         int count = index + area.Count;
                         while (index < count)
                         {
@@ -1008,7 +1008,7 @@ namespace DataService
                         for (int j = 0; j < len; j++)
                         {
                             cache[j + k] = prcv[j];
-                        }//将PLC读取的数据写入到CacheReader中
+                        }//Write PLC read data to CacheReader 
                     }
                     k += len;
                 }

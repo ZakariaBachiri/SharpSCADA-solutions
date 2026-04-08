@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Windows;
 
 namespace HMIControl
 {
     /// <summary>
-    /// 链式刮板机
+    /// Chain scraper conveyor
     /// </summary>
     [Startable]
     public class ChainConveyor : HMIControlBase
@@ -14,7 +14,7 @@ namespace HMIControl
         {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(ChainConveyor), new FrameworkPropertyMetadata(typeof(ChainConveyor)));            
         }
-        //State 属性保留，不作显示用
+        //State Property reserved,Not for display
         public static DependencyProperty WorkingProperty = 
             DependencyProperty.Register("Working", typeof(bool), typeof(ChainConveyor),
             new PropertyMetadata(new PropertyChangedCallback(OnValueChanged)));        
@@ -33,7 +33,7 @@ namespace HMIControl
             VisualStateManager.GoToState(this, Alarm ? "AlarmOn" : Working ? "ON" : "OFF", true);
         }
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public bool Working
         {

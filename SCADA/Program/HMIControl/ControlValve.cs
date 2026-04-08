@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Windows;
 
 namespace HMIControl
@@ -14,7 +14,7 @@ namespace HMIControl
           typeof(bool), typeof(ControlValve),
           new PropertyMetadata(new PropertyChangedCallback(ValueChangedCallback)));
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public bool IsOpen
         {

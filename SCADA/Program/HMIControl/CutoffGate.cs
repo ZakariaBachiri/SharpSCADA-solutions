@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System;
 using System.ComponentModel;
 
@@ -21,7 +21,7 @@ namespace HMIControl
             VisualStateManager.GoToState(this, Open ? "Open" : "Closed", true);
         }
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public bool Open
         {

@@ -65,7 +65,7 @@
             this.MinimizeBox = false;
             this.Name = "DriverSet";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "驱动参数设置";
+            this.Text = "DriverParameterSettings";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.Form3_FormClosed);
             this.Load += new System.EventHandler(this.Form3_Load);
             this.ResumeLayout(false);

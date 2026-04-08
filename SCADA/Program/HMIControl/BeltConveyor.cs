@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Windows;
 
@@ -33,7 +33,7 @@ namespace HMIControl
             VisualStateManager.GoToState(this, Alarm ? "AlarmOn" : Working ? (LeftDrection ? "ONL" : "ONR") : "OFF", true);
         }
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public bool Working
         {

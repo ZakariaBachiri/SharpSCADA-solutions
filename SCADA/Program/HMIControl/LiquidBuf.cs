@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Windows;
 
@@ -14,7 +14,7 @@ namespace HMIControl
         public static DependencyProperty StatusProperty =
              DependencyProperty.Register("Status", typeof(short), typeof(LiquidBuf));
 
-        #region HMI属性
+        #region HMI Properties
 
         [Category("HMI")]
         public short Status

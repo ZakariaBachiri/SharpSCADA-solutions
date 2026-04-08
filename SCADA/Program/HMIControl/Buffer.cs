@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Windows;
 
@@ -38,7 +38,7 @@ namespace HMIControl
 
         public override string[] GetActions()
         {
-            return new string[] { "状态", TagActions.VISIBLE, TagActions.CAPTION, "Filled", TagActions.ALARM, TagActions.DEVICENAME };
+            return new string[] { "Status", TagActions.VISIBLE, TagActions.CAPTION, "Filled", TagActions.ALARM, TagActions.DEVICENAME };
 
         }
 
@@ -46,14 +46,14 @@ namespace HMIControl
         {
             switch (key)
             {
-                case "状态":
+                case "Status":
                     var _funcStatus = tagChanged as Func<Int32>;
                     if (_funcStatus != null)
                     {
                         return delegate { Status = (Int16)_funcStatus(); };
                     }
                     else return null;
-                case "Filled": //有料信号
+                case "Filled": //Material signal
                     var _funcFilled = tagChanged as Func<bool>;
                     if (_funcFilled != null)
                     {

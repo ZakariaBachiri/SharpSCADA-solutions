@@ -39,7 +39,7 @@
             // 
             // serviceInstaller1
             // 
-            this.serviceInstaller1.Description = "数据服务";
+            this.serviceInstaller1.Description = "DataService";
             this.serviceInstaller1.ServiceName = "BatchCoreService";
             this.serviceInstaller1.ServicesDependedOn = new string[] {
         "MSSQL$SQLEXPRESS"};

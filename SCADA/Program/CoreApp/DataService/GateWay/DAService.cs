@@ -1,4 +1,4 @@
-﻿using ClientDriver;
+using ClientDriver;
 using DatabaseLib;
 using DataService;
 using Microsoft.Extensions.Logging;
@@ -31,7 +31,7 @@ namespace BatchCoreService
         const string FILENAME = "server.xml";
 
 
-        //可配置参数，从XML文件读取
+        //ConfigurableParameter,FromXMLFileRead
         int DELAY = 3000;
         int MAXHDACAP = 10000;
         int ALARMLIMIT = 1000;
@@ -53,7 +53,7 @@ namespace BatchCoreService
         private DateTime _hdastart = DateTime.Now;
         private DateTime _alarmstart = DateTime.Now;
 
-        #region DAServer（标签数据服务器）
+        #region DAServer (tag data server)
         public ITag this[short id]
         {
             get
@@ -145,7 +145,7 @@ namespace BatchCoreService
         }
 
         private object _myLock = new object();
-        Dictionary<short, string> _archiveList = null;//是否需要lock
+        Dictionary<short, string> _archiveList = null;//Whether locking is needed
         public Dictionary<short, string> ArchiveList
         {
             get
@@ -279,7 +279,7 @@ namespace BatchCoreService
             {
                 if (d.IsClosed)
                 {
-                    d.Connect();//t.IsAlive可加入判断；如线程异常，重新启动。
+                    d.Connect();//t.IsAlive can check; if thread fails, restart.
                 }
             }
         }
@@ -356,7 +356,7 @@ namespace BatchCoreService
             //var result = from item in _archiveTimes where item.Value.Cycle > 0 && (now - item.Value.LastTime).Milliseconds > item.Value.Cycle select item.Key;
         }
 
-        #region 初始化（标签数据服务器）
+        #region Initialization (tag data server)
         void InitConnection()
         {
             foreach (IDriver reader in _drivers.Values)
@@ -370,11 +370,11 @@ namespace BatchCoreService
                 foreach (IGroup grp in reader.Groups)
                 {
                     grp.DataChange += new DataChangeEventHandler(grp_DataChange);
-                    //可在此加入判断，如为ClientDriver发出，则变化数据毋须广播，只需归档。
+                    //Can add check here: if from ClientDriver, changed data needs no broadcasting, only archiving.
                     grp.IsActive = grp.IsActive;
                 }
             }
-            //此处需改进,与Condition采用相同的处理方式，可配置
+            //This needs improvement, AndCondition uses same processing, configurable
         }
 
         void InitServerByDatabase()
@@ -522,8 +522,8 @@ namespace BatchCoreService
 
         void InitHost()
         {
-            /*对关闭状态的判断，最好用心跳检测；冗余切换，可广播冗余命令，包含新主机名、数据库连接、IP地址等。
-             * 服务启动时，向整个局域网UDP广播加密的主机名、连接字符串等信息
+            /*For detecting closed state, heartbeat detection is best; redundancy switching can broadcast redundancy command containing new hostname, database connection, IP address, etc.
+             * At service startup, UDP broadcast encrypted hostname, connection string and other info to entire LAN
              */
             //socketThreadList = new Dictionary<IPAddress, Socket>();
             tcpServer = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
@@ -634,21 +634,21 @@ namespace BatchCoreService
                 AddErrorLog(err);
                 return;
             }
-            byte[] buffer = new byte[s_Receive.ReceiveBufferSize];     // 创建接收缓冲
+            byte[] buffer = new byte[s_Receive.ReceiveBufferSize];     // Create receive buffer
             while (true)
             {
                 try
                 {
                     if (addr == null || !_socketThreadList.ContainsKey(addr)) return;
                     /*if (!s_Receive.Connected) return;
-                    关于数据传输协议：命令可分为：订单指令（订单类型，增删改标记可各用一个字段，路径ID用GUID，路径状态包括暂停、继续
-                    、终止、启动）；可返回客户端一个可行的路径设备链、ERP交换数据指令（包含DATASET)，冗余切换指令等）
+                    About data transfer protocol: commands can be: order commands (order type, add/delete/modify flag can each use a field, pathID uses GUID,PathStatusIncludesPause, Resume
+                    , stop, start); can return a viable path device chain to client,ERPData exchange command (containsDATASET),Redundancy switching commands etc.)
                      */
                     int ReceiveCount = s_Receive.Receive(buffer);
 
                     if (buffer[0] == FCTCOMMAND.fctHead)
                     {
-                        //buffer[0]是协议头，1是指令号，2是读方式（缓存还是设备），3、4是ID，5是长度，后接变量值
+                        //buffer[0]IsProtocol,1IsNumber,2IsRead(Cache or device),3, 4IsID,5IsLength,backwardVariable value
                         byte command = buffer[1];
                         switch (command)
                         {
@@ -674,18 +674,18 @@ namespace BatchCoreService
                                     }
                                     else
                                     {
-                                        //出错处理,可考虑返回一个DATATYPE.NONE类型
+                                        //Error handling, consider returning DATATYPE.NONE type
                                     }
                                     s_Receive.Send(send);
                                 }
                                 break;
                             case FCTCOMMAND.fctReadMultiple:
                                 {
-                                    //buffer[0]是协议头，1是指令号，2是读方式（缓存还是设备），3、4是变量数，后接变量值
+                                    //buffer[0] is protocol header, 1 is command number, 2 is read method (cache or device), 3,4 is variable count, followed by variable values
                                     //DataSource source = buffer[2] == 0 ? DataSource.Cache : DataSource.Device;
                                     byte[] send = new byte[s_Receive.SendBufferSize];
                                     send[0] = FCTCOMMAND.fctHead;
-                                    short count = BitConverter.ToInt16(buffer, 3);//要读取的变量数
+                                    short count = BitConverter.ToInt16(buffer, 3);//Number of variables to read
                                     int j = 5; int l = 5;
                                     if (buffer[2] == 0)
                                     {
@@ -707,7 +707,7 @@ namespace BatchCoreService
                                                 j += length;
                                             }
                                             else
-                                            {//类型后跟长度
+                                            {//TypebackwardLength
                                                 send[j++] = 0;
                                             }
                                         }
@@ -752,11 +752,11 @@ namespace BatchCoreService
                                 break;
                             case FCTCOMMAND.fctWriteSingle:
                                 {
-                                    //buffer[0]是协议头，1是指令号，2是写方式（缓存还是设备），3、4是ID，5是长度
+                                    //buffer[0]IsProtocol,1IsNumber,2Is write method(Cache or device),3, 4IsID,5IsLength
                                     short id = BitConverter.ToInt16(buffer, 3);
                                     byte rs = 0;
                                     ITag tag = this[id];
-                                    if (tag != null)//此处应考虑万一写失败，是否需要更新值
+                                    if (tag != null)//Should consider whether to update value if write fails
                                     {
                                         if (tag.Address.VarType == DataType.STR)
                                         {
@@ -799,9 +799,9 @@ namespace BatchCoreService
                                     }
                                     else
                                     {
-                                        rs = 0xFF;//此处长度应注意;如无此变量，应返回一个错误代码
+                                        rs = 0xFF;//thisLengthshouldNote;IfNonethisVariable,shouldReturn aErrorCode
                                     }
-                                    s_Receive.Send(new byte[] { FCTCOMMAND.fctWriteSingle, rs }, 0, 2, SocketFlags.None);//应返回一个错误代码;
+                                    s_Receive.Send(new byte[] { FCTCOMMAND.fctWriteSingle, rs }, 0, 2, SocketFlags.None);//Should return an error code;
                                 }
                                 break;
                             case FCTCOMMAND.fctWriteMultiple:
@@ -859,7 +859,7 @@ namespace BatchCoreService
                                     s_Receive.Send(new byte[] { FCTCOMMAND.fctWriteMultiple, rs }, 0, 2, SocketFlags.None);
                                 }
                                 break;
-                            case FCTCOMMAND.fctAlarmRequest://刷新报警数据
+                            case FCTCOMMAND.fctAlarmRequest://RefreshAlarmData
                                 {
                                     if (_alarmList.Count > 0)
                                     {
@@ -873,7 +873,7 @@ namespace BatchCoreService
                                     s_Receive.Send(new byte[] { FCTCOMMAND.fctAlarmRequest, 0 }, 0, 2, SocketFlags.None);
                                 }
                                 break;
-                            case FCTCOMMAND.fctReset://重置连接
+                            case FCTCOMMAND.fctReset://Reset connection
                                 {
                                     byte[] iparry = new byte[4];
                                     Array.Copy(buffer, 2, iparry, 0, 4);
@@ -905,7 +905,7 @@ namespace BatchCoreService
                                     0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}, 24, SocketFlags.None);
                                 }
                                 break;
-                            case FCTCOMMAND.fctHdaIdRequest://优先读取本地HDA文件夹下的二进制归档文件
+                            case FCTCOMMAND.fctHdaIdRequest://Priority read local HDA binary archive files
                                 {
                                     DateTime start = DateTime.FromFileTime(BitConverter.ToInt64(buffer, 2));
                                     DateTime end = DateTime.FromFileTime(BitConverter.ToInt64(buffer, 10));
@@ -944,7 +944,7 @@ namespace BatchCoreService
             }
         }
 
-        #region 历史数据归档查询
+        #region Historical data archive query
         private IEnumerable<HistoryData> GetHData(DateTime start, DateTime end, short ID)
         {
             if (start > end) yield break;
@@ -970,7 +970,7 @@ namespace BatchCoreService
                         while (month <= (year == eyear ? emonth : 12))
                         {
                             var result = HDAIOHelper.LoadFromFile((year == syear && month == smonth ? start : new DateTime(year, month, 1)),
-                                (year == eyear && month == emonth ? tempend : new DateTime(year, month, 1).AddMonths(1).AddMilliseconds(-2)), ID);//考虑按月遍历
+                                (year == eyear && month == emonth ? tempend : new DateTime(year, month, 1).AddMonths(1).AddMilliseconds(-2)), ID);//Consider iterating by month
                             if (result != null)
                             {
                                 foreach (var data in result)
@@ -988,7 +988,7 @@ namespace BatchCoreService
             DateTime ftime = (tempdata.Length > 0 ? tempdata[0].TimeStamp : DateTime.Now);
             if (start < ftime)
             {
-                var result = HDAIOHelper.LoadFromDatabase(start, ftime > end ? end : ftime, ID);//范围冲突
+                var result = HDAIOHelper.LoadFromDatabase(start, ftime > end ? end : ftime, ID);//Range conflict
                 if (result != null)
                 {
                     foreach (var data in result)
@@ -1035,7 +1035,7 @@ namespace BatchCoreService
                         while (month <= (year == eyear ? emonth : 12))
                         {
                             var result = HDAIOHelper.LoadFromFile((year == syear && month == smonth ? start : new DateTime(year, month, 1)),
-                                (year == eyear && month == emonth ? tempend : new DateTime(year, month, 1).AddMonths(1).AddMilliseconds(-2)));//考虑按月遍历
+                                (year == eyear && month == emonth ? tempend : new DateTime(year, month, 1).AddMonths(1).AddMilliseconds(-2)));//Consider iterating by month
                             if (result != null)
                             {
                                 foreach (var data in result)
@@ -1053,7 +1053,7 @@ namespace BatchCoreService
             DateTime ftime = (tempdata.Length > 0 ? tempdata[0].TimeStamp : DateTime.Now);
             if (start < ftime)
             {
-                var result = HDAIOHelper.LoadFromDatabase(start, ftime > end ? end : ftime);//范围冲突
+                var result = HDAIOHelper.LoadFromDatabase(start, ftime > end ? end : ftime);//Range conflict
                 if (result != null)
                 {
                     foreach (var data in result)
@@ -1120,7 +1120,7 @@ namespace BatchCoreService
                 int size = tag.Address.DataSize;
                 if (index + 10 + size >= len)
                 {
-                    //s_Receive.BeginSend(tempbuffer, 0, index, SocketFlags.None, null, null);这里有一个同步的问题，发生ID号错位。
+                    //s_Receive.BeginSend(tempbuffer, 0, index, SocketFlags.None, null, null); There is a synchronization issue here, ID number error Bit.
                     socket.Send(buffer, index, SocketFlags.None);
                     index = 0;
                 }
@@ -1290,7 +1290,7 @@ namespace BatchCoreService
                             values.Add(tag, item.Value);
                     }
                 }
-                else Log.LogError(string.Format("变量{0}不在变量表中，无法下载", item.Key));
+                else Log.LogError(string.Format("Variable {0} not in variable table, cannot download", item.Key));
             }
             foreach (var dev in dict)
             {
@@ -1328,7 +1328,7 @@ namespace BatchCoreService
                 ThreadPool.UnsafeQueueUserWorkItem(new WaitCallback(this.SendData), new TempCachedData(addr, data));
             }
         }
-        //此处发生内存泄漏；需要试验CLRProfile确定泄漏原因；改回原方法测试；看是否解决队列堵塞问题。对于客户端Grp,要过滤掉
+        //Memory leak occurs here; need to use CLRProfile to identify leak; revert to original method for testing; check if queue blocking is resolved. For client Grp, need to filter out
         private void SendData(object obj)
         {
             var tempdata = obj as TempCachedData;
@@ -1601,7 +1601,7 @@ namespace BatchCoreService
         }
         #endregion
 
-        #region Condition & Alarm（报警和条件）
+        #region Condition & Alarm (alarm and condition)
         List<ICondition> _conditions;
         List<ICondition> _conditionList;
 
@@ -1655,9 +1655,9 @@ namespace BatchCoreService
                     _alarmList.Add(e);
                 }
             }
-            /*应加入判断，是否需要更新数据库（if(Index>=ALARMLIMIT){Save(); Index=0;}else Index++;
-             * 客户端查询前先发送一个查询报警(alarmQuery)请求，包含起始时间参数，服务器从判断是否要将缓存写入数据库，
-             * 待服务器返回就绪后，客户端再从数据库查询报警记录。
+            /*Should add check whether database update is needed (if(Index>=ALARMLIMIT){Save(); Index=0;}else Index++;
+             * Before querying, client sends alarm query (alarmQuery) request with start time, server decides whether to write cache to database,
+             * After server returns ready, client queries alarm records from database.
              */
         }
 

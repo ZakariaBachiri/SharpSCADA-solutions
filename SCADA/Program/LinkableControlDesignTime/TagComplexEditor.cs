@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Windows.Forms;
 
 namespace HMIControl.VisualStudio.Design
@@ -81,7 +81,7 @@ namespace HMIControl.VisualStudio.Design
                         string path = GetFullPath(node);
                         if (_dict.ContainsKey(path))
                             node.Checked = true;
-                        //递归调用  
+                        //Recursive call  
                         AddTreeNode(child, node);
                     }
                 }
@@ -92,7 +92,7 @@ namespace HMIControl.VisualStudio.Design
         {
             switch (e.ClickedItem.Text)
             {
-                case "保存":
+                case "Save":
                     _isSaved = true;
                     //GetText();
                     this.Close();
@@ -104,7 +104,7 @@ namespace HMIControl.VisualStudio.Design
                     else
                         coolTextBox1.Text = txt.Trim('\'');
                     break;
-                case "替换":
+                case "Replace":
                     string str1 = told.Text;
                     string str2 = tnew.Text;
                     if (string.IsNullOrEmpty(str1) || str2 == null)
@@ -117,7 +117,7 @@ namespace HMIControl.VisualStudio.Design
                     }
                     coolTextBox1.Text = coolTextBox1.Text.Replace(str1, str2);
                     break;
-                case "列表":
+                case "List":
                     TagList frm = new TagList(coolTextBox1.SelectedText);
                     frm.Owner = this;
                     frm.ShowDialog();
@@ -227,27 +227,27 @@ namespace HMIControl.VisualStudio.Design
                         case TagActions.STATE3:
                         case TagActions.STATE4:
                         case TagActions.STATE5:
-                            return "返回一个数字信号";
+                            return "Return onecountWord signal";
                         case TagActions.DEVICENAME:
                         case TagActions.START:
                         case TagActions.STOP:
                         case TagActions.CAPTION:
                         case TagActions.TEXT:
                         case TagActions.RAWNAME:
-                            return "返回一个字符串";
+                            return "Return aString";
                         case TagActions.STATE:
-                            return "返回一个整数";
+                            return "Return an integer";
                         case TagActions.PV:
                         case TagActions.AMPS:
                         case TagActions.SPEED:
-                            return "返回一个浮点数";
+                            return "Return a float";
                         default:
-                            return "未知返回类型";
+                            return "Unknown return type";
                     }
                 }
                 else
                 {
-                    return "节点";
+                    return "Node";
                 }
             }
         }
@@ -256,10 +256,10 @@ namespace HMIControl.VisualStudio.Design
         {
             switch (e.ClickedItem.Text)
             {
-                case "展开":
+                case "Expand":
                     treeView1.ExpandAll();
                     return;
-                case "缩进":
+                case "Indent":
                     treeView1.CollapseAll();
                     return;
             }

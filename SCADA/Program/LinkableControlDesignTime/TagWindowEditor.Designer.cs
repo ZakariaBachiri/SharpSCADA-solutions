@@ -1,4 +1,4 @@
-﻿namespace HMIControl.VisualStudio.Design
+namespace HMIControl.VisualStudio.Design
 {
     partial class TagWindowEditor
     {
@@ -60,7 +60,7 @@
             this.toolStripButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButton1.Name = "toolStripButton1";
             this.toolStripButton1.Size = new System.Drawing.Size(51, 22);
-            this.toolStripButton1.Text = "保存";
+            this.toolStripButton1.Text = "Save";
             // 
             // toolStripSeparator1
             // 
@@ -70,8 +70,8 @@
             // tspModel
             // 
             this.tspModel.Items.AddRange(new object[] {
-            "模式窗体",
-            "非模式窗体"});
+            "Modal form",
+            "NotModal form"});
             this.tspModel.Name = "tspModel";
             this.tspModel.Size = new System.Drawing.Size(121, 25);
             // 
@@ -91,7 +91,7 @@
             this.checkBox1.Name = "checkBox1";
             this.checkBox1.Size = new System.Drawing.Size(50, 17);
             this.checkBox1.TabIndex = 8;
-            this.checkBox1.Text = "唯一";
+            this.checkBox1.Text = "Unique";
             this.checkBox1.UseVisualStyleBackColor = true;
             // 
             // TagWindowEditor
@@ -104,7 +104,7 @@
             this.Controls.Add(this.toolStrip1);
             this.Name = "TagWindowEditor";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "窗体编辑器";
+            this.Text = "Form editor";
             this.Load += new System.EventHandler(this.TagWindowEditor_Load);
             this.toolStrip1.ResumeLayout(false);
             this.toolStrip1.PerformLayout();

@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 
 namespace CoreTest
 {
@@ -21,12 +21,12 @@ namespace CoreTest
             string user = txtUser.Text;
             if (string.IsNullOrEmpty(user) || user.Length > 10)
             {
-                txterr.Text = "用户名不正确!字符数应在0-10之间";
+                txterr.Text = "Username incorrect! Characters should be between 0-10";
                 return;
             }
             //if (string.IsNullOrEmpty(txtring1.Text) || string.IsNullOrEmpty(txtring2.Text))
             //{
-            //    txterr.Text = "必须输入两台制粒机的当前环模号！";
+            //    txterr.Text = "Must enter current ring die numbers of both granulators!";
             //    return;
             //}
             identity = new MemberIdentity(user);
@@ -35,22 +35,22 @@ namespace CoreTest
             {
                 case 0:
                     App.Principal = new MemberPrincipal(identity);
-                    //SystemLog.AddLog(new SystemLog(EventType.Simple, DateTime.Now, App.LogSource, "登录"));
+                    //SystemLog.AddLog(new SystemLog(EventType.Simple, DateTime.Now, App.LogSource, "Login"));
                     //App.Server["P1_DIE"].Write(txtring1.Text);
                     //App.Server["P2_DIE"].Write(txtring2.Text);
                     this.Close();
                     return;
                 case -1:
-                    txterr.Text = "密码不正确!默认用户:op 默认密码:1";
+                    txterr.Text = "Password incorrect! Default user: op, default password: 1";
                     break;
                 case -2:
-                    txterr.Text = "用户名不正确!默认用户:op 默认密码:1";
+                    txterr.Text = "Username incorrect! Default user: op, default password: 1";
                     break;
                 case -3:
-                    txterr.Text = "用户名不正确!默认用户:op 默认密码:1";
+                    txterr.Text = "Username incorrect! Default user: op, default password: 1";
                     break;
                 default:
-                    txterr.Text = "数据库连接失败!请检查";
+                    txterr.Text = "Database connection failed! Please check";
                     break;
             }
         }

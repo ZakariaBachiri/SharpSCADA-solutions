@@ -1,11 +1,11 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.ComponentModel;
 using DataService;
 using System;
 
 namespace FileDriver
 {
-    [Description("标签直接读写")]
+    [Description("Tag direct read/write")]
     public sealed class TagDriver : IFileDriver
     {
         string _fileName;
@@ -21,7 +21,7 @@ namespace FileDriver
             }
         }
 
-        short _id;//内存及文件中的地址与ID相关
+        short _id;//Address in memory and fileID adjacent
         public short ID
         {
             get

@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System;
 using System.ComponentModel;
 
@@ -12,7 +12,7 @@ namespace HMIControl
             DependencyProperty.Register("Running", typeof(bool), typeof(AirHammer),
               new PropertyMetadata(new PropertyChangedCallback(OnValueChanged)));
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public bool Running
         {

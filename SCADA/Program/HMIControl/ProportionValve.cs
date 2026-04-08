@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Windows;
 
@@ -14,7 +14,7 @@ namespace HMIControl
 
         public static readonly DependencyProperty OpenDgreeProperty = DependencyProperty.Register("OpenDgree", typeof(double), typeof(ProportionValve));
 
-        #region HMI属性
+        #region HMI Properties
 
         [Category("HMI")]
         public double OpenDgree

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
@@ -81,7 +81,7 @@ namespace HMIControl
 
     public class Int16_ScaleStatusConverter : IValueConverter
     {
-        string[] list = new string[] { "空闲", "加料", "卸料", "完成", "等待", "皮重检测", "", "", "暂停", "保持" };
+        string[] list = new string[] { "Idle", "Add material", "Unload", "Complete", "Wait", "Tare detection", "", "", "Pause", "Hold" };
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             short index = (short)value;
@@ -102,7 +102,7 @@ namespace HMIControl
 
     public class Int16_MixerStatusConverter : IValueConverter
     {
-        string[] list = new string[] { "空闲", "启动电机", "干混", "湿混", "卸料", "卸料", "完成", "", "暂停", "保持" };
+        string[] list = new string[] { "Idle", "Start motor", "Dry mix", "Wet mix", "Unload", "Unload", "Complete", "", "Pause", "Hold" };
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             short index = (short)value;
@@ -123,7 +123,7 @@ namespace HMIControl
 
     public class Int16_LiquidBufStatusConverter : IValueConverter
     {
-        string[] list = new string[] { "空闲", "", "等待", "卸料", "完成", "异常", "喷吹", "", "暂停", "保持" };
+        string[] list = new string[] { "Idle", "", "Wait", "Unload", "Complete", "Exception", "Pulse blow", "", "Pause", "Hold" };
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             short index = (short)value;
@@ -144,7 +144,7 @@ namespace HMIControl
 
     public class Int16_HandAddStatusConverter : IValueConverter
     {
-        string[] list = new string[] { "空闲", "添加", "等待", "等待", "卸料", "完成", "错误", "", "暂停", "保持" };
+        string[] list = new string[] { "Idle", "Add", "Wait", "Wait", "Unload", "Complete", "Error", "", "Pause", "Hold" };
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             short index = (short)value;
@@ -165,7 +165,7 @@ namespace HMIControl
 
     public class Int16_LiquidAddStatusConverter : IValueConverter
     {
-        string[] list = new string[] { "空闲", "加料", "等待", "等待", "卸料", "完成", "错误", "皮重检测", "暂停", "保持" };
+        string[] list = new string[] { "Idle", "Add material", "Wait", "Wait", "Unload", "Complete", "Error", "Tare detection", "Pause", "Hold" };
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             short index = (short)value;
@@ -186,7 +186,7 @@ namespace HMIControl
 
     public class Int16_CheckStatusConverter : IValueConverter
     {
-        string[] list = new string[] { "空闲", "延时", "捡重", "等待", "卸料", "完成", "错误", "进料", "暂停", "保持" };
+        string[] list = new string[] { "Idle", "Delay", "Weight check", "Wait", "Unload", "Complete", "Error", "Feed material", "Pause", "Hold" };
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             short index = (short)value;
@@ -207,7 +207,7 @@ namespace HMIControl
 
     public class Int16_BufferStatusConverter : IValueConverter
     {
-        string[] list = new string[] { "空闲", "", "等待", "卸料", "完成", "", "", "", "暂停", "" };
+        string[] list = new string[] { "Idle", "", "Wait", "Unload", "Complete", "", "", "", "Pause", "" };
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             short index = (short)value;
@@ -228,7 +228,7 @@ namespace HMIControl
 
     public class Int16_GrindStatusConverter : IValueConverter
     {
-        string[] list = new string[] { "空闲", "启动设备", "初始调节", "启动调节", "运行调节", "过载", "自动关机", "急停", "暂停", "" };
+        string[] list = new string[] { "Idle", "Start device", "Initial adjustment", "Start adjustment", "Running adjustment", "Overload", "AutoCloseMachine", "Emergency stop", "Pause", "" };
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             short index = (short)value;

@@ -1,4 +1,4 @@
-﻿namespace TagConfig
+namespace TagConfig
 {
     partial class GroupParam
     {
@@ -49,7 +49,7 @@
             this.txtName.Name = "txtName";
             this.txtName.Size = new System.Drawing.Size(188, 31);
             this.txtName.TabIndex = 16;
-            this.toolTip1.SetToolTip(this.txtName, "不能为空！");
+            this.toolTip1.SetToolTip(this.txtName, "Cannot be empty!");
             // 
             // label1
             // 
@@ -58,7 +58,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(43, 13);
             this.label1.TabIndex = 15;
-            this.label1.Text = "组名：";
+            this.label1.Text = "Group name:";
             // 
             // label2
             // 
@@ -67,7 +67,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(55, 13);
             this.label2.TabIndex = 17;
-            this.label2.Text = "刷新率：";
+            this.label2.Text = "Refresh rate:";
             // 
             // label3
             // 
@@ -76,7 +76,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(43, 13);
             this.label3.TabIndex = 19;
-            this.label3.Text = "死区：";
+            this.label3.Text = "Dead band:";
             // 
             // chkActive
             // 
@@ -85,7 +85,7 @@
             this.chkActive.Name = "chkActive";
             this.chkActive.Size = new System.Drawing.Size(74, 17);
             this.chkActive.TabIndex = 21;
-            this.chkActive.Text = "是否激活";
+            this.chkActive.Text = "Whether active";
             this.chkActive.UseVisualStyleBackColor = true;
             // 
             // label4
@@ -95,7 +95,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(67, 13);
             this.label4.TabIndex = 22;
-            this.label4.Text = "单位：毫秒";
+            this.label4.Text = "Single bit: milliseconds";
             // 
             // txtUpdate
             // 
@@ -141,7 +141,7 @@
             this.MinimizeBox = false;
             this.Name = "GroupParam";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "变量组设置";
+            this.Text = "Variable group settings";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.Form4_FormClosed);
             this.Load += new System.EventHandler(this.Form4_Load);
             ((System.ComponentModel.ISupportInitialize)(this.txtUpdate)).EndInit();

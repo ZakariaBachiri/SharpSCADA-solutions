@@ -60,7 +60,7 @@ namespace HMIControl
             return minimum;
         }
 
-        //在CoerceMaxReading加入强制判断赋值
+        //In CoerceMaxReading, add forced assignment check
         private static object CoerceMaxReading(DependencyObject d, object value)
         {
             Dial tick = (Dial)d;

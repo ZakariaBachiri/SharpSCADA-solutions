@@ -1,4 +1,4 @@
-﻿namespace TagConfig
+namespace TagConfig
 {
     partial class ScaleParam
     {
@@ -57,7 +57,7 @@
             this.groupBox1.Size = new System.Drawing.Size(208, 40);
             this.groupBox1.TabIndex = 0;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "类别";
+            this.groupBox1.Text = "Category";
             // 
             // rdNone
             // 
@@ -68,7 +68,7 @@
             this.rdNone.Size = new System.Drawing.Size(37, 17);
             this.rdNone.TabIndex = 2;
             this.rdNone.TabStop = true;
-            this.rdNone.Text = "无";
+            this.rdNone.Text = "None";
             this.rdNone.UseVisualStyleBackColor = true;
             // 
             // rdLine
@@ -78,7 +78,7 @@
             this.rdLine.Name = "rdLine";
             this.rdLine.Size = new System.Drawing.Size(49, 17);
             this.rdLine.TabIndex = 1;
-            this.rdLine.Text = "线性";
+            this.rdLine.Text = "Linear";
             this.rdLine.UseVisualStyleBackColor = true;
             // 
             // rdSqure
@@ -88,7 +88,7 @@
             this.rdSqure.Name = "rdSqure";
             this.rdSqure.Size = new System.Drawing.Size(61, 17);
             this.rdSqure.TabIndex = 0;
-            this.rdSqure.Text = "平方根";
+            this.rdSqure.Text = "Square root";
             this.rdSqure.UseVisualStyleBackColor = true;
             // 
             // label1
@@ -98,7 +98,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(96, 13);
             this.label1.TabIndex = 1;
-            this.label1.Text = "量程上限（EUHI)";
+            this.label1.Text = "Range upper limit(EUHI)";
             // 
             // nmEUHI
             // 
@@ -126,7 +126,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(99, 13);
             this.label2.TabIndex = 3;
-            this.label2.Text = "量程下限（EULO)";
+            this.label2.Text = "Range lower limit(EULO)";
             // 
             // nmRWHI
             // 
@@ -147,7 +147,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(100, 13);
             this.label3.TabIndex = 5;
-            this.label3.Text = "原值上限（RWHI)";
+            this.label3.Text = "Original value upper limit(RWHI)";
             // 
             // nmRWLO
             // 
@@ -163,7 +163,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(103, 13);
             this.label4.TabIndex = 7;
-            this.label4.Text = "原值上限（RWLO)";
+            this.label4.Text = "Original value upper limit(RWLO)";
             // 
             // ScaleParam
             // 
@@ -183,7 +183,7 @@
             this.MinimizeBox = false;
             this.Name = "ScaleParam";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "量程设置";
+            this.Text = "RangeSettings";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.ScaleParam_FormClosing);
             this.Load += new System.EventHandler(this.ScaleParam_Load);
             this.groupBox1.ResumeLayout(false);

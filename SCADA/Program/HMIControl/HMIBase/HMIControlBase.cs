@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows;
@@ -83,7 +83,7 @@ namespace HMIControl
             double x = pt.X;
             double y = pt.Y;
             if (double.IsNaN(x) || double.IsNaN(y)) return;
-            MatrixTransform matrixTran = RenderTransform as MatrixTransform;//此处也应考虑矩阵变换后的情况。
+            MatrixTransform matrixTran = RenderTransform as MatrixTransform;//Should also consider matrix transformation case here.
             var matrix = matrixTran == null ? Matrix.Identity : matrixTran.Matrix;
             double w = ActualWidth;
             double h = ActualHeight;
@@ -143,7 +143,7 @@ namespace HMIControl
             return info;
         }
 
-        #region ITagReader接口实现
+        #region ITagReader interface implementation
         public static readonly DependencyProperty TagReadTextProperty =
             DependencyProperty.Register("TagReadText", typeof(string), typeof(HMIControlBase));
         [Category("HMI")]

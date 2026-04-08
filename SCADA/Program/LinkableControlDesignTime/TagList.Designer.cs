@@ -1,4 +1,4 @@
-﻿namespace HMIControl.VisualStudio.Design
+namespace HMIControl.VisualStudio.Design
 {
     partial class TagList
     {
@@ -89,7 +89,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(41, 12);
             this.label2.TabIndex = 11;
-            this.label2.Text = "地址：";
+            this.label2.Text = "Address:";
             // 
             // cboType
             // 
@@ -115,7 +115,7 @@
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(41, 12);
             this.label5.TabIndex = 8;
-            this.label5.Text = "描述：";
+            this.label5.Text = "Description:";
             // 
             // txtSize
             // 
@@ -132,7 +132,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(41, 12);
             this.label4.TabIndex = 6;
-            this.label4.Text = "长度：";
+            this.label4.Text = "Length:";
             // 
             // label3
             // 
@@ -141,12 +141,12 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(65, 12);
             this.label3.TabIndex = 4;
-            this.label3.Text = "数据类型：";
+            this.label3.Text = "Data type:";
             // 
             // Column5
             // 
             this.Column5.DataPropertyName = "Size";
-            this.Column5.HeaderText = "长度";
+            this.Column5.HeaderText = "Length";
             this.Column5.Name = "Column5";
             this.Column5.ReadOnly = true;
             this.Column5.Width = 60;
@@ -158,7 +158,7 @@
             this.chkAchive.Name = "chkAchive";
             this.chkAchive.Size = new System.Drawing.Size(72, 16);
             this.chkAchive.TabIndex = 16;
-            this.chkAchive.Text = "是否归档";
+            this.chkAchive.Text = "WhetherArchive";
             this.chkAchive.UseVisualStyleBackColor = true;
             // 
             // chkActive
@@ -168,7 +168,7 @@
             this.chkActive.Name = "chkActive";
             this.chkActive.Size = new System.Drawing.Size(72, 16);
             this.chkActive.TabIndex = 15;
-            this.chkActive.Text = "是否激活";
+            this.chkActive.Text = "Whether active";
             this.chkActive.UseVisualStyleBackColor = true;
             // 
             // txtValue
@@ -186,12 +186,12 @@
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(53, 12);
             this.label6.TabIndex = 13;
-            this.label6.Text = "默认值：";
+            this.label6.Text = "Default value:";
             // 
             // Column3
             // 
             this.Column3.DataPropertyName = "Description";
-            this.Column3.HeaderText = "描述";
+            this.Column3.HeaderText = "Description";
             this.Column3.Name = "Column3";
             this.Column3.ReadOnly = true;
             this.Column3.Width = 120;
@@ -211,7 +211,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(53, 12);
             this.label1.TabIndex = 0;
-            this.label1.Text = "变量名：";
+            this.label1.Text = "Variable name:";
             // 
             // grp1
             // 
@@ -235,12 +235,12 @@
             this.grp1.Size = new System.Drawing.Size(456, 170);
             this.grp1.TabIndex = 16;
             this.grp1.TabStop = false;
-            this.grp1.Text = "属性";
+            this.grp1.Text = "Property";
             // 
             // Column4
             // 
             this.Column4.DataPropertyName = "DataType";
-            this.Column4.HeaderText = "数据类型";
+            this.Column4.HeaderText = "Data type";
             this.Column4.Name = "Column4";
             this.Column4.ReadOnly = true;
             this.Column4.Resizable = System.Windows.Forms.DataGridViewTriState.True;
@@ -250,7 +250,7 @@
             // Column2
             // 
             this.Column2.DataPropertyName = "Address";
-            this.Column2.HeaderText = "变量地址";
+            this.Column2.HeaderText = "Variable address";
             this.Column2.Name = "Column2";
             this.Column2.ReadOnly = true;
             this.Column2.Width = 150;
@@ -379,7 +379,7 @@
             this.toolStripButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButton1.Name = "toolStripButton1";
             this.toolStripButton1.Size = new System.Drawing.Size(23, 22);
-            this.toolStripButton1.ToolTipText = "保存到数据库";
+            this.toolStripButton1.ToolTipText = "Save to database";
             this.toolStripButton1.Click += new System.EventHandler(this.toolStripButton1_Click);
             // 
             // tspText
@@ -396,13 +396,13 @@
             this.toolStripButton2.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButton2.Name = "toolStripButton2";
             this.toolStripButton2.Size = new System.Drawing.Size(36, 22);
-            this.toolStripButton2.Text = "搜索";
+            this.toolStripButton2.Text = "Search";
             this.toolStripButton2.Click += new System.EventHandler(this.toolStripButton2_Click);
             // 
             // Column1
             // 
             this.Column1.DataPropertyName = "Name";
-            this.Column1.HeaderText = "标签名";
+            this.Column1.HeaderText = "Tag name";
             this.Column1.Name = "Column1";
             this.Column1.ReadOnly = true;
             // 
@@ -441,7 +441,7 @@
             this.Controls.Add(this.dataGridView1);
             this.Name = "TagList";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "变量列表";
+            this.Text = "Variable list";
             this.Load += new System.EventHandler(this.TagList_Load);
             this.grp1.ResumeLayout(false);
             this.grp1.PerformLayout();

@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Debug;
 using MySql.Data.MySqlClient;
@@ -17,7 +17,7 @@ namespace DatabaseLib
         static string m_Path = @"D:\HDA";
         static string m_host = Environment.MachineName;
         static string m_type = "MSSQL";
-        //数据库工厂接口  
+        //Database factory interface  
         const string CFGPATH = @"C:\DataConfig\host.cfg";
         const string INIPATH = @"C:\DataConfig\host.ini";
         const string DATALOGSOURCE = "Data Operations";
@@ -52,9 +52,9 @@ namespace DatabaseLib
         }
         #endregion
         /// <summary>  
-        /// 数据库工厂构造函数  
+        /// Database factory constructor  
         /// </summary>  
-        /// <param name="dbtype">数据库枚举</param>  
+        /// <param name="dbtype">Database enum</param>  
         static DataHelper()
         {
             var loggerFactory = new LoggerFactory();
@@ -104,9 +104,9 @@ namespace DatabaseLib
 
         public static string DataTableToCsv(DataTable table)
         {
-            //以半角逗号（即,）作分隔符，列为空也要表达其存在。  
-            //列内容如存在半角逗号（即,）则用半角引号（即""）将该字段值包含起来。  
-            //列内容如存在半角引号（即"）则应替换成半角双引号（""）转义，并用半角引号（即""）将该字段值包含起来。  
+            //Use half-width comma (,) as separator, empty columns must also be expressed.  
+            //If column content contains half-width comma (,), use half-width quotes ("") to wrap the field value.  
+            //If column content contains half-width quote ("), replace with half-width double-quote ("") for escaping, then wrap with half-width quotes ("").  
             StringBuilder sb = new StringBuilder();
             DataColumn colum;
             foreach (DataRow row in table.Rows)

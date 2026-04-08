@@ -45,7 +45,7 @@ namespace TagConfig
                     openFileDialog1.FileName = path.Substring(index + 1, path.Length - index - 1);
                 }
             }
-            openFileDialog1.Filter = "dll文件 (*.dll)|*.dll|All files (*.*)|*.*";
+            openFileDialog1.Filter = "dllFile (*.dll)|*.dll|All files (*.*)|*.*";
             openFileDialog1.DefaultExt = "dll";
             if (openFileDialog1.ShowDialog() == DialogResult.OK)
             {
@@ -100,7 +100,7 @@ namespace TagConfig
                   }
               }
               if (DataHelper.Instance.ExecuteNonQuery(sb.ToString()) >= 0)
-                  MessageBox.Show("注册成功！");
+                  MessageBox.Show("Registration successful!");
           }
         }
     }

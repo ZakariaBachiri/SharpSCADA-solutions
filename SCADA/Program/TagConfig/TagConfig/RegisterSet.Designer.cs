@@ -1,4 +1,4 @@
-﻿namespace TagConfig
+namespace TagConfig
 {
     partial class RegisterSet
     {
@@ -60,7 +60,7 @@
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(43, 13);
             this.label5.TabIndex = 29;
-            this.label5.Text = "路径：";
+            this.label5.Text = "Path:";
             // 
             // dataGridView1
             // 
@@ -88,7 +88,7 @@
             // 
             this.Column1.DataPropertyName = "Enable";
             this.Column1.FalseValue = "False";
-            this.Column1.HeaderText = "选择";
+            this.Column1.HeaderText = "Select";
             this.Column1.Name = "Column1";
             this.Column1.TrueValue = "True";
             this.Column1.Width = 60;
@@ -96,7 +96,7 @@
             // Column2
             // 
             this.Column2.DataPropertyName = "ClassName";
-            this.Column2.HeaderText = "类名";
+            this.Column2.HeaderText = "Class name";
             this.Column2.Name = "Column2";
             this.Column2.ReadOnly = true;
             this.Column2.Resizable = System.Windows.Forms.DataGridViewTriState.True;
@@ -105,7 +105,7 @@
             // Column4
             // 
             this.Column4.DataPropertyName = "ClassFullName";
-            this.Column4.HeaderText = "类全名";
+            this.Column4.HeaderText = "Class full name";
             this.Column4.Name = "Column4";
             this.Column4.ReadOnly = true;
             this.Column4.Width = 200;
@@ -113,7 +113,7 @@
             // Column3
             // 
             this.Column3.DataPropertyName = "Description";
-            this.Column3.HeaderText = "描述";
+            this.Column3.HeaderText = "Description";
             this.Column3.Name = "Column3";
             this.Column3.ReadOnly = true;
             this.Column3.Width = 150;
@@ -126,7 +126,7 @@
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(60, 30);
             this.button1.TabIndex = 31;
-            this.button1.Text = "注册";
+            this.button1.Text = "Register";
             this.button1.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
@@ -144,7 +144,7 @@
             this.MinimizeBox = false;
             this.Name = "RegisterSet";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "组件注册";
+            this.Text = "Component registration";
             this.Load += new System.EventHandler(this.Register_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bindingSource1)).EndInit();

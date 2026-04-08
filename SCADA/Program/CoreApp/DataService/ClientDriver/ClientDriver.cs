@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Net;
@@ -9,8 +9,8 @@ using DataService;
 
 namespace ClientDriver
 {
-    [Description("客户端驱动")]
-    public class ClientReader : IDriver//客户端存在对TLV数据的字节序转换问题，需测试
+    [Description("ClientDriver")]
+    public class ClientReader : IDriver//Client has byte order conversion issue for TLV data, needs testing
     {
         short _id;
         public short ID
@@ -337,7 +337,7 @@ namespace ClientDriver
                 _tcpSend.Receive(tcpBuffer, 0, 2, SocketFlags.None, out error);
             }
             if (error == SocketError.Success)
-                return tcpBuffer[1];//可在此处返回一个错误号
+                return tcpBuffer[1];//Can return an Error code here
             else
             {
                 return (int)error;
@@ -383,7 +383,7 @@ namespace ClientDriver
                 {
                     if (DataChange != null)
                         historys = new List<HistoryData>();
-                    //DateTime time = DateTime.Now;//当前时间戳
+                    //DateTime time = DateTime.Now;//Current timestamp
                     if (start != 0 && temp[0] == FCTCOMMAND.fctHead)
                     {
                         int j = 3;
@@ -391,20 +391,20 @@ namespace ClientDriver
                         {
                             Array.Copy(bytes, 0, temp, -start, 5 + start);
                         }
-                        short tc = BitConverter.ToInt16(temp, j);//总字节数
+                        short tc = BitConverter.ToInt16(temp, j);//Total byte count
                         if (start < 0)
                             start += tc;
                         Array.Copy(bytes, 0, temp, tc - start, start);
                         j += 2;
                         while (j < tc)
                         {
-                            short id = BitConverter.ToInt16(temp, j);//标签ID、数据长度、数据值（T,L,V)
+                            short id = BitConverter.ToInt16(temp, j);//Tag ID, data length, data values (T,L,V)
                             j += 2;
                             byte length = temp[j++];
                             ITag tag;
                             if (_items.TryGetValue(id, out tag))
                             {
-                                //数据类型
+                                //Data type
                                 switch (tag.Address.VarType)
                                 {
                                     case DataType.BOOL:
@@ -415,10 +415,10 @@ namespace ClientDriver
                                         break;
                                     case DataType.WORD:
                                     case DataType.SHORT:
-                                        value.Int16 = BitConverter.ToInt16(temp, j);//需测试
+                                        value.Int16 = BitConverter.ToInt16(temp, j);//Needs testing
                                         break;
                                     case DataType.INT:
-                                        value.Int32 = BitConverter.ToInt32(temp, j);//需测试
+                                        value.Int32 = BitConverter.ToInt32(temp, j);//Needs testing
                                         break;
                                     case DataType.FLOAT:
                                         value.Single = BitConverter.ToSingle(temp, j);
@@ -455,7 +455,7 @@ namespace ClientDriver
                             break;
                         }
                         int j = count + 3;
-                        short tc = BitConverter.ToInt16(bytes, j);//总标签数
+                        short tc = BitConverter.ToInt16(bytes, j);//Total tag count
                         count += tc;
                         if (count >= bytes.Length)
                         {
@@ -467,13 +467,13 @@ namespace ClientDriver
                         j += 2;
                         while (j < count)
                         {
-                            short id = BitConverter.ToInt16(bytes, j);//标签ID、数据长度、数据值（T,L,V)
+                            short id = BitConverter.ToInt16(bytes, j);//Tag ID, data length, data values (T,L,V)
                             j += 2;
                             byte length = bytes[j++];
                             ITag tag;
                             if (_items.TryGetValue(id, out tag))
                             {
-                                //数据类型
+                                //Data type
                                 switch (tag.Address.VarType)
                                 {
                                     case DataType.BOOL:
@@ -484,10 +484,10 @@ namespace ClientDriver
                                         break;
                                     case DataType.WORD:
                                     case DataType.SHORT:
-                                        value.Int16 = BitConverter.ToInt16(bytes, j);//需测试
+                                        value.Int16 = BitConverter.ToInt16(bytes, j);//Needs testing
                                         break;
                                     case DataType.INT:
-                                        value.Int32 = BitConverter.ToInt32(bytes, j);//需测试
+                                        value.Int32 = BitConverter.ToInt32(bytes, j);//Needs testing
                                         break;
                                     case DataType.FLOAT:
                                         value.Single = BitConverter.ToSingle(bytes, j);
@@ -655,7 +655,7 @@ namespace ClientDriver
                 _tcpSend.Send(data, 0, data.Length, SocketFlags.None, out error);
                 int result = _tcpSend.Receive(tcpBuffer, 0, tcpBuffer.Length, SocketFlags.None, out error);
             }
-            //！！！！此处的协议应注意，如批量读入的数据量超过缓存，必须分批合并；在协议头应加入总字节数，以和result比较是否需要循环读入。
+            //NOTE: if batch read data exceeds buffer, must merge in batches; add total byte count to protocol header to compare with result for cyclic read.
             j = 5;
             if (error == SocketError.Success)
             {
@@ -717,7 +717,7 @@ namespace ClientDriver
                 list.AddRange(BitConverter.GetBytes(tag.ID));
                 var addr = tag.Address;
                 if (addr.VarType != DataType.STR)
-                    list.Add((byte)(addr.DataSize));//此处存疑
+                    list.Add((byte)(addr.DataSize));//This is questionable
                 switch (addr.VarType)
                 {
                     case DataType.BOOL:
@@ -910,7 +910,7 @@ namespace ClientDriver
                             }
                             while (index + 12 <= result)
                             {
-                                data.Value.Single = BitConverter.ToSingle(tcpBuffer, index);//未来可考虑量程转换和其他数据类型
+                                data.Value.Single = BitConverter.ToSingle(tcpBuffer, index);//In the future, consider range conversion and other data types
                                 index += 4;
                                 long fileTime = BitConverter.ToInt64(tcpBuffer, index);
                                 if (fileTime == -1) yield break;
@@ -921,7 +921,7 @@ namespace ClientDriver
                             if (index == result)
                                 index = 0;
                             else
-                                index += 12 - result;//丢弃一个值
+                                index += 12 - result;//Discard one value
                         } while (result > 0);
                         break;
                     case DataType.INT:
@@ -935,7 +935,7 @@ namespace ClientDriver
                             }
                             while (index + 12 <= result)
                             {
-                                data.Value.Int32 = BitConverter.ToInt32(tcpBuffer, index);//未来可考虑量程转换和其他数据类型
+                                data.Value.Int32 = BitConverter.ToInt32(tcpBuffer, index);//In the future, consider range conversion and other data types
                                 index += 4;
                                 long fileTime = BitConverter.ToInt64(tcpBuffer, index);
                                 if (fileTime == -1) yield break;
@@ -946,10 +946,10 @@ namespace ClientDriver
                             if (index == result)
                                 index = 0;
                             else
-                                index += 12 - result;//丢弃一个值
+                                index += 12 - result;//Discard one value
                         } while (result > 0);
                         break;
-                    case DataType.BOOL://布尔量一个都不能少
+                    case DataType.BOOL://Boolean values must all be present
                         {
                             byte[] temp = new byte[9];
                             do

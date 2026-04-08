@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Net;
@@ -9,7 +9,7 @@ using DataService;
 
 namespace ModbusDriver
 {
-    [Description("Modbus TCP协议")]
+    [Description("Modbus TCPProtocol")]
     public sealed class ModbusTCPReader : IPLCDriver, IMultiReadWrite
     {
         private int _timeout;
@@ -56,9 +56,9 @@ namespace ModbusDriver
             set { _timeout = value; }
         }
 
-        byte _slaveId;//设备ID 单元号  字节号
+        byte _slaveId;//DeviceID Unit number  Byte number
         /// <summary>
-        /// 设备ID 单元号  字节号
+        /// DeviceID Unit number  Byte number
         /// </summary>
         public byte SlaveId
         {
@@ -161,7 +161,7 @@ namespace ModbusDriver
             {
                 try
                 {
-                    tcpSynCl.Send(write_data, 0, write_data.Length, SocketFlags.None);//是否存在lock的问题？
+                    tcpSynCl.Send(write_data, 0, write_data.Length, SocketFlags.None);//Whether there is a lock issue?
                     int result = tcpSynCl.Receive(tcpSynClBuffer, 0, 0xFF, SocketFlags.None);
 
                     byte function = tcpSynClBuffer[7];
@@ -427,7 +427,7 @@ namespace ModbusDriver
             if (data == null)
                 return new ItemData<string>(string.Empty, 0, QUALITIES.QUALITY_BAD);
             else
-                return new ItemData<string>(Encoding.ASCII.GetString(data, 0, data.Length), 0, QUALITIES.QUALITY_GOOD);//是否考虑字节序问题？
+                return new ItemData<string>(Encoding.ASCII.GetString(data, 0, data.Length), 0, QUALITIES.QUALITY_GOOD);//Consider byte order issues?
         }
 
         public unsafe ItemData<float> ReadFloat(DeviceAddress address)
@@ -468,7 +468,7 @@ namespace ModbusDriver
         public int WriteBytes(DeviceAddress address, byte[] bit)
         {
             var data = address.DBNumber > 2 ? WriteMultipleRegister(address.Area, address.Start, bit)
-                : WriteMultipleCoils(address.Area, address.Start, (ushort)(8 * bit.Length), bit);//应考虑到
+                : WriteMultipleCoils(address.Area, address.Start, (ushort)(8 * bit.Length), bit);//should consider
             return data == null ? -1 : 0;
         }
 
@@ -556,7 +556,7 @@ namespace ModbusDriver
             int offset = 0;
             foreach (PDUArea area in _rangeList)
             {
-                byte[] rcvBytes = _plcReader.ReadBytes(area.Start, (ushort)area.Len);//从PLC读取数据  
+                byte[] rcvBytes = _plcReader.ReadBytes(area.Start, (ushort)area.Len);//FromPLCRead data  
                 if (rcvBytes == null || rcvBytes.Length == 0)
                 {
                     //_plcReader.Connect();
@@ -568,7 +568,7 @@ namespace ModbusDriver
                     fixed (byte* p1 = rcvBytes)
                     {
                         short* prcv = (short*)p1;
-                        int index = area.StartIndex;//index指向_items中的Tag元数据
+                        int index = area.StartIndex;//index points to _items in TagMetadata
                         int count = index + area.Count;
                         while (index < count)
                         {
@@ -622,7 +622,7 @@ namespace ModbusDriver
                         for (int j = 0; j < len; j++)
                         {
                             cache[j + offset] = prcv[j];
-                        }//将PLC读取的数据写入到CacheReader中
+                        }//Write PLC read data to CacheReader 
                     }
                     offset += len;
                 }

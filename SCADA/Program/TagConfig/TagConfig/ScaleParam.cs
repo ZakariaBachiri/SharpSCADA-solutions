@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 
@@ -60,7 +60,7 @@ namespace TagConfig
 
         private void ScaleParam_FormClosing(object sender, FormClosingEventArgs e)
         {
-            //if (MessageBox.Show("退出之前是否需要保存？", "警告", MessageBoxButtons.OKCancel) == DialogResult.OK)
+            //if (MessageBox.Show("Whether to save before exit?", "Warning", MessageBoxButtons.OKCancel) == DialogResult.OK)
             //{
             //    Save();
             //}

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 
@@ -12,7 +12,7 @@ namespace TagConfig
 
         public static readonly string[] _severitys = new string[]
         {
-             "正常","消息","低","中低","中","中高","高","错误"
+             "Normal","Message","Low"," in Low"," in "," in High","High","Error"
         };
 
         public AlarmParam(List<Condition> conds, List<SubCondition> subconds, TagData tag)
@@ -178,7 +178,7 @@ namespace TagConfig
 
         private void AlarmParam_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (MessageBox.Show("退出之前是否需要保存？", "警告", MessageBoxButtons.OKCancel) == DialogResult.OK)
+            if (MessageBox.Show("Whether to save before exit?", "Warning", MessageBoxButtons.OKCancel) == DialogResult.OK)
             {
                 Save();
             }

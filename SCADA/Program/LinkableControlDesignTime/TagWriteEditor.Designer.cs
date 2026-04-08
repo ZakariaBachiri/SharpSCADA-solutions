@@ -1,4 +1,4 @@
-﻿namespace HMIControl.VisualStudio.Design
+namespace HMIControl.VisualStudio.Design
 {
     partial class TagWriteEditor
     {
@@ -93,7 +93,7 @@
             this.toolStripButton2.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButton2.Name = "toolStripButton2";
             this.toolStripButton2.Size = new System.Drawing.Size(51, 22);
-            this.toolStripButton2.Text = "保存";
+            this.toolStripButton2.Text = "Save";
             // 
             // toolStripSeparator1
             // 
@@ -104,7 +104,7 @@
             // 
             this.toolStripLabel1.Name = "toolStripLabel1";
             this.toolStripLabel1.Size = new System.Drawing.Size(55, 22);
-            this.toolStripLabel1.Text = "标签名：";
+            this.toolStripLabel1.Text = "Tag name:";
             // 
             // combo1
             // 
@@ -121,7 +121,7 @@
             this.toolStripButton4.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButton4.Name = "toolStripButton4";
             this.toolStripButton4.Size = new System.Drawing.Size(51, 22);
-            this.toolStripButton4.Text = "添加";
+            this.toolStripButton4.Text = "Add";
             // 
             // toolStripButton1
             // 
@@ -129,7 +129,7 @@
             this.toolStripButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButton1.Name = "toolStripButton1";
             this.toolStripButton1.Size = new System.Drawing.Size(51, 22);
-            this.toolStripButton1.Text = "删除";
+            this.toolStripButton1.Text = "Delete";
             // 
             // toolStrip2
             // 
@@ -167,7 +167,7 @@
             this.toolStripButton5.Name = "toolStripButton5";
             this.toolStripButton5.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton5.Text = "\'\'";
-            this.toolStripButton5.ToolTipText = "引号";
+            this.toolStripButton5.ToolTipText = "Quote";
             // 
             // toolStripButton6
             // 
@@ -176,7 +176,7 @@
             this.toolStripButton6.Name = "toolStripButton6";
             this.toolStripButton6.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton6.Text = "( )";
-            this.toolStripButton6.ToolTipText = "括号";
+            this.toolStripButton6.ToolTipText = "Bracket";
             // 
             // toolStripButton7
             // 
@@ -185,7 +185,7 @@
             this.toolStripButton7.Name = "toolStripButton7";
             this.toolStripButton7.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton7.Text = "+";
-            this.toolStripButton7.ToolTipText = "加";
+            this.toolStripButton7.ToolTipText = "Add";
             // 
             // toolStripButton8
             // 
@@ -194,7 +194,7 @@
             this.toolStripButton8.Name = "toolStripButton8";
             this.toolStripButton8.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton8.Text = "-";
-            this.toolStripButton8.ToolTipText = "减";
+            this.toolStripButton8.ToolTipText = "Subtract";
             // 
             // toolStripButton9
             // 
@@ -203,7 +203,7 @@
             this.toolStripButton9.Name = "toolStripButton9";
             this.toolStripButton9.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton9.Text = "*";
-            this.toolStripButton9.ToolTipText = "乘";
+            this.toolStripButton9.ToolTipText = "Multiply";
             // 
             // toolStripButton10
             // 
@@ -212,7 +212,7 @@
             this.toolStripButton10.Name = "toolStripButton10";
             this.toolStripButton10.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton10.Text = "/";
-            this.toolStripButton10.ToolTipText = "除";
+            this.toolStripButton10.ToolTipText = "Divide";
             // 
             // toolStripButton11
             // 
@@ -221,7 +221,7 @@
             this.toolStripButton11.Name = "toolStripButton11";
             this.toolStripButton11.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton11.Text = "|";
-            this.toolStripButton11.ToolTipText = "逻辑或";
+            this.toolStripButton11.ToolTipText = "Logical OR";
             // 
             // toolStripButton12
             // 
@@ -231,7 +231,7 @@
             this.toolStripButton12.Name = "toolStripButton12";
             this.toolStripButton12.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton12.Text = "&&";
-            this.toolStripButton12.ToolTipText = "逻辑与";
+            this.toolStripButton12.ToolTipText = "LogicAnd";
             // 
             // toolStripButton19
             // 
@@ -240,7 +240,7 @@
             this.toolStripButton19.Name = "toolStripButton19";
             this.toolStripButton19.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton19.Text = "^";
-            this.toolStripButton19.ToolTipText = "异或";
+            this.toolStripButton19.ToolTipText = "XOR";
             // 
             // toolStripButton14
             // 
@@ -249,7 +249,7 @@
             this.toolStripButton14.Name = "toolStripButton14";
             this.toolStripButton14.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton14.Text = "!";
-            this.toolStripButton14.ToolTipText = "不等号";
+            this.toolStripButton14.ToolTipText = "Not equal sign";
             // 
             // toolStripButton15
             // 
@@ -258,7 +258,7 @@
             this.toolStripButton15.Name = "toolStripButton15";
             this.toolStripButton15.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton15.Text = "=";
-            this.toolStripButton15.ToolTipText = "等于";
+            this.toolStripButton15.ToolTipText = "Equal to";
             // 
             // toolStripButton16
             // 
@@ -267,7 +267,7 @@
             this.toolStripButton16.Name = "toolStripButton16";
             this.toolStripButton16.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton16.Text = "<";
-            this.toolStripButton16.ToolTipText = "小于";
+            this.toolStripButton16.ToolTipText = "Less than";
             // 
             // toolStripButton17
             // 
@@ -276,7 +276,7 @@
             this.toolStripButton17.Name = "toolStripButton17";
             this.toolStripButton17.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton17.Text = ">";
-            this.toolStripButton17.ToolTipText = "大于";
+            this.toolStripButton17.ToolTipText = "Greater than";
             // 
             // toolStripButton18
             // 
@@ -285,7 +285,7 @@
             this.toolStripButton18.Name = "toolStripButton18";
             this.toolStripButton18.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton18.Text = "%";
-            this.toolStripButton18.ToolTipText = "取模";
+            this.toolStripButton18.ToolTipText = "Modulo";
             // 
             // toolStripButton20
             // 
@@ -294,7 +294,7 @@
             this.toolStripButton20.Name = "toolStripButton20";
             this.toolStripButton20.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton20.Text = "~";
-            this.toolStripButton20.ToolTipText = "取反操作";
+            this.toolStripButton20.ToolTipText = "Invert operation";
             // 
             // toolStripButton21
             // 
@@ -303,7 +303,7 @@
             this.toolStripButton21.Name = "toolStripButton21";
             this.toolStripButton21.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton21.Text = "?";
-            this.toolStripButton21.ToolTipText = "条件运算符-条件";
+            this.toolStripButton21.ToolTipText = "Condition operator-Condition";
             // 
             // toolStripButton22
             // 
@@ -312,7 +312,7 @@
             this.toolStripButton22.Name = "toolStripButton22";
             this.toolStripButton22.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton22.Text = "#";
-            this.toolStripButton22.ToolTipText = "条件取值-分隔符";
+            this.toolStripButton22.ToolTipText = "Condition value-Delimiter";
             // 
             // toolStripButton3
             // 
@@ -321,7 +321,7 @@
             this.toolStripButton3.Name = "toolStripButton3";
             this.toolStripButton3.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton3.Text = "T";
-            this.toolStripButton3.ToolTipText = "真值";
+            this.toolStripButton3.ToolTipText = "True value";
             // 
             // toolStripButton13
             // 
@@ -330,7 +330,7 @@
             this.toolStripButton13.Name = "toolStripButton13";
             this.toolStripButton13.Size = new System.Drawing.Size(23, 22);
             this.toolStripButton13.Text = "F";
-            this.toolStripButton13.ToolTipText = "假值";
+            this.toolStripButton13.ToolTipText = "False value";
             // 
             // chkPulse
             // 
@@ -341,7 +341,7 @@
             this.chkPulse.Name = "chkPulse";
             this.chkPulse.Size = new System.Drawing.Size(63, 21);
             this.chkPulse.TabIndex = 38;
-            this.chkPulse.Text = "脉冲型";
+            this.chkPulse.Text = "Pulse type";
             this.chkPulse.UseVisualStyleBackColor = true;
             this.chkPulse.CheckedChanged += new System.EventHandler(this.chkPulse_CheckedChanged);
             // 
@@ -354,7 +354,7 @@
             this.checkBox1.Name = "checkBox1";
             this.checkBox1.Size = new System.Drawing.Size(63, 21);
             this.checkBox1.TabIndex = 39;
-            this.checkBox1.Text = "取反型";
+            this.checkBox1.Text = "Inverted type";
             this.checkBox1.UseVisualStyleBackColor = true;
             this.checkBox1.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
             // 
@@ -388,14 +388,14 @@
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
             this.Column1.DefaultCellStyle = dataGridViewCellStyle1;
             this.Column1.Frozen = true;
-            this.Column1.HeaderText = "变量";
+            this.Column1.HeaderText = "Variable";
             this.Column1.Name = "Column1";
             this.Column1.Width = 250;
             // 
             // Column2
             // 
             this.Column2.DataPropertyName = "Value";
-            this.Column2.HeaderText = "公式";
+            this.Column2.HeaderText = "Formula";
             this.Column2.Name = "Column2";
             this.Column2.Width = 250;
             // 
@@ -428,7 +428,7 @@
             this.MinimizeBox = false;
             this.Name = "TagWriteEditor";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "标签写入";
+            this.Text = "TagWrite";
             ((System.ComponentModel.ISupportInitialize)(this.bindingSource1)).EndInit();
             this.toolStrip1.ResumeLayout(false);
             this.toolStrip1.PerformLayout();

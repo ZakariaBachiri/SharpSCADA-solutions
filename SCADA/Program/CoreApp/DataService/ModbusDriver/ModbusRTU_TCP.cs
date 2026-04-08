@@ -7,7 +7,7 @@ using DataService;
 
 namespace ModbusDriver
 {
-    [Description("Modbus RTU_TCP协议")]
+    [Description("Modbus RTU_TCPProtocol")]
     public sealed class ModbusRTU_TCPReader : IPLCDriver, IMultiReadWrite
     {
         private int _timeout;
@@ -305,7 +305,7 @@ namespace ModbusDriver
                 if (!tcpSynCl.Connected) return null;
                 byte[] header = area == Modbus.fctReadCoil ? CreateReadHeader(address.Start * 16, (ushort)(16 * size), (byte)area) :
                  CreateReadHeader(address.Start, size, (byte)area);
-                tcpSynCl.Send(header, 0, header.Length, SocketFlags.None);//是否存在lock的问题？
+                tcpSynCl.Send(header, 0, header.Length, SocketFlags.None);//Whether there is a lock issue?
                 byte[] frameBytes = new byte[size * 2 + 3];
                 int result = tcpSynCl.Receive(frameBytes, 0, frameBytes.Length, SocketFlags.None);
                 byte[] data = new byte[size * 2];
@@ -377,7 +377,7 @@ namespace ModbusDriver
         {
             if (!tcpSynCl.Connected) return -1;
             var data = WriteMultipleRegister(address.Start, bit);
-            tcpSynCl.Send(data, 0, data.Length, SocketFlags.None);//是否存在lock的问题？
+            tcpSynCl.Send(data, 0, data.Length, SocketFlags.None);//Whether there is a lock issue?
             int result = tcpSynCl.Receive(tcpSynClBuffer, 0, 0xFF, SocketFlags.None);
             return (tcpSynClBuffer[1] & 0x80) > 0 ? -1 : 0;
         }
@@ -386,7 +386,7 @@ namespace ModbusDriver
         {
             if (!tcpSynCl.Connected) return -1;
             var data = WriteSingleCoils(address.Start + address.Bit, bit);
-            tcpSynCl.Send(data, 0, data.Length, SocketFlags.None);//是否存在lock的问题？
+            tcpSynCl.Send(data, 0, data.Length, SocketFlags.None);//Whether there is a lock issue?
             int result = tcpSynCl.Receive(tcpSynClBuffer, 0, 0xFF, SocketFlags.None);
             return (tcpSynClBuffer[1] & 0x80) > 0 ? -1 : 0;
         }
@@ -395,7 +395,7 @@ namespace ModbusDriver
         {
             if (!tcpSynCl.Connected) return -1;
             var data = WriteSingleRegister(address.Start, new byte[] { bits });
-            tcpSynCl.Send(data, 0, data.Length, SocketFlags.None);//是否存在lock的问题？
+            tcpSynCl.Send(data, 0, data.Length, SocketFlags.None);//Whether there is a lock issue?
             int result = tcpSynCl.Receive(tcpSynClBuffer, 0, 0xFF, SocketFlags.None);
             return (tcpSynClBuffer[1] & 0x80) > 0 ? -1 : 0;
         }
@@ -404,7 +404,7 @@ namespace ModbusDriver
         {
             if (!tcpSynCl.Connected) return -1;
             var data = WriteSingleRegister(address.Start, BitConverter.GetBytes(value));
-            tcpSynCl.Send(data, 0, data.Length, SocketFlags.None);//是否存在lock的问题？
+            tcpSynCl.Send(data, 0, data.Length, SocketFlags.None);//Whether there is a lock issue?
             int result = tcpSynCl.Receive(tcpSynClBuffer, 0, 0xFF, SocketFlags.None);
             return (tcpSynClBuffer[1] & 0x80) > 0 ? -1 : 0;
         }
@@ -413,7 +413,7 @@ namespace ModbusDriver
         {
             if (!tcpSynCl.Connected) return -1;
             var data = WriteMultipleRegister(address.Start, BitConverter.GetBytes(value));
-            tcpSynCl.Send(data, 0, data.Length, SocketFlags.None);//是否存在lock的问题？
+            tcpSynCl.Send(data, 0, data.Length, SocketFlags.None);//Whether there is a lock issue?
             int result = tcpSynCl.Receive(tcpSynClBuffer, 0, 0xFF, SocketFlags.None);
             return (tcpSynClBuffer[1] & 0x80) > 0 ? -1 : 0;
         }
@@ -422,7 +422,7 @@ namespace ModbusDriver
         {
             if (!tcpSynCl.Connected) return -1;
             var data = WriteMultipleRegister(address.Start, BitConverter.GetBytes(value));
-            tcpSynCl.Send(data, 0, data.Length, SocketFlags.None);//是否存在lock的问题？
+            tcpSynCl.Send(data, 0, data.Length, SocketFlags.None);//Whether there is a lock issue?
             int result = tcpSynCl.Receive(tcpSynClBuffer, 0, 0xFF, SocketFlags.None);
             return (tcpSynClBuffer[1] & 0x80) > 0 ? -1 : 0;
         }
@@ -431,7 +431,7 @@ namespace ModbusDriver
         {
             if (!tcpSynCl.Connected) return -1;
             var data = WriteMultipleRegister(address.Start, Encoding.ASCII.GetBytes(str));
-            tcpSynCl.Send(data, 0, data.Length, SocketFlags.None);//是否存在lock的问题？
+            tcpSynCl.Send(data, 0, data.Length, SocketFlags.None);//Whether there is a lock issue?
             int result = tcpSynCl.Receive(tcpSynClBuffer, 0, 0xFF, SocketFlags.None);
             return (tcpSynClBuffer[1] & 0x80) > 0 ? -1 : 0;
         }

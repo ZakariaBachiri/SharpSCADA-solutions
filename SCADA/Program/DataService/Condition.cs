@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 
@@ -387,7 +387,7 @@ namespace DataService
                 _active = false;
                 ActiveSubCondition = SubAlarmType.None;
                 _current.Duration = DateTime.Now - SubCondLastActive;
-                _current = new AlarmItem(DateTime.Now, string.Concat("【", _current.AlarmText, "】", ALARMSTOP), _tag.GetValue(value), SubAlarmType.None, Severity.Normal, _id, _source);
+                _current = new AlarmItem(DateTime.Now, string.Concat("[", _current.AlarmText, "]", ALARMSTOP), _tag.GetValue(value), SubAlarmType.None, Severity.Normal, _id, _source);
                 if (AlarmActive != null)
                 {
                     foreach (AlarmEventHandler deleg in AlarmActive.GetInvocationList())
@@ -505,7 +505,7 @@ namespace DataService
                 _active = false;
                 ActiveSubCondition = SubAlarmType.None;
                 _current.Duration = DateTime.Now - SubCondLastActive;
-                _current = new AlarmItem(DateTime.Now, string.Concat("【", _current.AlarmText, "】", ALARMSTOP), false, SubAlarmType.None, Severity.Normal, _id, _source);
+                _current = new AlarmItem(DateTime.Now, string.Concat("[", _current.AlarmText, "]", ALARMSTOP), false, SubAlarmType.None, Severity.Normal, _id, _source);
                 if (AlarmActive != null)
                 {
                     foreach (AlarmEventHandler deleg in AlarmActive.GetInvocationList())
@@ -920,7 +920,7 @@ namespace DataService
                 _active = false;
                 ActiveSubCondition = SubAlarmType.None;
                 _current.Duration = DateTime.Now - LastActive;
-                _current = new AlarmItem(DateTime.Now, string.Concat("【", Comment, "】", ALARMSTOP), 0, SubAlarmType.None, Severity.Normal, _id, _source);
+                _current = new AlarmItem(DateTime.Now, string.Concat("[", Comment, "]", ALARMSTOP), 0, SubAlarmType.None, Severity.Normal, _id, _source);
                 if (AlarmActive != null)
                 {
                     foreach (AlarmEventHandler deleg in AlarmActive.GetInvocationList())
@@ -1084,7 +1084,7 @@ namespace DataService
             this.IsEnabled = enabled;
         }
 
-        public static readonly SubCondition Empty = new SubCondition(SubAlarmType.None, 0f, Severity.Normal, "正常", false);
+        public static readonly SubCondition Empty = new SubCondition(SubAlarmType.None, 0f, Severity.Normal, "Normal", false);
     }
 
     public class CompareCondBySource : IComparer<ICondition>

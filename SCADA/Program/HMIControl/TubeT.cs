@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Windows;
 
 namespace HMIControl
@@ -16,7 +16,7 @@ namespace HMIControl
         }
        
 
-        #region HMI属性
+        #region HMI Properties
         [Category("HMI")]
         public ConnectOrientation Orientation
         {

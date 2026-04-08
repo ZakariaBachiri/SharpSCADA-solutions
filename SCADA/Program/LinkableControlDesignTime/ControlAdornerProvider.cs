@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
@@ -19,7 +19,7 @@ namespace HMIControl.VisualStudio.Design
 
         protected override void Activate(ModelItem item)
         {
-            designObject = item.GetCurrentValue() as LinkableControl;//获得被点击的控件对象         
+            designObject = item.GetCurrentValue() as LinkableControl;//Get clicked control object         
 
             if (designObject != null)
             {
@@ -30,8 +30,8 @@ namespace HMIControl.VisualStudio.Design
 
                 foreach (var pin in adorner.Children)
                 {
-                    pin.MouseLeftButtonDown += new MouseButtonEventHandler(Pin_MouseLeftButtonDown);//按下左键选中hitPin，开始拖动
-                    pin.MouseMove += new MouseEventHandler(Pin_MouseMove);//移动鼠标，开始找寻目标连接节点
+                    pin.MouseLeftButtonDown += new MouseButtonEventHandler(Pin_MouseLeftButtonDown);//Left-click to select hit pin, start dragging
+                    pin.MouseMove += new MouseEventHandler(Pin_MouseMove);//Move mouse, start searching for target connection node
                 }
 
                 AdornerPanel.SetAdornerHorizontalAlignment(adorner, AdornerHorizontalAlignment.Stretch);

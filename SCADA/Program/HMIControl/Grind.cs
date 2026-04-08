@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.ComponentModel;
 using System;
 
@@ -17,7 +17,7 @@ namespace HMIControl
         public static readonly DependencyProperty StatusProperty =
            DependencyProperty.Register("Status", typeof(short), typeof(Grind));
 
-        #region HMI属性
+        #region HMI Properties
 
         [Category("HMI")]
         public float Amps
@@ -59,14 +59,14 @@ namespace HMIControl
 
         public override string[] GetActions()
         {
-            return new string[] {"状态", TagActions.VISIBLE, TagActions.CAPTION, TagActions.AMPS, TagActions.DEVICENAME }; 
+            return new string[] {"Status", TagActions.VISIBLE, TagActions.CAPTION, TagActions.AMPS, TagActions.DEVICENAME }; 
         }
 
         public override Action SetTagReader(string key, Delegate tagChanged)
         {
             switch (key)
             {
-                case "状态":
+                case "Status":
                     var _funcStatus = tagChanged as Func<int>;
                     if (_funcStatus != null)
                     {
