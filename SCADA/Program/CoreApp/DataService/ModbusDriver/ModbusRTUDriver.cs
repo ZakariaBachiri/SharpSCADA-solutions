@@ -9,7 +9,7 @@ using RJCP.IO.Ports;
 
 namespace ModbusDriver
 {
-    [Description("Modbus RTUProtocol")]
+    [Description("Modbus RTU Protocol")]
     public sealed class ModbusRTUReader : IPLCDriver
     {
         short _id;

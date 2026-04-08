@@ -648,7 +648,7 @@ namespace BatchCoreService
 
                     if (buffer[0] == FCTCOMMAND.fctHead)
                     {
-                        //buffer[0]IsProtocol,1IsNumber,2IsRead(Cache or device),3, 4IsID,5IsLength,backwardVariable value
+                        //buffer[0] is protocol, 1 is number, 2 is read (cache or device), 3 and 4 are ID, 5 is length, followed by variable value
                         byte command = buffer[1];
                         switch (command)
                         {
@@ -752,7 +752,7 @@ namespace BatchCoreService
                                 break;
                             case FCTCOMMAND.fctWriteSingle:
                                 {
-                                    //buffer[0]IsProtocol,1IsNumber,2Is write method(Cache or device),3, 4IsID,5IsLength
+                                    //buffer[0] is protocol, 1 is number, 2 is write method (cache or device), 3 and 4 are ID, 5 is length
                                     short id = BitConverter.ToInt16(buffer, 3);
                                     byte rs = 0;
                                     ITag tag = this[id];
@@ -799,7 +799,7 @@ namespace BatchCoreService
                                     }
                                     else
                                     {
-                                        rs = 0xFF;//thisLengthshouldNote;IfNonethisVariable,shouldReturn aErrorCode
+                                        rs = 0xFF;//this length should be noted; if no such variable, should return an error code
                                     }
                                     s_Receive.Send(new byte[] { FCTCOMMAND.fctWriteSingle, rs }, 0, 2, SocketFlags.None);//Should return an error code;
                                 }

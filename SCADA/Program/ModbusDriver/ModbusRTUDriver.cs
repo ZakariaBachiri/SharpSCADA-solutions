@@ -9,7 +9,7 @@ using System.Threading;
 
 namespace ModbusDriver
 {
-    [Description("Modbus RTUProtocol")]
+    [Description("Modbus RTU Protocol")]
     //ModbusRTUReader : IPLCDriver         IPLCDriver : IDriver, IReaderWriter              IDriver : IDisposable
     public sealed class ModbusRTUReader : IPLCDriver
     {

@@ -22,7 +22,7 @@ namespace CoreTest
         RoleType _roles = RoleType.NONE;
         SortedList<string, RoleType> _roleDict = new SortedList<string, RoleType>()
             {
-                {"General user",RoleType.NONE},{"Operator",RoleType.OP}, {" in Controller",RoleType.Electrician}, {"Quality inspector",RoleType.QA}, {"Administrator",RoleType.Admin},
+                {"General user",RoleType.NONE},{"Operator",RoleType.OP}, {"Central Controller",RoleType.Electrician}, {"Quality inspector",RoleType.QA}, {"Administrator",RoleType.Admin},
                 {"Super administrator",RoleType.NONE|RoleType.OP|RoleType.Electrician|RoleType.QA|RoleType.Admin}
             };
 

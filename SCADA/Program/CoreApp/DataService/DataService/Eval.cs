@@ -116,8 +116,8 @@ namespace DataService
         /// <summary>
         /// Convert infix expression to reverse Polish notation
         /// </summary>
-        /// <param name="expression">Standard in Expression</param>
-        /// <returns>StandardReverse Polish notation expression</returns>
+        /// <param name="expression">Standard infix expression</param>
+        /// <returns>Standard Reverse Polish notation expression</returns>
         public static List<string> RpnExpression(string expression)
         {
             //Add end marker
@@ -175,7 +175,7 @@ namespace DataService
                         op = oper.Peek();
                         if (intLevel > op.Level || intLevel == 2)
                         {
-                            //Characterthanbackward LevelHighOr operator is'('Push directly to operator stack
+                            //Character level is higher than previous or operator is '(', push directly to operator stack
                             oper.Push(new Operator(strChar, intLevel));
                             //Move character read pointer
                             i++;
@@ -198,7 +198,7 @@ namespace DataService
                                     oper.Pop();
                                     if (op.Level == 2)
                                     {
-                                        //IfOperator in backward Operatorfor'('ThenStopPop stack
+                                        //If previous operator is '(' then stop popping stack
                                         i++;
                                         break;
                                     }
@@ -230,7 +230,7 @@ namespace DataService
         /// <summary>
         /// Solve reverse Polish notation expression
         /// </summary>
-        /// <param name="expression">StandardReverse Polish notation expression</param>
+        /// <param name="expression">Standard Reverse Polish notation expression</param>
         /// <returns>RPN expression solution</returns>
         public LambdaExpression ComplieRpnExp(List<string> strNum)
         {
